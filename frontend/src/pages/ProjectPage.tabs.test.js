@@ -6,7 +6,13 @@ describe('project tabs', () => {
   it('includes the Dashboard tab first', () => {
     expect(PROJECT_TABS[0]).toBe('Dashboard');
     // [Sprint 4 · M6] US-38: 'Docs' added after Files.
-    expect(PROJECT_TABS).toEqual(['Dashboard', 'Tasks', 'Chat', 'Milestones', 'Decisions', 'Files', 'Docs', 'Activity']);
+    // [Sprint 7 · Auth: Queries] 'Queries' added at the end.
+    expect(PROJECT_TABS).toEqual(['Dashboard', 'Tasks', 'Chat', 'Milestones', 'Decisions', 'Files', 'Docs', 'Activity', 'Queries']);
+  });
+
+  // [Sprint 7 · Auth: Queries]
+  it('?tab=queries opens the Queries tab', () => {
+    expect(tabFromParam('queries')).toBe('Queries');
   });
 
   // [Sprint 4 · M5] US-37

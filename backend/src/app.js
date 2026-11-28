@@ -38,6 +38,7 @@ import catchUpRoutes from './routes/catchUp.js'; // [Sprint 6 · M5] US-44 Catch
 import adminRoutes from './routes/admin.js'; // [Sprint 6 · M8] US-57, US-58 Platform Admin
 import moderationRoutes from './routes/moderation.js'; // [Sprint 6 · M8] moderator-only routes (M7 adds the queue)
 import settingsRoutes from './routes/settings.js'; // [Sprint 7 · M5] Settings page: change password
+import queryRoutes from './routes/queries.js'; // [Sprint 7 · Auth: Queries] project Queries (non-members ask, members answer)
 import { uploadRoot, findAvatar, openAvatar, avatarMimeType } from './lib/avatar.js';
 import { trustProxySetting } from './lib/trustProxy.js'; // [Sprint 6 · M1] D1 fix
 
@@ -161,6 +162,7 @@ export function createApp() {
   app.use('/api/projects/:id/docs', docRoutes); // [Sprint 4 · M6] US-38 documentation pages
   app.use('/api/projects/:id/copilot', copilotRoutes); // [Sprint 6 · M3] US-41 Ask the Copilot (members only)
   app.use('/api/projects/:id/catch-up', catchUpRoutes); // [Sprint 6 · M5] US-44 Catch Me Up (members only)
+  app.use('/api/projects/:id/queries', queryRoutes); // [Sprint 7 · Auth: Queries] project Queries (login; asker + members only)
   app.use('/api/public/projects', publicProjectRoutes); // [Sprint 5 · M1] US-45 Discover: no login, Public projects only
   app.use('/api/portfolio', portfolioRoutes); // [Sprint 5 · M5] US-49 my portfolio (login)
   app.use('/api/public/portfolio', publicPortfolioRoutes); // [Sprint 5 · M5] US-49 shared portfolio link (no login, read-only)

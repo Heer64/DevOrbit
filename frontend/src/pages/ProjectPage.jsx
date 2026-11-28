@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Activity, ArrowLeft, ArrowUpRight, Bell, BookOpen, Globe2, LayoutDashboard, ListTodo, Lock, MessageCircle, Milestone as MilestoneIcon, Paperclip, Scale, Check, CheckCircle2, ChevronDown, Circle, Code2, ExternalLink, File, FileCode2, FileText, Folder, GitBranch, GitCommitHorizontal, GitFork, GitPullRequest, Github, MoreHorizontal, Plus, Settings, Sparkles, Users, X } from 'lucide-react';
+import { Activity, ArrowLeft, CircleHelp, ArrowUpRight, Bell, BookOpen, Globe2, LayoutDashboard, ListTodo, Lock, MessageCircle, Milestone as MilestoneIcon, Paperclip, Scale, Check, CheckCircle2, ChevronDown, Circle, Code2, ExternalLink, File, FileCode2, FileText, Folder, GitBranch, GitCommitHorizontal, GitFork, GitPullRequest, Github, MoreHorizontal, Plus, Settings, Sparkles, Users, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { assetUrl, liveApi, milestoneApi, projectApi, taskApi, toWorkspaceProject } from '../api';
 import { AVATAR_TONES, Avatar, Btn, initialsOf, tone } from '../components/ui';
@@ -24,6 +24,8 @@ import DocsPanel from '../components/DocsPanel'; // [Sprint 4 · M6] US-38
 import { publicProjectPath } from '../lib/publicLinks'; // [Sprint 5 · M2] US-46
 import CopilotPanel from '../components/CopilotPanel'; // [Sprint 6 · M3] US-41
 import CatchMeUpPanel from '../components/CatchMeUpPanel'; // [Sprint 6 · M5] US-44
+import ProjectGithubLinks from '../components/ProjectGithubLinks'; // [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link
+import QueriesPanel from '../components/QueriesPanel'; // [Sprint 7 · Auth: Queries] project Queries
 
 const projects = {
   'orbit-dashboard': { name: 'Orbit dashboard', description: 'A shared home for project progress and team momentum.', domain: 'Developer tools', repo: 'devorbit/orbit-dashboard', color: 'violet', members: ['AM', 'RK', 'JS', 'NK', '+1'], health: 'On track', goal: 'Make team work feel clear, connected, and calm.', progress: 72 },
@@ -56,7 +58,8 @@ const activityIcon = { violet: 'purple', green: 'green', blue: 'blue', orange: '
 // Tasks stays the default tab when the URL has none, so existing links and journeys are unchanged.
 // [Sprint 4 · M6] US-38: 'Docs' added (?tab=docs&doc=<id> opens a page).
 // [Sprint 6 · M4] US-42: ?tab=decisions&decision=<id> scrolls to and highlights one decision (Copilot sources).
-export const PROJECT_TABS = ['Dashboard', 'Tasks', 'Chat', 'Milestones', 'Decisions', 'Files', 'Docs', 'Activity'];
+// [Sprint 7 · Auth: Queries] 'Queries' added at the end (?tab=queries&query=<id> highlights one query from a notification).
+export const PROJECT_TABS = ['Dashboard', 'Tasks', 'Chat', 'Milestones', 'Decisions', 'Files', 'Docs', 'Activity', 'Queries'];
 export function tabFromParam(value) {
   return PROJECT_TABS.find((tab) => tab.toLowerCase() === String(value || '').toLowerCase()) || 'Tasks';
 }
@@ -68,6 +71,7 @@ export default function ProjectPage() {
   const [liveProject, setLiveProject] = useState(null);
   const [projectLoadError, setProjectLoadError] = useState('');
   const [membershipRole, setMembershipRole] = useState(null);
+  const [github, setGithub] = useState(null); // [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link for the header
   const [team, setTeam] = useState(null);
   // [Sprint 3 · M3] Bumped when the server says I was removed from (or left) this project, to reload it.
   const [accessVersion, setAccessVersion] = useState(0);
@@ -82,6 +86,7 @@ export default function ProjectPage() {
     if (!user || user.isDemo || !/^[a-f0-9]{24}$/i.test(id || '')) {
       setLiveProject(null);
       setMembershipRole(null);
+      setGithub(null); // [Sprint 7 · Auth: GitHub ID]
       setTeam(null);
       setProjectLoadError('');
       return () => { active = false; };
@@ -96,7 +101,7 @@ export default function ProjectPage() {
           navigate(publicProjectPath(id), { replace: true });
           return;
         }
-        setLiveProject(toWorkspaceProject(loaded, user)); setMembershipRole(result.membershipRole || null); setTeam(null); setProjectLoadError('');
+        setLiveProject(toWorkspaceProject(loaded, user)); setMembershipRole(result.membershipRole || null); setGithub(result.github || null); setTeam(null); setProjectLoadError('');
       })
       .catch((error) => { if (active) { setLiveProject(null); setMembershipRole(null); setProjectLoadError(error.message || 'Could not load project details.'); } });
     return () => { active = false; };
@@ -120,6 +125,7 @@ export default function ProjectPage() {
   const openThreadId = searchParams.get('thread') || ''; // [Sprint 3] US-17/US-18: from a mention notification
   const openDocId = searchParams.get('doc') || ''; // [Sprint 4 · M6] US-38: documentation page to open
   const openDecisionId = searchParams.get('decision') || ''; // [Sprint 6 · M4] US-42: decision linked from a Copilot source
+  const openQueryId = searchParams.get('query') || ''; // [Sprint 7 · Auth: Queries] query linked from a notification
   const setActiveTab = useCallback((tab, extra = {}) => {
     const next = new URLSearchParams({ tab: tab.toLowerCase() });
     for (const [key, value] of Object.entries(extra)) if (value) next.set(key, value);
@@ -174,7 +180,7 @@ export default function ProjectPage() {
     if (!isLive) return;
     setWorkVersion((n) => n + 1);
     projectApi.get(id)
-      .then((result) => setLiveProject(toWorkspaceProject(result.project || result, user)))
+      .then((result) => { setLiveProject(toWorkspaceProject(result.project || result, user)); if (result.github !== undefined) setGithub(result.github || null); })
       .catch(() => {});
   }, [id, isLive, user]);
   const openAddTask = () => { setActiveTab('Tasks'); setAddTaskSignal((n) => n + 1); };
@@ -217,7 +223,9 @@ export default function ProjectPage() {
             {membershipRole && <span className="pill purple">{`Your role · ${membershipRole}`}</span>}
           </div>
           <p>{project.description}</p>
-          <div className="meta"><span><Github size={13} />{repoLabel}</span><span><Users size={13} />{memberCount} members</span><span><GitBranch size={13} /> main</span></div>
+          <div className="meta">{!github?.repository && <span><Github size={13} />{repoLabel}</span>}<span><Users size={13} />{memberCount} members</span><span><GitBranch size={13} /> main</span></div>
+          {/* [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link (members also get the link of a private repository). */}
+          {isLive && <ProjectGithubLinks github={github} compact />}
         </div>
         <div className="project-actions">
           <div className="stack p-avatars" aria-label={`${memberCount} members`}>{shownMembers.slice(0, 4).map((m, i) => <Avatar key={m + i} initials={m} src={team ? assetUrl(team[i].avatarUrl) : ''} tone={AVATAR_TONES[i % 4]} small />)}{shownMembers.length > 4 && <span className="avatar small more">+{shownMembers.length - 4}</span>}</div>
@@ -342,6 +350,13 @@ export default function ProjectPage() {
           {activeTab === 'Activity' && isLive && membershipRole && (
             <ActivityPanel projectId={id} refreshKey={workVersion} />
           )}
+          {/* [Sprint 7 · Auth: Queries] Questions from people who are not members yet. Members read them; Owner, Admin and Contributor answer. */}
+          {activeTab === 'Queries' && isLive && membershipRole && (
+            <QueriesPanel projectId={id} mode="team" highlightId={openQueryId} />
+          )}
+          {activeTab === 'Queries' && !isLive && (
+            <div className="task-empty"><CircleHelp size={20} /><p>Queries are available in real projects. People who are not members can ask your team questions from the project&apos;s public page.</p></div>
+          )}
           {activeTab === 'Activity' && isLive && liveProject && !membershipRole && (
             <div className="task-empty"><Circle size={20} /><p>Project activity is visible to members only.</p></div>
           )}
@@ -445,7 +460,7 @@ export default function ProjectPage() {
 }
 
 // [Solar Ember] Full-width pill tab bar with icons and a sliding indicator. The buttons keep their exact names.
-const TAB_ICONS = { Dashboard: LayoutDashboard, Tasks: ListTodo, Chat: MessageCircle, Milestones: MilestoneIcon, Decisions: Scale, Files: Paperclip, Docs: BookOpen, Activity };
+const TAB_ICONS = { Dashboard: LayoutDashboard, Tasks: ListTodo, Chat: MessageCircle, Milestones: MilestoneIcon, Decisions: Scale, Files: Paperclip, Docs: BookOpen, Activity, Queries: CircleHelp }; // [Sprint 7 · Auth: Queries] + Queries
 function ProjectTabs({ activeTab, onSelect }) {
   const navRef = useRef(null);
   const [ind, setInd] = useState(null);

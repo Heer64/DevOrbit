@@ -8,6 +8,7 @@ import { logActivity, quote } from '../lib/activity.js';
 import { emitToUser, revokeProjectAccess } from '../lib/realtime.js'; // [Sprint 3 · M3] US-13, US-14 · [Sprint 7 · M7] role change
 import { domainTags, matchStartingMembers, readDomain, readStartingMembers, startingMemberLookup } from '../lib/projectSetup.js'; // [Sprint 1 · gaps] fixed domain list, starting members
 import { checkCompletionChange, completionFields, reopenFields, touchesCompletion, OWNER_ONLY_MESSAGE, ALREADY_COMPLETED_MESSAGE, NOT_COMPLETED_MESSAGE } from '../lib/projectCompletion.js'; // [Sprint 4 · M8] US-15
+import { loadProjectGithubIdentity } from '../lib/projectGithub.js'; // [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link
 
 const router = Router();
 router.use(requireAuth);
@@ -141,7 +142,10 @@ router.get('/:id', async (req, res, next) => {
       // Visitors to a public project page receive public metadata only.
       project.members = (project.members || []).map((membership) => ({ role: membership.role }));
     }
-    return res.json({ project, membershipRole: memberRole(project, req.user.id) });
+    // [Sprint 7 · Auth: GitHub ID] Members also get the project's GitHub ID and repository link for the header
+    // (lib/projectGithubIdentity.js). Visitors get it on the public page instead.
+    const github = member ? await loadProjectGithubIdentity(project, { forMember: true }) : null;
+    return res.json({ project, membershipRole: memberRole(project, req.user.id), github });
   } catch (error) {
     return next(error);
   }

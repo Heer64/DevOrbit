@@ -11,6 +11,10 @@ import {
 } from '../lib/publicDiscovery.js';
 import { PUBLIC_PAGE_BAD_ID, PUBLIC_PAGE_NOT_FOUND, toPublicProjectPage } from '../lib/publicProjectPage.js'; // [Sprint 5 · M2] US-46
 import { validId } from '../lib/projectAccess.js';
+import Activity from '../models/Activity.js'; // [Sprint 7 · Auth: Public feed] public project feed
+import GithubConnection from '../models/GithubConnection.js'; // [Sprint 7 · Auth: Public feed]
+import { loadProjectGithubIdentity } from '../lib/projectGithub.js'; // [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link
+import { publicFeedFilter, readFeedBefore, readFeedLimit, toPublicFeed } from '../lib/publicProjectFeed.js'; // [Sprint 7 · Auth: Public feed]
 
 /*
  * [Sprint 5 · M1] US-45 Browse and filter public projects (FR-18, FR-30). Mounted at
@@ -33,6 +37,15 @@ import { validId } from '../lib/projectAccess.js';
  *                  (404 "This project is not public or does not exist."), so its existence is not revealed.
  *                  400 for an ID that is not a valid project ID. Read-only: this router has no write routes.
  *                  Channels, messages, tasks and files are never included (they stay members-only).
+ *
+ * [Sprint 7 · Auth: GitHub ID] The same answer also has project.github when there is something to show:
+ *                  { login, profileUrl, source, repository: null | { name, fullName, private, url } }
+ *                  (lib/projectGithubIdentity.js). No GitHub ID and no connected repository: no github key.
+ *
+ * [Sprint 7 · Auth: Public feed] GET /:projectId/feed ?limit=20&before=<ISO date>
+ *                  -> { feed: [{ _id, type, category, actor, summary, url, createdAt }], nextBefore }
+ *                  The project's public activity, newest first (lib/publicProjectFeed.js decides what is shown).
+ *                  Same 404 / 400 answers as the page. 400 for a bad "before" date.
  */
 
 const router = Router();
@@ -89,12 +102,48 @@ router.get('/:projectId', async (req, res, next) => {
 
     // visibility is part of the query itself, so a Private project is never even loaded.
     const project = await Project.findOne({ _id: projectId, visibility: 'Public' })
-      .select('name description domain status members.user')
+      .select('name description domain status members.user members.role') // [Sprint 7 · Auth: GitHub ID] + role, to find the Owner
       .populate('members.user', 'name')
       .lean();
     if (!project) return res.status(404).json({ message: PUBLIC_PAGE_NOT_FOUND });
 
-    return res.json({ project: toPublicProjectPage(project) });
+    const view = toPublicProjectPage(project);
+    // [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link, so a would-be joiner can check the project first.
+    const github = await loadProjectGithubIdentity(project, { forMember: false });
+    if (github) view.github = github;
+    return res.json({ project: view });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+// [Sprint 7 · Auth: Public feed] The public feed of one Public project. Read-only, no login, newest first.
+router.get('/:projectId/feed', async (req, res, next) => {
+  try {
+    const { projectId } = req.params;
+    if (!validId(projectId)) return res.status(400).json({ message: PUBLIC_PAGE_BAD_ID });
+
+    const project = await Project.findOne({ _id: projectId, visibility: 'Public' }).select('_id').lean();
+    if (!project) return res.status(404).json({ message: PUBLIC_PAGE_NOT_FOUND });
+
+    const before = readFeedBefore(req.query.before);
+    if (!before.ok) return res.status(400).json({ message: before.message });
+    const limit = readFeedLimit(req.query.limit);
+
+    const [rows, connection] = await Promise.all([
+      Activity.find(publicFeedFilter(project._id, before.value))
+        .sort({ createdAt: -1, _id: -1 })
+        .limit(limit + 1) // one extra row tells us whether an older page exists
+        .select('type summary meta actor createdAt')
+        .populate('actor', 'name')
+        .lean(),
+      GithubConnection.findOne({ project: project._id }).select('repository.private').lean(),
+    ]);
+
+    const page = rows.slice(0, limit);
+    const nextBefore = rows.length > limit ? page[page.length - 1].createdAt : null;
+    const feed = toPublicFeed(page, { repositoryPrivate: Boolean(connection?.repository?.private) });
+    return res.json({ feed, nextBefore });
   } catch (error) {
     return next(error);
   }
@@ -109,5 +158,7 @@ export default router;
  * domain, skill-tag and status filters and paging, and returns the filter
  * choices. Only whitelisted, non-personal project fields are sent.
  * [Sprint 5 · M2] Also serves one Public project's read-only page (US-46).
+ * [Sprint 7 · Auth: GitHub ID] The page also shows the project's GitHub ID and repository link.
+ * [Sprint 7 · Auth: Public feed] And its public activity feed (GET /:projectId/feed).
  * ---------------------------------------------------------------------------
  */
