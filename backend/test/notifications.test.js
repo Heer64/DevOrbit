@@ -64,8 +64,11 @@ test('Notification types match US-30 (Mention, Assignment, Deadline)', () => {
   assert.deepEqual(NOTIFICATION_TYPES.slice(0, 3), ['mention', 'assignment', 'deadline']);
   assert.deepEqual(NOTIFICATION_TYPES.slice(0, 3).map((type) => NOTIFICATION_LABELS[type]), ['Mention', 'Assignment', 'Deadline']);
   // [Sprint 7 · M3] + post_reply (a comment on your post, or a reply to your comment).
-  assert.deepEqual(NOTIFICATION_TYPES.slice(3), ['moderation_warning', 'join_approved', 'join_rejected', 'post_reply']);
-  assert.deepEqual(NOTIFICATION_TYPES.slice(3).map((type) => NOTIFICATION_LABELS[type]), ['Moderation warning', 'Join request approved', 'Join request declined', 'Reply']);
+  assert.deepEqual(NOTIFICATION_TYPES.slice(3, 7), ['moderation_warning', 'join_approved', 'join_rejected', 'post_reply']);
+  assert.deepEqual(NOTIFICATION_TYPES.slice(3, 7).map((type) => NOTIFICATION_LABELS[type]), ['Moderation warning', 'Join request approved', 'Join request declined', 'Reply']);
+  // [Sprint 7 · Auth: Queries] Project Queries: query_reply (personal, for the asker) and query (for the team).
+  assert.deepEqual(NOTIFICATION_TYPES.slice(7), ['query_reply', 'query']);
+  assert.deepEqual(NOTIFICATION_TYPES.slice(7).map((type) => NOTIFICATION_LABELS[type]), ['Query answered', 'Project query']);
 });
 
 test('A stored notification is unread by default and has timestamps', async () => {

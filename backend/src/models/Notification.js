@@ -13,8 +13,10 @@ import mongoose from 'mongoose';
 // join request). These are about the recipient personally, so they are shown to them whether or not they are a
 // member of a project (a warned post belongs to no project; a declined requester never became a member).
 // [Sprint 7 · M3] post_reply: someone commented on your public post or replied to your comment (no project).
-export const PERSONAL_NOTIFICATION_TYPES = ['moderation_warning', 'join_approved', 'join_rejected', 'post_reply'];
-export const NOTIFICATION_TYPES = ['mention', 'assignment', 'deadline', ...PERSONAL_NOTIFICATION_TYPES]; // [Sprint 6 · M7] + personal types
+// [Sprint 7 · Auth: Queries] query_reply: a project member answered the recipient's query (the asker is usually not a member).
+export const PERSONAL_NOTIFICATION_TYPES = ['moderation_warning', 'join_approved', 'join_rejected', 'post_reply', 'query_reply'];
+// [Sprint 7 · Auth: Queries] + query: someone who is not a member asked the team a question (sent to members who can answer).
+export const NOTIFICATION_TYPES = ['mention', 'assignment', 'deadline', ...PERSONAL_NOTIFICATION_TYPES, 'query']; // [Sprint 6 · M7] + personal types
 // Types that belong to no project (the project field stays empty).
 export const PROJECTLESS_NOTIFICATION_TYPES = ['moderation_warning', 'post_reply']; // [Sprint 7 · M3] + post_reply
 
@@ -27,11 +29,13 @@ export const NOTIFICATION_LABELS = {
   join_approved: 'Join request approved', // [Sprint 6 · M7] FR-20
   join_rejected: 'Join request declined', // [Sprint 6 · M7] FR-20
   post_reply: 'Reply', // [Sprint 7 · M3] a comment on your post, or a reply to your comment
+  query_reply: 'Query answered', // [Sprint 7 · Auth: Queries] a member replied to your query
+  query: 'Project query', // [Sprint 7 · Auth: Queries] a new query (or a follow-up) for your project
 };
 
 // What a notification points at. Same names as Activity TARGET_TYPES (shared event schema).
 // mention -> 'message' (US-18) or 'comment' (US-20); assignment and deadline -> 'task' (US-22, US-23).
-export const NOTIFICATION_TARGET_TYPES = ['task', 'message', 'comment', 'post', 'project']; // [Sprint 6 · M7] + post (warning), project (join outcome)
+export const NOTIFICATION_TARGET_TYPES = ['task', 'message', 'comment', 'post', 'project', 'query']; // [Sprint 6 · M7] + post (warning), project (join outcome); [Sprint 7 · Auth: Queries] + query
 
 // Links are in-app paths such as /project/<id>?tab=tasks&task=<taskId>.
 // Must start with one "/" so a stored link can never send the user to another site

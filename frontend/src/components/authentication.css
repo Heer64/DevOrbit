@@ -1,0 +1,182 @@
+/* [Sprint 7 · Auth] GitHub ID + repository link, public page tabs and feed, project Queries.
+   Uses the Solar Ember tokens from ember-app.css, so it follows Dark / Light themes. */
+
+/* GitHub ID + repository next to the project name */
+.project-github {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 10px;
+}
+.project-github-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.project-github-item b {
+  color: var(--text);
+  font-weight: 600;
+}
+.project-github-item a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+.project-github-label {
+  font-size: 11px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--dim, var(--muted));
+}
+.project-github .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+}
+.project-github.compact {
+  margin-top: 6px;
+}
+
+/* Public feed: the public page tabs are links (the page stays read-only), styled like the workspace tabs */
+.public-tabs a {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dim, var(--muted));
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 0.2s,
+    background 0.2s;
+}
+.public-tabs a:hover {
+  color: var(--text);
+}
+.public-tabs a.active {
+  font-weight: 700;
+  color: var(--text);
+  background: var(--sel, rgba(255, 138, 61, 0.18));
+}
+.public-tabs svg {
+  opacity: 0.8;
+}
+.public-feed .event-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+  font-size: 11.5px;
+}
+
+/* Queries */
+.queries-panel {
+  display: grid;
+  gap: 12px;
+}
+.queries-filter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.query-ask {
+  display: grid;
+  gap: 8px;
+  padding: 14px;
+  border: 1px solid var(--glass-line, var(--line));
+  border-radius: 14px;
+  background: var(--glass, transparent);
+}
+.query-ask textarea,
+.query-reply textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 64px;
+  padding: 10px 12px;
+  border: 1px solid var(--glass-line, var(--line));
+  border-radius: 10px;
+  background: var(--bg, transparent);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+}
+.query-ask-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.query-card {
+  padding: 14px;
+  border: 1px solid var(--glass-line, var(--line));
+  border-radius: 14px;
+  transition:
+    box-shadow 0.3s,
+    border-color 0.3s;
+}
+.query-card.highlighted {
+  border-color: rgba(255, 138, 61, 0.6);
+  box-shadow: 0 0 0 3px rgba(255, 138, 61, 0.18);
+}
+.query-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.query-head small {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.query-body {
+  margin: 10px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.query-replies {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--glass-line, var(--line));
+  display: grid;
+  gap: 10px;
+}
+.query-replies li > div {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+}
+.query-replies li small {
+  color: var(--muted);
+}
+.query-replies li p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.query-replies li.from-team > div b {
+  color: var(--text);
+}
+.query-reply {
+  display: grid;
+  gap: 8px;
+  margin-top: 12px;
+}
+.query-ask .team-note{margin:0}

@@ -187,7 +187,16 @@ export const publicApi = {
   // [Sprint 5 · M2] US-46: one Public project's read-only page, no login.
   //   project(id) -> { project: { _id, name, description, domain, status, memberNames } }
   //   404 "This project is not public or does not exist." for Private or missing projects.
+  // [Sprint 7 · Auth: GitHub ID] project.github, when there is something to show:
+  //   { login, profileUrl, source: 'connection' | 'owner_profile', repository: null | { name, fullName, private, url } }
   project: (id) => api(`/public/projects/${encodeURIComponent(String(id || ''))}`, { skipAuthRefresh: true }),
+  // [Sprint 7 · Auth: Public feed] Public project feed, no login, newest first. Pass nextBefore as `before` for older entries.
+  //   feed(id) -> { feed: [{ _id, type, category, actor, summary, url, createdAt }], nextBefore }
+  feed: (id, { limit = 20, before } = {}) => {
+    const params = new URLSearchParams({ limit: String(limit) });
+    if (before) params.set('before', before);
+    return api(`/public/projects/${encodeURIComponent(String(id || ''))}/feed?${params}`, { skipAuthRefresh: true });
+  },
 };
 
 // [Sprint 5 · M5] US-49 portfolio. Contract: backend/src/routes/portfolio.js
@@ -650,6 +659,22 @@ export const invitationApi = {
   mine: (status = 'Pending') => api(`/invitations?status=${encodeURIComponent(status)}`),
   accept: (invitationId) => api(`/invitations/${encodeURIComponent(invitationId)}/accept`, { method: 'POST', body: JSON.stringify({}) }),
   decline: (invitationId) => api(`/invitations/${encodeURIComponent(invitationId)}/decline`, { method: 'POST', body: JSON.stringify({}) }),
+};
+
+// [Sprint 7 · Auth: Queries] Project Queries. Contract: backend/src/routes/queries.js (login required)
+//   list(id, status)          -> { queries, role, canAsk, canAnswer }   members: all; a non-member: only their own
+//   ask(id, body)             -> 201 { query }   non-members of a Public project; 409 already_member, 403 not_public,
+//                                                429 rate_limited / too_many_open, 400 empty or over 1000 characters
+//   reply(id, queryId, body)  -> 201 { query }   Owner, Admin, Contributor, or the person who asked
+//   setStatus(id, queryId, s) -> { query }       s: 'open' | 'answered'
+// Each query: { _id, body, status, author, mine, createdAt, lastActivityAt, answeredAt, answeredBy,
+//               replyCount, replies: [{ _id, body, fromTeam, mine, author, createdAt }], canReply, canChangeStatus }
+const queryPath = (id, rest = '') => `${projectPath(id)}/queries${rest}`;
+export const queryApi = {
+  list: (id, status = 'all') => api(`${queryPath(id)}?status=${encodeURIComponent(status)}`),
+  ask: (id, body) => api(queryPath(id), { method: 'POST', body: JSON.stringify({ body }) }),
+  reply: (id, queryId, body) => api(queryPath(id, `/${encodeURIComponent(queryId)}/replies`), { method: 'POST', body: JSON.stringify({ body }) }),
+  setStatus: (id, queryId, status) => api(queryPath(id, `/${encodeURIComponent(queryId)}`), { method: 'PATCH', body: JSON.stringify({ status }) }),
 };
 
 export const userApi = {

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AtSign, Bell, Clock3, MessageCircle, ShieldAlert, UserCheck, UserX } from 'lucide-react'; // [Sprint 6 · M7] + ShieldAlert, UserX; [Sprint 7 · M3] + MessageCircle
+import { AtSign, Bell, CircleHelp, Clock3, MessageCircle, ShieldAlert, UserCheck, UserX } from 'lucide-react'; // [Sprint 6 · M7] + ShieldAlert, UserX; [Sprint 7 · M3] + MessageCircle
 import { notificationApi } from '../api';
 import { timeAgo } from './activityDisplay';
 
@@ -24,6 +24,9 @@ export const NOTIFICATION_KINDS = {
   join_rejected: { label: 'Join request declined', icon: UserX, tone: '' },
   // [Sprint 7 · M3] someone commented on your post or replied to your comment (opens the feed).
   post_reply: { label: 'Reply', icon: MessageCircle, tone: 'purple' },
+  // [Sprint 7 · Auth: Queries] Project Queries: a new query or follow-up for the team, and an answer for the person who asked.
+  query: { label: 'Project query', icon: CircleHelp, tone: 'orange' },
+  query_reply: { label: 'Query answered', icon: MessageCircle, tone: 'blue' },
 };
 
 const PAGE_SIZE = 20;
