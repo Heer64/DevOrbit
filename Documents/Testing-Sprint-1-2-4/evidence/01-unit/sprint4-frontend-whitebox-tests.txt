@@ -1,0 +1,241 @@
+
+ RUN  v5.0.5 C:/Users/URVISH/devorbit-work/DevOrbit-testing/frontend
+
+ ✓ src/components/sprint4Helpers.whitebox.test.jsx (9 tests) 224ms
+ ✓ src/components/ProjectCompletion.whitebox.test.jsx (4 tests) 278ms
+ ✓ src/components/ProjectDashboard.whitebox.test.jsx (5 tests) 420ms
+ ✓ src/components/ProjectHealth.whitebox.test.jsx (6 tests) 431ms
+ ✓ src/components/FilesPanel.whitebox.test.jsx (11 tests) 528ms
+node.exe : Error: Not implemented: navigation (except hash changes)
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Error: Not impl...t hash changes):String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+    at module.exports (C:\Users\URVISH\devorbit-work\DevOrbit-testing\frontend\node_module
+s\jsdom\lib\jsdom\browser\not-implemented.js:9:17)
+    at navigateFetch (C:\Users\URVISH\devorbit-work\DevOrbit-testing\frontend\node_modules
+\jsdom\lib\jsdom\living\window\navigation.js:77:3)
+    at exports.navigate (C:\Users\URVISH\devorbit-work\DevOrbit-testing\frontend\node_modu
+les\jsdom\lib\jsdom\living\window\navigation.js:55:3)
+    at LocationImpl._locationObjectNavigate (C:\Users\URVISH\devorbit-work\DevOrbit-testin
+g\frontend\node_modules\jsdom\lib\jsdom\living\window\Location-impl.js:30:5)
+    at LocationImpl.assign (C:\Users\URVISH\devorbit-work\DevOrbit-testing\frontend\node_m
+odules\jsdom\lib\jsdom\living\window\Location-impl.js:206:10)
+    at Location.assign (C:\Users\URVISH\devorbit-work\DevOrbit-testing\frontend\node_modul
+es\jsdom\lib\jsdom\living\generated\Location.js:72:36)
+    at navigateTo (C:/Users/URVISH/devorbit-work/DevOrbit-testing/frontend/src/components/
+GithubIntegrationPanel.jsx:93:41)
+    at connect (C:/Users/URVISH/devorbit-work/DevOrbit-testing/frontend/src/components/Git
+hubIntegrationPanel.jsx:138:7) undefined
+ ✓ src/components/Github.whitebox.test.jsx (18 tests) 602ms
+ ❯ src/components/DocsPanel.whitebox.test.jsx (9 tests | 1 failed) 1566ms
+   ❯ the page list (3)
+     ✓ an answer without docs: managers get a hint, Viewers a short note 120ms
+     × a list error (default text) with Try again 1111ms
+     ✓ bylines: edited by someone, edited by a former member, created by a former member, no date 18ms
+   ✓ opening a page (3)
+     ✓ a missing page (404 / 400) reads "could not be found"; other errors show their text or the default 53ms
+     ✓ an answer for a page the reader already left is dropped (success and failure) 16ms
+     ✓ "All pages" works without onOpenDoc 34ms
+   ✓ the editor (3)
+     ✓ Write / Preview tabs, an empty preview, and the save button while saving 79ms
+     ✓ a failed save without a message uses the default text 17ms
+     ✓ a created page opens, and its notice disappears after 3 seconds 114ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 
+⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/DocsPanel.whitebox.test.jsx > the page 
+list > a list error (default text) with Try again
+TestingLibraryElementError: Found multiple elements with the text: 
+Setup
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<b>
+  Setup
+</b>
+
+Ignored nodes: comments, script, style
+<p
+  style="margin: 4px 0px 4px;"
+>
+  Setup
+</p>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like 
+`queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <div
+        aria-label="Documentation pages"
+        class="milestone-list"
+      >
+        <button
+          class="milestone"
+          data-testid="doc-row"
+          style="width: 100%; text-align: left; background: transparent; 
+border: 0px; padding: 0px; color: inherit; cursor: pointer;"
+          type="button"
+        >
+          <div
+            class="milestone-status violet"
+          >
+            <svg
+              class="lucide lucide-file-text"
+              fill="none"
+              height="13"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="13"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 
+2-2V7Z"
+              />
+              <path
+                d="M14 2v4a2 2 0 0 0 2 2h4"
+              />
+              <path
+                d="M10 9H8"
+              />
+              <path
+                d="M16 13H8"
+              />
+              <path
+                d="M16 17H8"
+              />
+            </svg>
+          </div>
+          <div
+            class="milestone-copy"
+          >
+            <div>
+              <b>
+                Setup
+              </b>
+            </div>
+            <p
+              style="margin: 4px 0px 4px;"
+            >
+              Setup
+            </p>
+            <small
+              class="muted"
+              style="display: block;"
+            >
+              Created by Riya · Oct 1, 2026
+            </small>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <div
+        aria-label="Documentation pages"
+        class="milestone-list"
+      >
+        <button
+          class="milestone"
+          data-testid="doc-row"
+          style="width: 100%; text-align: left; background: transparent; 
+border: 0px; padding: 0px; color: inherit; cursor: pointer;"
+          type="button"
+        >
+          <div
+            class="milestone-status violet"
+          >
+            <svg
+              class="lucide lucide-file-text"
+              fill="none"
+              height="13"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="13"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 
+2-2V7Z"
+              />
+              <path
+                d="M14 2v4a2 2 0 0 0 2 2h4"
+              />
+              <path
+                d="M10 9H8"
+              />
+              <path
+                d="M16 13H8"
+              />
+              <path
+                d="M16 17H8"
+              />
+            </svg>
+          </div>
+          <div
+            class="milestone-copy"
+          >
+            <div>
+              <b>
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 61 passed (62)
+   Start at  18:11:46
+   Duration  6.46s (environment 58%, setup 18%, tests 11%, transform 8%, import 5%)
+
+                Setup
+              </b>
+            </div>
+            <p
+              style="margin: 4px 0px 4px;"
+            >
+              Setup
+            </p>
+            <small
+              class="muted"
+              style="display: block;"
+            >
+              Created by Riya · Oct 1, 2026
+            </small>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper 
+node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/DocsPanel.whitebox.test.jsx:65:25
+     63|     expect(screen.queryByText('No documentation pages 
+yet.')).toBeNull…
+     64|     fireEvent.click(screen.getByText('Try again'));
+     65|     expect(await screen.findByText('Setup')).toBeTruthy();
+       |                         ^
+     66|   });
+     67|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+

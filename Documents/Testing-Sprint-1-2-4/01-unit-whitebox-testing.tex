@@ -1,0 +1,738 @@
+% DevOrbit - Unit and white-box testing, Sprints 1, 2 and 4 (tester: Urvish Babariya).
+% Compile: pdflatex 01-unit-whitebox-testing.tex (twice, for the table of contents).
+\documentclass[11pt,a4paper]{article}
+\input{preamble}
+\lhead{\small DevOrbit -- Unit \& white-box testing}\rhead{\small Sprints 1, 2 and 4}
+\hypersetup{pdftitle={DevOrbit - Unit and white-box testing (Sprints 1, 2, 4)}, pdfauthor={Urvish Babariya}}
+\newcommand{\src}[1]{\par\vspace{-6pt}\noindent{\scriptsize\textit{Source:} #1}\par\medskip}
+\newcommand{\proof}[1]{\par\vspace{-4pt}\noindent{\small\textit{What this shows:} #1}\par\medskip}
+\newcommand{\img}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth,height=0.4\textheight,keepaspectratio]{images/#1}\caption{#3}\end{figure}}
+\newcommand{\covtable}[1]{\begin{center}\scriptsize\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{X c c c r r r}\toprule
+ & \multicolumn{3}{c}{\textbf{Before (run 1), \%}} & \multicolumn{3}{c}{\textbf{Final: covered / total}}\\
+\textbf{File} & \textbf{Lines} & \textbf{Branch} & \textbf{Func} & \textbf{Lines} & \textbf{Branches} & \textbf{Functions}\\\midrule
+#1
+\bottomrule\end{tabularx}\end{center}}
+\begin{document}
+\begin{titlepage}\centering\vspace*{2.2cm}
+{\Huge\bfseries\color{accent} DevOrbit\par}\vspace{0.6cm}
+{\LARGE Unit and White-box Testing\par}\vspace{0.3cm}
+{\Large Sprints 1, 2 and 4 -- 100\,\% code coverage\par}\vspace{1.4cm}
+\begin{tabular}{>{\bfseries}l l}
+Document       & 1 of 5 (testing deliverables, IT314 final submission) \\
+Sprints        & 1 -- accounts, profiles, projects and roles \\
+               & 2 -- channels, tasks, Kanban board, milestones \\
+               & 4 -- GitHub, files, docs, dashboard, completion and health \\
+Result         & \textbf{100\,\% of lines, branches and functions, on backend and frontend} \\
+Tests          & Backend 1,376 passed, 0 failed \quad Frontend 1,077 passed, 0 failed \\
+Final run      & 29 November 2026, branch \texttt{test/sprint-1-2-4-unit-coverage} \\
+Tester         & Urvish Babariya \\
+Repository     & \url{https://github.com/Heer64/DevOrbit} \\
+\end{tabular}\vfill{\small Course team project -- IT314 Software Engineering\par}
+\end{titlepage}
+\tableofcontents\newpage
+% ==========================================================================================
+\section{About this document}
+I am the tester for Sprints 1, 2 and 4 of DevOrbit. This document is my report on \textbf{unit and white-box testing}: tests
+that are written by reading the code itself, so that every line, every decision (every \texttt{if}, \texttt{?:}, \texttt{||})
+and every function is run at least once by a test that checks the result.
+
+The course asks for 100\,\% code coverage. I reached it for every file that belongs to my three sprints, on both the server
+(backend) and the website (frontend), and I proved it \textbf{sprint by sprint}: each sprint has its own coverage run, with its
+own screenshots, that reports only that sprint's files. Everything here comes from real runs on my laptop and can be checked again
+with the commands in Section~\ref{sec:howto}. Next to every figure and table a \emph{Source} line names the text file it comes from.
+
+\noindent\textbf{How to read it.} Sections 2--4 give the result and the method. Sections 5--7 are the three sprints, each with its
+table and its own proof. Section 8 is what I learned from running everything again. Bugs, unreachable code and limits follow.
+The setup screenshots and the screenshot of every earlier run are kept together in Appendix~\ref{app:shots}, so they do not get in
+the way.
+
+\section{The result at a glance}
+\begin{center}\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{X r r}\toprule
+\textbf{What I measured} & \textbf{Backend} & \textbf{Frontend}\\\midrule
+Files that belong to Sprints 1, 2 and 4 & 50 & 29\\
+Lines run by the tests & 7,775 of 7,775 (100\,\%) & 1,722 of 1,722 (100\,\%)\\
+Branches (decisions) run both ways & 2,599 of 2,599 (100\,\%) & 2,199 of 2,199 (100\,\%)\\
+Functions called & 417 of 417 (100\,\%) & 563 of 563 (100\,\%)\\
+Tests in the whole project (all pass) & 1,376 & 1,077\\
+New white-box tests I wrote & 175 in 4 files & 294 in 23 files\\
+Strict check \texttt{npm run test:coverage:check} & \PASS & \PASS\\
+\bottomrule\end{tabularx}\end{center}
+
+\src{\path{evidence/01-unit/final-backend-coverage.txt}, line 1418 (\texttt{pass 1376}, \texttt{fail 0}) and line 1484 (\texttt{all files | 100.00 | 100.00 | 100.00}); \path{evidence/01-unit/final-frontend-coverage-check.txt}, line 494 (\texttt{Tests 1077 passed}) and line 506 (\texttt{All files | 100 | 100 | 100 | 100}); totals of lines, branches and functions: \path{final-backend-lcov.info} and \path{final-frontend-lcov.info}.}
+\noindent What I found on the way:
+\begin{itemize}
+\item \textbf{3 bugs} that the earlier tests had missed (Section~\ref{sec:defects}). All three only show up when things happen in an
+  unusual order or something fails, which is exactly what white-box testing is good at finding.
+\item \textbf{14 branches that can never run}, because another part of the code already makes the decision. I marked them with
+  a comment that explains why (Section~\ref{sec:unreachable}). I did not change how the program works.
+\item \textbf{1 coverage result that depended on luck.} Running everything again showed one file at 88\,\% in one run and 100\,\%
+  in the next. I found why and added 2 tests that make it 100\,\% every time (Section~\ref{sec:repeat}).
+\end{itemize}
+
+\img{coverage-backend-final.png}{0.6}{Backend, final run of \texttt{npm run test:coverage:check} (all three sprints): 1,376 tests passed, 0 failed, and all 50 files at 100\,\%}
+\proof{the end of the backend test run on my laptop. At the top: \texttt{pass 1376}, \texttt{fail 0}. Below, one row per file with
+its line, branch and function coverage; the ``uncovered lines'' column is empty and ``all files'' is 100.00 three times.}
+\src{\path{evidence/01-unit/final-backend-coverage.txt} (full output of this run: line 1418 \texttt{pass 1376}, line 1484 \texttt{all files}) and \path{evidence/01-unit/final-backend-lcov.info}}
+
+\img{coverage-frontend-final.png}{0.82}{Frontend, final run of \texttt{npm run test:coverage:check}: 117 test files and 1,077 tests passed; All files 100\,\%}
+\proof{the end of the frontend run. ``Test Files 117 passed'', ``Tests 1077 passed'', and the coverage table shows 100 in every
+column (statements, branches, functions, lines) for every file.}
+\src{\path{evidence/01-unit/final-frontend-coverage-check.txt} (full output of this run: line 494 \texttt{Tests 1077 passed}, line 506 \texttt{All files}) and \path{evidence/01-unit/final-frontend-lcov.info}}
+
+\section{What I tested}
+\subsection{The user stories}
+\begin{center}\small\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{l l X}\toprule
+\textbf{Sprint} & \textbf{Stories} & \textbf{In plain words}\\\midrule
+1 & US-01, 02, 03 & Sign up, log in (locked for a while after 5 wrong passwords), log out \\
+1 & US-05 & Edit my profile: name, username, bio, headline, skills, links and photo (JPEG or PNG, up to 2 MB) \\
+1 & US-08 & Create a project: name, description, a domain from a fixed list, Public or Private, starting members \\
+1 & US-09 & Project roles (Owner, Admin, Contributor, Viewer), checked by the server \\
+2 & US-16, 18, 63 & Project chat channels, @mentions, creating a channel \\
+2 & US-21, 22, 24, 67 & Creating, assigning, moving and editing tasks \\
+2 & US-25, 26, 27, 28 & Milestones and their progress; the Kanban board \\
+2 & US-71 & ``My tasks'' on the personal dashboard \\
+4 & US-31 to 34 & Connect GitHub, choose a repository, manage the connection, show GitHub events in the feed \\
+4 & US-37, 38 & Project files (up to 10 MB) and Markdown documentation pages \\
+4 & US-39, 40, 15 & Project dashboard, project health, mark a project complete or reopen it \\
+\bottomrule\end{tabularx}\end{center}
+
+\subsection{Which files count}
+A file counts when its main job belongs to one of those stories. The list is written in the code, so nobody has to trust me on
+it: \path{backend/scripts/coverage.js} and \path{frontend/vite.config.js}. Files of Sprints 3, 5, 6 and 7 belong to my
+teammate Sumit's testing and are not counted here. The full list, sprint by sprint, is in Sections~\ref{sec:s1} to~\ref{sec:s4}.
+
+% ==========================================================================================
+\section{How I wrote the tests}
+I worked in rounds. After each run I opened the coverage report, listed every line and decision that no test had reached yet,
+read the code around it, and wrote a test that goes exactly there and checks the answer. Every test name says which user story
+it belongs to. These were the main ways I reached the hard parts.
+
+\subsection{Taking every decision both ways}
+For every \texttt{if} there is a test where it is true and one where it is false. The coverage tool also counts small decisions
+like \texttt{user.skills || []} (``use an empty list if there are no skills''). To reach the ``empty list'' side I saved records
+straight into MongoDB without that field, the way old data from before a feature existed would look.
+
+\subsection{Limits: the last allowed value and the first refused one}
+\begin{center}\small\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{X l l}\toprule
+\textbf{Limit} & \textbf{Accepted} & \textbf{Refused}\\\midrule
+Sign-up name / password & 80 / 128 characters & 81 / 129 \\
+Project name / description & 80 / 2,000 & 81 / 2,001 \\
+Project tags / progress & 20 tags; 100 & 21 tags; $-1$, 101, ``lots'' \\
+Profile name / headline & 80 / 120 & 81 / 121 \\
+Starting member (email or username) & 254 characters & 255 \\
+Task title / description & 200 / 2,000 & 201 / 2,001 \\
+Channel description & 200 & 201 \\
+Milestone description & 1,000 & 1,001 \\
+\bottomrule\end{tabularx}\end{center}
+
+\subsection{Making the database fail on purpose}
+Almost every server route ends with ``if something goes wrong, answer with an error''. That part only runs when MongoDB fails,
+which never happens in a normal test. So I wrote a small helper, \path{backend/test/dbFailure.js}, that makes one kind of record
+(for example all \texttt{Project} reads) fail for the length of one request and then puts everything back:
+\begin{lstlisting}
+// backend/test/dbFailure.js (shortened)
+export function breakDatabase(modelName, { skip = 0, mode = 'error' } = {}) {
+  ...                                    // wraps the 3 places Mongoose talks to MongoDB:
+  wrap(mongoose.Query.prototype, 'exec', ...);       // find, findOne, updateOne, ...
+  wrap(mongoose.Aggregate.prototype, 'exec', ...);   // aggregate
+  wrap(mongoose.Model.prototype, 'save', ...);       // save, create
+  return restore;                        // undo it after the request
+}
+\end{lstlisting}
+With \texttt{skip: 1} the first query still works (the login check) and the next one fails. With \texttt{mode: 'missing'} the
+next query finds nothing, which tests ``the account was deleted a moment ago''. Every one of these tests also checks that the
+user only sees \emph{``Something went wrong. Please try again.''} and never the internal error (requirement NFR-23).
+
+\subsection{Replacing parts I do not want to call for real}
+\begin{itemize}
+\item \textbf{A fake GitHub.} Instead of calling github.com, the tests answer every GitHub request from a table: success, 403,
+  422, rate limit with a reset time, server errors, an answer that is not JSON, and no network at all.
+\item \textbf{Pretend failures.} I made single functions fail on purpose: a message update that finds nothing (the author deleted
+  it a moment earlier), deleting an old photo file failing, a username check that always says ``taken''.
+\item \textbf{Simple stand-ins for child components.} On the frontend the thread panel, Kanban board, comments and confirm dialog
+  have their own tests, so inside the bigger panels I replaced them with tiny versions. That let me reach checks such as
+  ``Cancel is ignored while saving'', which the real dialog never lets through.
+\end{itemize}
+
+\subsection{Answers that arrive at the wrong moment}
+A website asks the server for data and the answer comes back later. Many decisions in the frontend are about that moment: the
+user already closed the panel, switched channel or switched project. To test them I used promises that the test itself resolves
+when it wants:
+\begin{lstlisting}
+const older = deferred();                       // an answer I control
+fireEvent.click(await screen.findByText('Show older messages'));
+fireEvent.click(screen.getByRole('button', { name: 'design' }));   // switch channel meanwhile
+await act(async () => older.resolve({ messages: [msg('m0', 'Oldest', 0)] }));
+// ...then check what the user sees
+\end{lstlisting}
+This is how I found bug D-S2-1.
+
+% ==========================================================================================
+\clearpage
+\section{Sprint 1: accounts, profiles, projects and roles}\label{sec:s1}
+\textbf{Stories:} US-01, 02, 03, 05, 08, 09. \quad \textbf{Result:} 11 backend files and 8 frontend files, all at 100\,\%.
+The ``before'' columns show where each file was when I started; ``--'' means the file had no branches or functions to count.
+
+\subsection*{Backend}
+\covtable{
+\path{routes/auth.js} & 92 & 67 & 100 & 249/249 & 87/87 & 17/17 \\
+\path{routes/profile.js} & 89 & 78 & 84 & 272/272 & 106/106 & 19/19 \\
+\path{routes/projects.js} & 94 & 84 & 100 & 459/459 & 237/237 & 34/34 \\
+\path{middleware/auth.js} & 96 & 95 & 100 & 50/50 & 22/22 & 1/1 \\
+\path{lib/permissions.js} & 98 & 97 & 95 & 173/173 & 99/99 & 20/20 \\
+\path{lib/projectAccess.js} & 91 & 90 & 100 & 68/68 & 23/23 & 5/5 \\
+\path{lib/avatar.js} & 92 & 85 & 88 & 120/120 & 49/49 & 17/17 \\
+\path{lib/projectSetup.js} & 100 & 93 & 100 & 147/147 & 77/77 & 13/13 \\
+\path{models/User.js} & 100 & 100 & -- & 41/41 & 1/1 & 0/0 \\
+\path{models/Project.js} & 100 & 100 & -- & 38/38 & 1/1 & 0/0 \\
+\path{models/Session.js} & 100 & 100 & -- & 13/13 & 1/1 & 0/0 \\
+\midrule\textbf{Sprint 1 total (11 files)} & & & & \textbf{1630/1630} & \textbf{703/703} & \textbf{126/126} \\
+}
+\subsection*{Frontend}
+\covtable{
+\path{pages/LoginPage.jsx} & 75 & 79 & 50 & 20/20 & 19/19 & 6/6 \\
+\path{pages/SignupPage.jsx} & 0 & 0 & 0 & 16/16 & 6/6 & 5/5 \\
+\path{components/AuthLayout.jsx} & 78 & 64 & 50 & 9/9 & 11/11 & 4/4 \\
+\path{context/AuthContext.jsx} & 5 & 0 & 6 & 56/56 & 14/14 & 16/16 \\
+\path{pages/ProfilePage.jsx} & 67 & 53 & 50 & 121/121 & 172/172 & 52/52 \\
+\path{components/TeamPanel.jsx} & 91 & 70 & 76 & 67/67 & 70/70 & 21/21 \\
+\path{roles.js} & 96 & 88 & 86 & 23/23 & 41/41 & 14/14 \\
+\path{domains.js} & 100 & 67 & 100 & 6/6 & 6/6 & 3/3 \\
+\midrule\textbf{Sprint 1 total (8 files)} & & & & \textbf{318/318} & \textbf{339/339} & \textbf{121/121} \\
+}
+\src{``Before'' columns: \path{evidence/01-unit/run1-backend-lcov.info} and \path{evidence/01-unit/run1-frontend-lcov.info}; ``Final'' columns: the per-sprint lcov files below, which match \path{evidence/01-unit/final-backend-lcov.info} and \path{evidence/01-unit/final-frontend-lcov.info}. Test files: Appendix~\ref{app:files}.}
+\subsection*{Proof: Sprint 1's own coverage run}
+These runs report \emph{only} Sprint 1's files. Every test of the project still runs (the backend has 1,376, the frontend
+1,077); only the report is limited, so it shows exactly the files in the tables above. The commands are in Section~\ref{sec:howto}.
+\img{s1-backend.png}{0.62}{Sprint 1, backend: \texttt{node scripts/coverage.js -{}-check -{}-sprint=1}: 1,376 tests passed, 0 failed; the 11 Sprint 1 files at 100\,\%}
+\proof{only the 11 Sprint 1 files are listed, each at 100.00 for lines, branches and functions, and so is ``all files''.
+With \texttt{-{}-check} the run would end with an error if any of these numbers were below 100.}
+\src{\path{evidence/01-unit/per-sprint/backend-sprint1.txt}: line 1 ``Coverage report for: Sprint 1 \ldots\ (11 files)'', line 1414 \texttt{pass}, line 1441 \texttt{all files}; per-file numbers: \path{per-sprint/backend-lcov-sprint1.info}}
+\img{s1-frontend.png}{0.68}{Sprint 1, frontend: \texttt{COVERAGE\_SPRINT=1} and \texttt{npm run test:coverage:check}: 117 test files and 1,077 tests passed; the 8 Sprint 1 files at 100\,\%}
+\proof{the table lists only the 8 Sprint 1 files, with 100 in all four columns and nothing under ``Uncovered Line \#s''.}
+\src{\path{evidence/01-unit/per-sprint/frontend-sprint1.txt}: line 468 \texttt{Tests 1077 passed}, line 480 \texttt{All files}, followed by the file rows}
+\img{s1-frontend-html.png}{0.95}{Sprint 1, frontend HTML report (\texttt{frontend/coverage/sprint-1/index.html}): 318/318 lines, 339/339 branches, 121/121 functions}
+\proof{the browser report of the same run. The totals at the top are exactly the ``Sprint 1 total'' row of the frontend table
+above, and every bar is fully green.}
+\src{\path{evidence/01-unit/per-sprint/frontend-lcov-sprint1.info} (the HTML report is built from this data)}
+
+\noindent\textbf{What the tests check, in short.}
+\begin{itemize}
+\item Sign up refuses an empty form, a name of 81 characters and a password of 129 characters; a name with no letters at all still
+  gets a username (``developer…''); two sign-ups with the same email at the same moment are stopped by the database (409).
+\item Log in with an empty form is refused; an old account without a username gets one; a session cookie that is missing,
+  belongs to a deleted account or meets a database failure is handled correctly.
+\item The profile accepts headline 120 and refuses 121; a photo stays saved even if deleting the old photo fails; a person stored
+  without a skills list is shown with an empty list.
+\item Projects: bad IDs give 400, unknown projects 404; 21 tags, progress 101 and a description of 2,001 characters are refused;
+  members whose account was deleted are shown as ``Former member'' and logged as ``a former user''.
+\item Roles: nobody, not even the Owner, may act on the Owner; Contributors and Viewers can hand out no role at all.
+\item Frontend: the sign-up and log-in pages (including the ``server unreachable'' hint), the saved session, the profile page
+  (with a full, an empty and no account at all), and the team panel (remove, transfer ownership and leave, also when they fail).
+\end{itemize}
+
+% ==========================================================================================
+\clearpage
+\section{Sprint 2: channels, tasks, Kanban and milestones}\label{sec:s2}
+\textbf{Stories:} US-16, 18, 21, 22, 24--28, 63, 67, 71. \quad \textbf{Result:} 11 backend files and 11 frontend files, all at 100\,\%.
+\subsection*{Backend}
+\covtable{
+\path{routes/channels.js} & 96 & 85 & 100 & 323/323 & 92/92 & 11/11 \\
+\path{lib/channels.js} & 100 & 88 & 100 & 43/43 & 9/9 & 2/2 \\
+\path{lib/mentions.js} & 100 & 86 & 100 & 101/101 & 30/30 & 8/8 \\
+\path{models/Channel.js} & 100 & 100 & -- & 55/55 & 1/1 & 0/0 \\
+\path{models/Message.js} & 100 & 100 & 100 & 85/85 & 2/2 & 1/1 \\
+\path{routes/tasks.js} & 92 & 88 & 100 & 1017/1017 & 276/276 & 22/22 \\
+\path{models/Task.js} & 100 & 100 & -- & 81/81 & 1/1 & 0/0 \\
+\path{routes/milestones.js} & 94 & 78 & 100 & 227/227 & 93/93 & 10/10 \\
+\path{models/Milestone.js} & 100 & 100 & -- & 39/39 & 1/1 & 0/0 \\
+\path{lib/realtime.js} & 99 & 55 & 100 & 321/321 & 158/158 & 28/28 \\
+\path{routes/myTasks.js} & 95 & 83 & 100 & 152/152 & 26/26 & 9/9 \\
+\midrule\textbf{Sprint 2 total (11 files)} & & & & \textbf{2444/2444} & \textbf{689/689} & \textbf{91/91} \\
+}
+\subsection*{Frontend}
+\covtable{
+\path{components/ChatPanel.jsx} & 88 & 70 & 84 & 137/137 & 201/201 & 54/54 \\
+\path{components/MentionTextarea.jsx} & 95 & 83 & 91 & 42/42 & 60/60 & 11/11 \\
+\path{components/MentionText.jsx} & 100 & 100 & 100 & 1/1 & 2/2 & 2/2 \\
+\path{components/mentions.js} & 100 & 84 & 100 & 51/51 & 68/68 & 9/9 \\
+\path{components/TasksPanel.jsx} & 77 & 70 & 73 & 190/190 & 284/284 & 77/77 \\
+\path{components/KanbanBoard.jsx} & 93 & 85 & 76 & 73/73 & 80/80 & 33/33 \\
+\path{components/kanbanLogic.js} & 100 & 85 & 100 & 24/24 & 27/27 & 10/10 \\
+\path{components/MilestonesPanel.jsx} & 4 & 0 & 0 & 79/79 & 86/86 & 26/26 \\
+\path{realtime.js} & 0 & 0 & 0 & 43/43 & 30/30 & 17/17 \\
+\path{pages/DashboardPage.jsx} & 84 & 71 & 52 & 62/62 & 103/103 & 29/29 \\
+\path{components/DashboardTasks.jsx} & 100 & 82 & 100 & 47/47 & 71/71 & 23/23 \\
+\midrule\textbf{Sprint 2 total (11 files)} & & & & \textbf{749/749} & \textbf{1012/1012} & \textbf{291/291} \\
+}
+\src{``Before'' columns: \path{evidence/01-unit/run1-backend-lcov.info} and \path{evidence/01-unit/run1-frontend-lcov.info}; ``Final'' columns: the per-sprint lcov files below, which match \path{evidence/01-unit/final-backend-lcov.info} and \path{evidence/01-unit/final-frontend-lcov.info}. Test files: Appendix~\ref{app:files}.}
+\subsection*{Proof: Sprint 2's own coverage run}
+These runs report \emph{only} Sprint 2's files. Every test of the project still runs (the backend has 1,376, the frontend
+1,077); only the report is limited, so it shows exactly the files in the tables above. The commands are in Section~\ref{sec:howto}.
+\img{s2-backend.png}{0.62}{Sprint 2, backend: \texttt{node scripts/coverage.js -{}-check -{}-sprint=2}: 1,375 of 1,376 tests passed; the 11 Sprint 2 files at 100\,\%}
+\proof{only the 11 Sprint 2 files are listed, each at 100.00 for lines, branches and functions, and so is ``all files''.
+With \texttt{-{}-check} the run would end with an error if any of these numbers were below 100. The one failed test (\texttt{fail 1}) is not a Sprint 2 test: it is the Sprint 6 speed test NFR-1a, which only fails when coverage slows the server down. It passes in a normal run; see Section~\ref{sec:repeat}.}
+\src{\path{evidence/01-unit/per-sprint/backend-sprint2.txt}: line 1 ``Coverage report for: Sprint 2 \ldots\ (11 files)'', line 1404 \texttt{pass}, line 1430 \texttt{all files}; per-file numbers: \path{per-sprint/backend-lcov-sprint2.info}}
+\img{s2-frontend.png}{0.68}{Sprint 2, frontend: \texttt{COVERAGE\_SPRINT=2} and \texttt{npm run test:coverage:check}: 117 test files and 1,077 tests passed; the 11 Sprint 2 files at 100\,\%}
+\proof{the table lists only the 11 Sprint 2 files, with 100 in all four columns and nothing under ``Uncovered Line \#s''.}
+\src{\path{evidence/01-unit/per-sprint/frontend-sprint2.txt}: line 472 \texttt{Tests 1077 passed}, line 484 \texttt{All files}, followed by the file rows}
+\img{s2-frontend-html.png}{0.95}{Sprint 2, frontend HTML report (\texttt{frontend/coverage/sprint-2/index.html}): 749/749 lines, 1012/1012 branches, 291/291 functions}
+\proof{the browser report of the same run. The totals at the top are exactly the ``Sprint 2 total'' row of the frontend table
+above, and every bar is fully green.}
+\src{\path{evidence/01-unit/per-sprint/frontend-lcov-sprint2.info} (the HTML report is built from this data)}
+
+\noindent\textbf{What the tests check, in short.}
+\begin{itemize}
+\item Tasks: titles of 200 / 201 and descriptions of 2,000 / 2,001 characters, unknown statuses and priorities, IDs that are not
+  IDs, non-members of a Public project (403), assigning a task to someone whose account was deleted, and moving a task that
+  belongs to a milestone.
+\item Channels: an unknown channel (404), a message with no text field, a description of 200 / 201 characters, and an edit that
+  arrives after the author deleted the message (409).
+\item @mentions with members stored as plain IDs and as full user records.
+\item Live updates: a connection without a valid token is refused, joining with no project ID is refused, every ``send an
+  update'' helper ignores incomplete data, and removing someone's access never crashes the server.
+\item Frontend: chat (loading, older pages, sending while the channel is still loading, new channels, threads, live events), the
+  @mention box (every key), the task list (status changes, delete, the form, conflicts with another user's change, project
+  switches), the Kanban board (drag and drop), milestones and the personal dashboard.
+\end{itemize}
+
+% ==========================================================================================
+\clearpage
+\section{Sprint 4: GitHub, files, docs, dashboard, completion and health}\label{sec:s4}
+\textbf{Stories:} US-15, 31--34, 37--40. \quad \textbf{Result:} 28 backend files and 10 frontend files, all at 100\,\%.
+\subsection*{Backend}
+\covtable{
+\path{lib/githubCrypto.js} & 100 & 90 & 100 & 44/44 & 23/23 & 4/4 \\
+\path{lib/githubOAuth.js} & 97 & 93 & 85 & 143/143 & 49/49 & 13/13 \\
+\path{lib/githubRepos.js} & 100 & 93 & 100 & 219/219 & 111/111 & 12/12 \\
+\path{lib/githubConnection.js} & 100 & 97 & 87 & 241/241 & 129/129 & 15/15 \\
+\path{lib/githubWebhookSetup.js} & 95 & 60 & 100 & 105/105 & 47/47 & 5/5 \\
+\path{lib/githubWebhooks.js} & 96 & 84 & 95 & 230/230 & 121/121 & 20/20 \\
+\path{lib/githubEvents.js} & 100 & 81 & 100 & 173/173 & 88/88 & 14/14 \\
+\path{lib/githubEventGate.js} & 100 & 62 & 100 & 57/57 & 20/20 & 5/5 \\
+\path{routes/github.js} & 97 & 81 & 100 & 547/547 & 187/187 & 18/18 \\
+\path{routes/githubRepository.js} & 98 & 92 & 100 & 229/229 & 54/54 & 6/6 \\
+\path{routes/githubWebhook.js} & 97 & 91 & 78 & 254/254 & 78/78 & 18/18 \\
+\path{models/GithubConnection.js} & 100 & 100 & 100 & 110/110 & 3/3 & 2/2 \\
+\path{models/GithubFeedKey.js} & 100 & 100 & -- & 20/20 & 1/1 & 0/0 \\
+\path{models/GithubOAuthState.js} & 100 & 100 & -- & 24/24 & 1/1 & 0/0 \\
+\path{models/GithubOAuthCancelledState.js} & 100 & 100 & -- & 14/14 & 1/1 & 0/0 \\
+\path{models/WebhookDelivery.js} & 100 & 100 & -- & 42/42 & 1/1 & 0/0 \\
+\path{lib/projectFiles.js} & 94 & 78 & 100 & 149/149 & 29/29 & 10/10 \\
+\path{routes/projectFiles.js} & 92 & 85 & 88 & 220/220 & 49/49 & 8/8 \\
+\path{models/ProjectFile.js} & 100 & 100 & -- & 54/54 & 1/1 & 0/0 \\
+\path{lib/docs.js} & 100 & 100 & 100 & 92/92 & 37/37 & 5/5 \\
+\path{routes/docs.js} & 95 & 89 & 100 & 150/150 & 44/44 & 9/9 \\
+\path{models/DocPage.js} & 100 & 100 & -- & 47/47 & 1/1 & 0/0 \\
+\path{lib/projectDashboard.js} & 100 & 100 & 100 & 131/131 & 19/19 & 9/9 \\
+\path{lib/dashboardRules.js} & 100 & 92 & 100 & 134/134 & 53/53 & 10/10 \\
+\path{routes/dashboard.js} & 96 & 80 & 100 & 47/47 & 4/4 & 1/1 \\
+\path{lib/projectCompletion.js} & 94 & 91 & 67 & 66/66 & 28/28 & 6/6 \\
+\path{lib/projectHealth.js} & 100 & 100 & 100 & 81/81 & 8/8 & 4/4 \\
+\path{lib/healthRules.js} & 100 & 100 & 100 & 78/78 & 20/20 & 6/6 \\
+\midrule\textbf{Sprint 4 total (28 files)} & & & & \textbf{3701/3701} & \textbf{1207/1207} & \textbf{200/200} \\
+}
+\subsection*{Frontend}
+\covtable{
+\path{components/GithubIntegrationPanel.jsx} & 96 & 90 & 86 & 100/100 & 203/203 & 22/22 \\
+\path{components/GithubRepositoryPicker.jsx} & 100 & 91 & 100 & 47/47 & 54/54 & 13/13 \\
+\path{components/GithubWebhookStatus.jsx} & 95 & 74 & 86 & 19/19 & 43/43 & 7/7 \\
+\path{components/activityDisplay.js} & 100 & 79 & 100 & 27/27 & 39/39 & 4/4 \\
+\path{components/FilesPanel.jsx} & 87 & 75 & 79 & 90/90 & 93/93 & 19/19 \\
+\path{components/DocsPanel.jsx} & 96 & 82 & 86 & 89/89 & 114/114 & 29/29 \\
+\path{components/markdown.jsx} & 99 & 91 & 100 & 140/140 & 113/113 & 10/10 \\
+\path{components/ProjectDashboard.jsx} & 100 & 92 & 100 & 70/70 & 118/118 & 25/25 \\
+\path{components/ProjectCompletion.jsx} & 100 & 69 & 83 & 23/23 & 16/16 & 6/6 \\
+\path{components/ProjectHealth.jsx} & 100 & 75 & 100 & 50/50 & 55/55 & 16/16 \\
+\midrule\textbf{Sprint 4 total (10 files)} & & & & \textbf{655/655} & \textbf{848/848} & \textbf{151/151} \\
+}
+\src{``Before'' columns: \path{evidence/01-unit/run1-backend-lcov.info} and \path{evidence/01-unit/run1-frontend-lcov.info}; ``Final'' columns: the per-sprint lcov files below, which match \path{evidence/01-unit/final-backend-lcov.info} and \path{evidence/01-unit/final-frontend-lcov.info}. Test files: Appendix~\ref{app:files}.}
+\subsection*{Proof: Sprint 4's own coverage run}
+These runs report \emph{only} Sprint 4's files. Every test of the project still runs (the backend has 1,376, the frontend
+1,077); only the report is limited, so it shows exactly the files in the tables above. The commands are in Section~\ref{sec:howto}.
+\img{s4-backend.png}{0.62}{Sprint 4, backend: \texttt{node scripts/coverage.js -{}-check -{}-sprint=4}: 1,376 tests passed, 0 failed; the 28 Sprint 4 files at 100\,\%}
+\proof{only the 28 Sprint 4 files are listed, each at 100.00 for lines, branches and functions, and so is ``all files''.
+With \texttt{-{}-check} the run would end with an error if any of these numbers were below 100.}
+\src{\path{evidence/01-unit/per-sprint/backend-sprint4.txt}: line 1 ``Coverage report for: Sprint 4 \ldots\ (28 files)'', line 1404 \texttt{pass}, line 1447 \texttt{all files}; per-file numbers: \path{per-sprint/backend-lcov-sprint4.info}}
+\img{s4-frontend.png}{0.68}{Sprint 4, frontend: \texttt{COVERAGE\_SPRINT=4} and \texttt{npm run test:coverage:check}: 117 test files and 1,077 tests passed; the 10 Sprint 4 files at 100\,\%}
+\proof{the table lists only the 10 Sprint 4 files, with 100 in all four columns and nothing under ``Uncovered Line \#s''.}
+\src{\path{evidence/01-unit/per-sprint/frontend-sprint4.txt}: line 453 \texttt{Tests 1077 passed}, line 465 \texttt{All files}, followed by the file rows}
+\img{s4-frontend-html.png}{0.95}{Sprint 4, frontend HTML report (\texttt{frontend/coverage/sprint-4/index.html}): 655/655 lines, 848/848 branches, 151/151 functions}
+\proof{the browser report of the same run. The totals at the top are exactly the ``Sprint 4 total'' row of the frontend table
+above, and every bar is fully green.}
+\src{\path{evidence/01-unit/per-sprint/frontend-lcov-sprint4.info} (the HTML report is built from this data)}
+
+\noindent\textbf{What the tests check, in short.}
+\begin{itemize}
+\item GitHub authorization: every way the return from GitHub can end (denied, expired, a state used twice, a cookie that does
+  not match, a project deleted meanwhile, settings removed meanwhile, re-authorizing a project with no name).
+\item Repositories and webhooks: every GitHub answer (success, 403, 422 ``already exists'', rate limits with and without a reset
+  time, server errors, not JSON, no network), a shared webhook, a webhook for a repository without an ID.
+\item Webhook deliveries: wrong signatures, JSON that is not an object, duplicates, retries, and the case where an event is lost
+  (bug D-S4-1).
+\item Files and docs: a broken upload, storage that refuses the file, a download that fails before or half way (bug D-S4-2), and
+  old pages saved without content.
+\item Frontend: the GitHub panel in every state, the repository picker, the webhook status, files (sizes, icons, errors, the
+  ``Uploaded'' notice that disappears after 3 seconds), docs (editor, preview, Cancel), the dashboard, health and the
+  complete / reopen dialog.
+\end{itemize}
+
+% ==========================================================================================
+% ==========================================================================================
+\clearpage
+\section{Running everything again}\label{sec:repeat}
+A test result is only worth something if it comes out the same every time. Before this report I ran the full backend check three
+more times, one after another, with no change to the code in between. (I meant these to be the per-sprint runs, but the
+per-sprint switch was not yet in my copy of the code, so each run reported all 50 files. That made them a useful repeat test.)
+
+\begin{center}\small\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{l c c c c X}\toprule
+\textbf{Run} & \textbf{Passed / failed} & \textbf{Lines} & \textbf{Branches} & \textbf{Functions} & \textbf{Check}\\\midrule
+Repeat 1 & 1,374 / 0 & 100.00 & 100.00 & 100.00 & passed \\
+Repeat 2 & 1,374 / 0 & 99.94 & 99.96 & 100.00 & \textbf{failed}: below 100\,\% \\
+Repeat 3 & 1,373 / 1 & 100.00 & 100.00 & 100.00 & \textbf{failed}: 1 test (NFR-1a) \\
+\bottomrule\end{tabularx}\end{center}
+\src{\path{evidence/01-unit/repeat-runs/}: \path{repeat-run-1-backend.txt} (line 1405 \texttt{pass}, line 1479 \texttt{all files}), \path{repeat-run-2-backend.txt} (line 1411 the threshold errors, line 1420 \path{channels.js} at 88.37, line 1483 \texttt{all files}) and \path{repeat-run-3-backend.txt} (line 1405 \texttt{pass}, line 1475 the failing test). Screenshots of runs 1 and 3: Appendix~\ref{app:shots}.}
+\noindent Two different things went wrong, and only the first was about my work.
+
+\subsection{Finding 1: one file's coverage depended on luck}
+In repeat run 2, \path{lib/channels.js} was at 88.37\,\% of lines, with lines 20--24 not run. In the runs before and after it
+was at 100\,\%. Those lines handle a race: two requests try to create a project's \#general channel at the same moment, the
+database refuses the second one (duplicate key, error code 11000), and the code then reads the channel the first one created.
+\begin{lstlisting}
+// backend/src/lib/channels.js
+  try {
+    return await Channel.create({ project: projectId, name: DEFAULT_CHANNEL, ... });
+  } catch (error) {
+    if (error.code === 11000) {                       // line 20: the other request won the race
+      return Channel.findOne({ project: projectId, name: DEFAULT_CHANNEL });
+    }
+    throw error;                                      // any other error is passed on
+  }
+\end{lstlisting}
+The app code is correct. The weakness was in the tests: no test aimed at these lines. They only ran when two requests in some
+other test happened to collide, which depends on timing. A coverage number that depends on luck cannot be trusted, so I added two
+tests to \path{backend/test/sprint2.whitebox.test.js} that force the race instead of waiting for it:
+\begin{lstlisting}
+test('US-16 #general race: a duplicate-key error returns the channel the other call created', async (t) => {
+  const findOne = t.mock.method(Channel, 'findOne', async () => winner);   // the channel the other call saved
+  findOne.mock.mockImplementationOnce(async () => null);                  // first look: "no #general yet"
+  t.mock.method(Channel, 'create', async () => { const e = new Error('E11000'); e.code = 11000; throw e; });
+  assert.equal(await ensureDefaultChannel(project), winner);
+});
+test('US-16 #general race: any other database error is passed on, not swallowed', ...);   // 'disk full' -> rejects
+\end{lstlisting}
+Now these lines run in every run, by design. That is why the project has 1,376 backend tests instead of 1,374, and why every
+run after this change (the three per-sprint runs and the final run) shows \path{lib/channels.js} at 100\,\%. The coverage tool
+now also counts one more small decision in this file (9 branches instead of 8), so Sprint 2 has 689 backend branches and the
+backend as a whole 2,599, all covered.
+\img{repeat-run-2.png}{0.55}{Repeat run 2: \texttt{lib/channels.js} at 88.37\,\% (lines 20--24), so the check stops at 99.94\,\% lines and 99.96\,\% branches}
+\proof{the same code and the same tests as the run before, but a different result. The two ``Error: \ldots does not meet
+threshold of 100\,\%'' lines are the check doing its job.}
+\src{\path{evidence/01-unit/repeat-runs/repeat-run-2-backend.txt}, lines 1411--1412 (threshold errors) and 1420 (\path{channels.js})}
+
+\subsection{Finding 2: a speed test that only fails with coverage on}
+In repeat run 3, and again in the Sprint 2 run (Section~\ref{sec:s2}), one test failed: \emph{``NFR-1a: 100 users opening the
+feed at once (2,000 posts, first request also ranks) load within 3 s''} in \path{backend/test/trending.test.js}. It is a Sprint 6
+test (my teammate Sumit's area), not one of mine. With coverage on, the 100 loads took 3,966\,ms and 4,366\,ms, more than the 3,000\,ms
+limit. Coverage makes the server slower, because it records every line and branch while the code runs. The same thing happened
+once before, in run 5.
+
+To check that it is only the coverage slowdown, I ran that test file on its own without coverage:
+\texttt{node -{}-test test/trending.test.js}. All 11 tests passed, NFR-1a included. So this is not a performance bug and does not
+affect my coverage numbers; the real speed measurements, without coverage, are in Document 5 (non-functional testing).
+\img{nfr1a-coverage-fail.png}{0.85}{With coverage on: NFR-1a failed because 100 feed loads took 4,366\,ms (limit 3,000\,ms)}
+\proof{the failing test is in \texttt{test/trending.test.js} (Sprint 6), and it fails on time only: the assertion says ``100
+concurrent feed loads took 4366 ms''.}
+\src{\path{evidence/01-unit/per-sprint/backend-sprint2.txt}, lines 1434--1438; also \path{repeat-runs/repeat-run-3-backend.txt}, lines 1475--1479}
+\img{nfr1a-normal-run.png}{0.3}{Without coverage: \texttt{node -{}-test test/trending.test.js}: 11 tests, 11 passed, 0 failed}
+\proof{the same test passes as soon as coverage is off.}
+\src{\path{evidence/01-unit/per-sprint/nfr1a-normal-run.txt}: line 63 \texttt{ok 11 - NFR-1a \ldots}, lines 71--72 \texttt{pass 11}, \texttt{fail 0}}
+
+\section{How coverage grew, run by run}\label{sec:growth}
+I did not get to 100\,\% in one go. These are the totals after each round. The screenshots I took at the time are in
+Appendix~\ref{app:shots}.
+\begin{center}\small\rowcolors{2}{white}{headgray}
+\begin{tabular}{l r r r r r r}\toprule
+ & \multicolumn{3}{c}{\textbf{Backend \%}} & \multicolumn{3}{c}{\textbf{Frontend \%}}\\
+\textbf{Run} & \textbf{Lines} & \textbf{Branches} & \textbf{Functions} & \textbf{Lines} & \textbf{Branches} & \textbf{Functions}\\\midrule
+1 -- sprint tests only & 96.09 & 85.24 & 95.66 & 80.09 & 72.59 & 70.39\\
+2 -- + Sprint 1 tests & 97.34 & 87.53 & 96.14 & 87.23 & 77.70 & 80.67\\
+3 -- + Sprint 2 tests & 98.88 & 91.91 & 96.14 & 98.67 & 92.45 & 97.70\\
+5 -- + Sprint 4 tests & 99.97 & 97.13 & 98.80 & 100.00 & 98.06 & 99.82\\
+6 -- + last gap batch & 100.00 & 99.92 & 100.00 & 100.00 & 100.00 & 100.00\\
+7 -- 2 more tests (1,374) & 100.00 & 100.00 & 100.00 & 100.00 & 100.00 & 100.00\\
+\textbf{Final -- race fixed (1,376)} & \textbf{100.00} & \textbf{100.00} & \textbf{100.00} & \textbf{100.00} & \textbf{100.00} & \textbf{100.00}\\
+\bottomrule\end{tabular}\end{center}
+\src{runs 1 and final: the lcov files; runs 3--7: the \texttt{run*-coverage.txt} files in \path{evidence/01-unit/} (Section~\ref{sec:evidence}). Runs 2 and 4: screenshots only.}
+\noindent At the start the backend was missing 303 lines and 335 branches, and the frontend 343 lines, 606 branches and 167
+functions. Run 4 was a short check in the middle of Sprint 4 and is left out of the table.
+
+% ==========================================================================================
+\section{Bugs I found}\label{sec:defects}
+My tests are written to pass on today's code, so for these three bugs the test describes what happens \emph{now}, and its name
+says it is a defect. When someone fixes a bug, its test will fail and has to be turned around, which proves the fix. I reported
+them to the team; I did not fix them in my testing pull request.
+
+\subsection*{D-S2-1 -- Chat shows an older page of one channel inside another channel}
+\begin{checkinfo}
+Where & Chat, US-16 -- \path{frontend/src/components/ChatPanel.jsx}, function \texttt{loadOlder()} \\
+How bad & Medium. Wrong messages are on screen until the page is reloaded; nothing is saved wrongly. \\
+Steps & Open \#general, click ``Show older messages'', and switch to \#design before the older messages arrive. \\
+Expected & The older \#general messages are thrown away, because I am no longer in \#general. \\
+Actual & They are added to \#design, together with \#general's ``Show older messages'' button. \\
+Why & Loading a channel checks ``is this still the open channel?''; loading older messages does not. \\
+Test & ``[DEFECT D-S2-1] an older page of \#general that arrives after \#design loaded is shown inside \#design'' in \path{ChatPanel.whitebox.test.jsx} \\
+Status & \OPEN \\
+\end{checkinfo}
+\src{test file \path{frontend/src/components/ChatPanel.whitebox.test.jsx}; in \path{evidence/01-unit/final-frontend-coverage-check.txt} this file passes with all 30 of its tests}
+
+\subsection*{D-S4-1 -- A GitHub event can be lost while it is marked as processed}
+\begin{checkinfo}
+Where & GitHub events in the feed, US-34 -- \path{backend/src/routes/githubWebhook.js}, \texttt{processDelivery()} \\
+How bad & Medium. It needs two database failures in a row, but then the event never appears and is never tried again. \\
+Steps & A push arrives. Writing its feed entry fails, and removing its ``already handled'' marker also fails. \\
+Expected & The delivery is tried again, or marked as failed, so nothing is lost silently. \\
+Actual & The retry sees the marker, thinks the event is done, and the delivery ends as \texttt{processed} after 2 attempts with no feed entry. \\
+Test & ``US-34 processing: the feed entry cannot be written and its key cannot be released -> the event is lost (defect D-S4-1)'' in \path{sprint4.routes.whitebox.test.js} \\
+Status & \OPEN \\
+\end{checkinfo}
+\src{test file \path{backend/test/sprint4.routes.whitebox.test.js}; the test is listed as passed in \path{evidence/01-unit/final-backend-coverage.txt}}
+
+\subsection*{D-S4-2 -- A failed download sends an error that is labelled as the file}
+\begin{checkinfo}
+Where & Project files, US-37 -- \path{backend/src/routes/projectFiles.js}, download \\
+How bad & Low. The browser may save a small error message as if it were the file. \\
+Steps & Download a file whose stored bytes cannot be read, before anything was sent. \\
+Expected & A normal JSON error (500) with \texttt{Content-Type: application/json}. \\
+Actual & The status and message are right, but the file headers set earlier stay: \texttt{application/octet-stream} and \texttt{Content-Disposition: attachment}. \\
+Test & ``US-37 a download stream that fails before anything was sent is a 500, but labelled as the file (defect D-S4-2)'' in \path{sprint4.routes.whitebox.test.js} \\
+Status & \OPEN \\
+\end{checkinfo}
+\src{first seen as a failing test in \path{evidence/01-unit/run4-backend-coverage.txt} and \path{evidence/01-unit/sprint4-backend-whitebox-tests.txt}; now a passing test in \path{evidence/01-unit/final-backend-coverage.txt}}
+
+% ==========================================================================================
+\section{Code that can never run}\label{sec:unreachable}
+For 14 small branches there is no input in the world that reaches them, because another part of the code has already decided.
+Typical example: a check that ignores a second click while saving, behind a button that is already disabled while saving.
+
+I did not want to delete team members' code, so I left the code exactly as it was and added two comment lines above each spot: one
+in plain English saying why it cannot run, and one that tells the coverage tool not to count it
+(\texttt{/* node:coverage ignore next */} on the backend, \texttt{/* v8 ignore ... -- @preserve */} on the frontend). They are
+comments only; the program behaves exactly the same.
+\begin{lstlisting}
+    // [Testing · coverage] unreachable: non-members were already answered 403 above, so member is always true here.
+    /* node:coverage ignore next */
+      membershipRole: member ? loaded.role : null,
+\end{lstlisting}
+\begin{center}\scriptsize\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.3cm} X}\toprule
+\textbf{File : line} & \textbf{Why it can never run}\\\midrule
+backend lib/githubWebhookSetup.js:30 & Every status used (active, not\_configured, not\_admin, failed) has a message, so the ``no message'' fallback never runs. \\
+backend routes/projectFiles.js:124 & The upload library already refuses files over 10 MB before this check. \\
+backend routes/profile.js:105 & The upload library always fills in the file type, so the ``no type'' fallback never runs. \\
+backend routes/tasks.js:39 & A project loaded from the database always has a members list, so ``no list'' never happens. \\
+backend routes/tasks.js:93 & Same as above, in the assignee check. \\
+backend routes/tasks.js:136 & This name lookup is only called after the assignee ID was checked, so it never gets an empty ID. \\
+backend routes/tasks.js:369 & Non-members were already refused (403) a few lines earlier. \\
+backend routes/githubWebhook.js:215 & The function before it catches every error itself, so this error handler never runs. \\
+backend routes/projects.js:248 & A stored member ID always has an \texttt{\_id}, so the fallback never runs. \\
+frontend TasksPanel.jsx:198 & The status button is disabled for read-only roles and while a task is saving. \\
+frontend ChatPanel.jsx:150 & The scroll handler belongs to the message list, so the list always exists when it runs. \\
+frontend ChatPanel.jsx:162 & ``Show older messages'' only exists when there is more to load and is disabled while loading. \\
+frontend ChatPanel.jsx:220 & The message list is only empty while a channel loads, and that same step closes any open thread. \\
+frontend DashboardPage.jsx:60 & In demo mode nothing is awaited before this line, so the page cannot have closed yet. \\
+\bottomrule\end{tabularx}\end{center}
+\src{the comments are in the source files listed; search the code for \texttt{[Testing · coverage] unreachable}.}
+\noindent Several spots looked impossible at first but I did reach them with a test instead, for example by replacing the confirm
+dialog with a simple version, by making a file delete throw an error, or by saving records without a field.
+
+% ==========================================================================================
+\section{Limits of this testing}
+\begin{itemize}
+\item \textbf{100\,\% coverage does not mean no bugs.} It means every line and decision ran in a test that checks something. It
+  does not say how strong those checks are. Document 4 (mutation testing) measures exactly that.
+\item \textbf{Failures were simulated.} Database, file and GitHub failures were faked in the tests. The real services are tested in
+  the system and non-functional documents.
+\item \textbf{jsdom is not a real browser.} It has no layout and cannot open new pages. The red ``Not implemented: navigation'' line
+  in the frontend output is jsdom saying it cannot open GitHub's page during an older test; it is not a failure. Real browsers
+  are covered in the GUI testing document.
+\item \textbf{One test was fixed for timing.} The task-list test ``an answer without tasks shows the empty state'' sometimes checked
+  a callback a moment before React called it. It now waits for the call. No app code changed.
+\item \textbf{Speed is not measured with coverage on.} Coverage makes the code slower, which is why the Sprint 6 speed test
+  NFR-1a sometimes fails during coverage runs (Section~\ref{sec:repeat}). Speed results come from normal runs and are in Document 5.
+\end{itemize}
+
+% ==========================================================================================
+\section{Conclusion}
+Every Sprint 1, 2 and 4 file is covered 100\,\% by lines, branches and functions, on the server and on the website. The check that
+proves it is part of the project, so anyone can run it again with one command. Along the way the tests found three real bugs,
+all in the handling of bad timing and failures, which ordinary feature tests rarely reach. Running everything again also showed
+one coverage number that depended on luck; two new tests made it reliable, and every run since then has been at 100\,\%.
+
+% ==========================================================================================
+\section{How anyone can repeat this}\label{sec:howto}
+These are the commands, from nothing to the final result, in Windows PowerShell. Lines starting with \texttt{\#} are my notes.
+\begin{lstlisting}[language=ps]
+# 1. Get the code
+cd $HOME
+git clone https://github.com/Heer64/DevOrbit.git
+cd DevOrbit
+git switch test/sprint-1-2-4-unit-coverage     # or stay on main once the PR is merged
+
+# 2. Backend: all three sprints, then one sprint at a time
+cd backend
+npm ci                                           # exact versions from package-lock.json
+# optional: use a local MongoDB instead of the built-in in-memory one
+# $env:MONGODB_URI_TEST = "mongodb://127.0.0.1:27017/devorbit_test"
+npm run test:coverage:check                      # all tests + coverage; fails if anything is below 100 %
+echo $LASTEXITCODE                               # 0 = passed
+node scripts/coverage.js --check --sprint=1      # report only Sprint 1's files (also 2 or 4)
+
+# 3. Frontend: all three sprints, then one sprint at a time
+cd ..\frontend
+npm ci
+npm run test:coverage:check
+start coverage\index.html                        # line-by-line report in the browser
+$env:COVERAGE_SPRINT = '1'                       # report only Sprint 1's files (also 2 or 4)
+npm run test:coverage:check
+start coverage\sprint-1\index.html
+Remove-Item Env:COVERAGE_SPRINT
+\end{lstlisting}
+\noindent A full backend run takes about 4--7 minutes and a frontend run about 1.5 minutes on my laptop. For one sprint the
+whole test suite still runs; only the report is limited, so it takes just as long.
+
+\noindent\textbf{A PowerShell trap I hit.} \texttt{npm run test:coverage -{}- -{}-sprint=1} works in other shells but not in
+PowerShell: PowerShell removes the \texttt{-{}-} itself, so npm treats \texttt{-{}-sprint=1} as one of its own settings and never
+passes it on. The run then quietly reports all 50 files. Calling the script directly with \texttt{node}, as above, avoids this.
+The first line of every run says which files it reports (for example ``Coverage report for: Sprint 1 \ldots\ (11 files)''), so
+it is easy to check.
+
+% ==========================================================================================
+\section{Raw output files (text evidence)}\label{sec:evidence}
+Screenshots are easy to read, but text files are easier to check. Next to this PDF, in
+\path{Documents/Testing-Sprint-1-2-4/evidence/01-unit/}, I kept the full terminal output of the runs, saved with
+PowerShell's \texttt{Tee-Object} while they ran, and the machine-readable coverage files (\texttt{lcov.info}). The folder has a
+\path{README.md} that explains each file. I only removed terminal colour codes and repaired symbols that PowerShell had garbled;
+no result was changed.
+
+\begin{center}\small\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{6.2cm} X}\toprule
+\textbf{File} & \textbf{What it shows}\\\midrule
+\path{final-backend-coverage.txt} & \textbf{Backend final run}, all sprints: 1,376 tests, 0 failed; 100\,\% lines, branches, functions \\
+\path{final-frontend-coverage-check.txt} & \textbf{Frontend final run}, all sprints: 1,077 tests passed; 100\,\% everywhere \\
+\path{final-backend-lcov.info}, \path{final-frontend-lcov.info} & Coverage at the end, line by line \\
+\path{per-sprint/backend-sprint1/2/4.txt} & \textbf{Backend per-sprint runs} (Sections 5--7): 11, 11 and 28 files, each 100\,\% \\
+\path{per-sprint/backend-lcov-sprint1/2/4.info} & Coverage data of those runs (the ``final'' table columns) \\
+\path{per-sprint/frontend-sprint1/2/4.txt} & \textbf{Frontend per-sprint runs}: 8, 11 and 10 files, each 100\,\% \\
+\path{per-sprint/frontend-lcov-sprint1/2/4.info} & Coverage data of those runs (the HTML reports are built from it) \\
+\path{per-sprint/nfr1a-normal-run.txt} & The NFR-1a speed test without coverage: 11 of 11 passed (Section~\ref{sec:repeat}) \\
+\path{repeat-runs/repeat-run-1/2/3-backend.txt} & The three repeat runs of Section~\ref{sec:repeat} \\
+\path{repeat-runs/repeat-run-frontend.txt} & A full frontend run made at the same time: 1,077 passed, 100\,\% \\
+\path{run1-backend-lcov.info}, \path{run1-frontend-lcov.info} & Coverage before my white-box tests (the ``before'' columns) \\
+\path{run3-backend-coverage.txt} & Backend run 3: 1,261 tests, 0 failed; 98.88\,\% lines \\
+\path{run4-backend-coverage.txt} & Backend run 4: 2 failures -- one mistake in my test, and the test that found D-S4-2 \\
+\path{run5-backend-coverage.txt} & Backend run 5: 1 failure, the Sprint 6 speed test slowed down by coverage \\
+\path{run6-backend-coverage.txt}, \path{run6-backend-lcov.info} & Backend run 6: 1,372 tests, 0 failed; 99.92\,\% branches \\
+\path{run7-backend-coverage.txt}, \path{run7-backend-lcov.info} & Backend run 7: 1,374 tests, 0 failed; 100\,\% (before the race fix) \\
+\path{run3/5/6/7-frontend-coverage.txt} & Frontend runs 3, 5, 6 (with the one timing mistake in a test) and 7 \\
+\path{sprint2-/sprint4-...-whitebox-tests.txt} & The first run of each new batch of white-box tests, with the failures I then fixed \\
+\bottomrule\end{tabularx}\end{center}
+
+\noindent I kept the failed runs on purpose. They show how the work really went: tests of mine that were wrong and fixed in the
+next version, a test that failed because it had found a real bug (D-S4-2), and the repeat runs of Section~\ref{sec:repeat}.
+Every failure listed here was fixed or explained before the final runs, which pass completely. An excerpt from the end of the
+final backend run (\path{final-backend-coverage.txt}):
+\begin{lstlisting}
+(i) tests 1376
+(i) suites 11
+(i) pass 1376
+(i) fail 0
+(i) cancelled 0
+(i) skipped 0
+(i) duration_ms 258948.619
+(i) start of coverage report
+...
+(i) all files                      | 100.00 |   100.00 |  100.00 |
+\end{lstlisting}
+
+
+\appendix
+\section{List of my white-box test files}\label{app:files}
+\subsection*{Backend (\path{backend/test/})}
+\begin{center}\small\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{l r X}\toprule
+\textbf{File} & \textbf{Tests} & \textbf{Covers}\\\midrule
+\path{sprint1.whitebox.test.js} & 54 & Sprint 1: sign up, log in, sessions, profile and photos, projects, members, roles \\
+\path{sprint2.whitebox.test.js} & 44 & Sprint 2: tasks, channels (incl. the \#general race), mentions, milestones, my tasks, live updates \\
+\path{sprint4.lib.whitebox.test.js} & 37 & Sprint 4 helpers: GitHub OAuth, repositories, webhooks, events, encryption, files, rules \\
+\path{sprint4.routes.whitebox.test.js} & 40 & Sprint 4 routes: GitHub, webhook deliveries, files, docs, dashboard \\
+\path{dbFailure.js} & -- & Helper that makes the database fail on purpose \\
+\bottomrule\end{tabularx}\end{center}
+\subsection*{Frontend (\path{frontend/src/})}
+\begin{center}\small\rowcolors{2}{white}{headgray}
+\begin{tabularx}{\linewidth}{l r X}\toprule
+\textbf{File} & \textbf{Tests} & \textbf{Covers}\\\midrule
+\path{pages/AuthPages.whitebox.test.jsx} & 13 & Sign-up and log-in pages (US-01, 02) \\
+\path{context/AuthContext.whitebox.test.jsx} & 14 & Saved session, refresh, log out (US-02, 03) \\
+\path{pages/ProfilePage.whitebox.test.jsx} & 21 & Edit profile, photo checks, demo and empty accounts (US-05) \\
+\path{pages/ProfilePage.projectTags.whitebox.test.jsx} & 1 & Project card without tags (US-05) \\
+\path{components/TeamPanel.whitebox.test.jsx} & 9 & Role menu, loading errors (US-09) \\
+\path{components/ConfirmGuards.whitebox.test.jsx} & 7 & Remove, transfer, leave, complete while saving (US-09, 15) \\
+\path{roles.whitebox.test.js} & 7 & Role rules in the website (US-09) \\
+\path{components/ChatPanel.whitebox.test.jsx} & 30 & Chat, older pages, threads, live events, D-S2-1 (US-16, 63) \\
+\path{components/MentionTextarea.whitebox.test.jsx} & 8 & @mention box (US-18) \\
+\path{components/sprint2Helpers.whitebox.test.js} & 13 & Mention and Kanban helpers \\
+\path{components/TasksPanel.whitebox.test.jsx} & 39 & Task list and form (US-21, 22, 24, 67) \\
+\path{components/KanbanBoard.whitebox.test.jsx} & 10 & Drag and drop (US-27, 28) \\
+\path{components/MilestonesPanel.whitebox.test.jsx} & 15 & Milestones (US-25, 26) \\
+\path{realtime.whitebox.test.js} & 16 & Live connection (US-24, 28) \\
+\path{pages/DashboardPage.whitebox.test.jsx} & 18 & Personal dashboard (US-71) \\
+\path{components/DashboardTasks.whitebox.test.jsx} & 9 & My tasks, deadlines (US-71) \\
+\path{components/Github.whitebox.test.jsx} & 18 & GitHub panel, picker, webhook status (US-31--34) \\
+\path{components/FilesPanel.whitebox.test.jsx} & 12 & Files (US-37) \\
+\path{components/DocsPanel.whitebox.test.jsx} & 10 & Docs (US-38) \\
+\path{components/sprint4Helpers.whitebox.test.jsx} & 9 & Activity text, Markdown \\
+\path{components/ProjectDashboard.whitebox.test.jsx} & 5 & Project dashboard (US-39) \\
+\path{components/ProjectHealth.whitebox.test.jsx} & 6 & Project health (US-40) \\
+\path{components/ProjectCompletion.whitebox.test.jsx} & 4 & Complete / reopen (US-15) \\
+\bottomrule\end{tabularx}\end{center}
+
+
+\clearpage
+\section{Screenshot log}\label{app:shots}
+Every other screenshot I took, in the order I took them. The main text refers to these by name.
+\newcommand{\logshot}[4]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth,height=0.36\textheight,keepaspectratio]{images/#1}\caption{#3}\end{figure}\src{#4}}
+
+\subsection*{Setup}
+\logshot{setup-1-node-git-mongodb.png}{0.55}{My machine: Node.js v22.16.0, Git 2.55.0 and the MongoDB service running}{screenshot only}
+\logshot{setup-2-branch-unzip.png}{0.75}{Working on my own branch \texttt{test/sprint-1-2-4-unit-coverage}, not on \texttt{main}}{screenshot only}
+\logshot{setup-3-npm-ci.png}{0.65}{Installing the exact locked versions with \texttt{npm ci} (root, backend and frontend)}{\path{backend/package-lock.json}, \path{frontend/package-lock.json}}
+\logshot{setup-4-coverage-plugin.png}{0.75}{Checking the Vitest version (5.0.5) and installing the matching coverage plugin}{\path{frontend/package.json}}
+\logshot{setup-5-run-command.png}{0.8}{Pointing the backend tests at the local MongoDB (a throw-away database, never the live site) and starting a run}{\path{backend/test/helpers.js} (one database per test process)}
+
+\clearpage
+\subsection*{Backend runs, all three sprints together}
+\logshot{run1-backend.png}{0.62}{Run 1, before my white-box tests: 1,200 tests; 96.09\,\% lines, 85.24\,\% branches, 95.67\,\% functions}{\path{evidence/01-unit/run1-backend-lcov.info}}
+\logshot{run2-backend.png}{0.62}{Run 2, after the Sprint 1 tests: 97.34\,\% lines, 87.53\,\% branches}{screenshot only (no text file was saved for this run)}
+\logshot{run3-backend.png}{0.62}{Run 3, after the Sprint 2 tests: 98.88\,\% lines, 91.91\,\% branches (the red text is a harmless Node warning)}{\path{evidence/01-unit/run3-backend-coverage.txt}}
+\logshot{run5-backend.png}{0.62}{Run 5, after the Sprint 4 tests: 99.97\,\% lines, 97.13\,\% branches; the 1 failure is the Sprint 6 speed test NFR-1a}{\path{evidence/01-unit/run5-backend-coverage.txt}}
+\logshot{run6-backend.png}{0.62}{Run 6, after the last gap batch: 100\,\% lines and functions, 99.92\,\% branches (two decisions left)}{\path{evidence/01-unit/run6-backend-coverage.txt}, \path{run6-backend-lcov.info}}
+\logshot{run7-backend.png}{0.5}{Run 7, two more tests: 1,374 tests, 0 failed, 100\,\% everywhere (before the race fix of Section~\ref{sec:repeat})}{\path{evidence/01-unit/run7-backend-coverage.txt}, \path{run7-backend-lcov.info}}
+\logshot{repeat-run-1.png}{0.5}{Repeat run 1: 1,374 passed, 100\,\% everywhere}{\path{evidence/01-unit/repeat-runs/repeat-run-1-backend.txt}}
+\logshot{repeat-run-3.png}{0.5}{Repeat run 3: 100\,\% coverage, but 1 failure: the Sprint 6 speed test NFR-1a, slowed by coverage}{\path{evidence/01-unit/repeat-runs/repeat-run-3-backend.txt}}
+
+\clearpage
+\subsection*{Frontend runs, all three sprints together}
+\logshot{run1-frontend.png}{0.55}{Run 1, before my white-box tests: 80.09\,\% lines, 72.59\,\% branches, 70.39\,\% functions}{\path{evidence/01-unit/run1-frontend-lcov.info}}
+\logshot{run1-frontend-html.png}{0.9}{The same run 1 in the browser report (\texttt{frontend/coverage/index.html}); red and yellow bars mean poorly covered}{\path{evidence/01-unit/run1-frontend-lcov.info}}
+\logshot{run2-frontend.png}{0.55}{Run 2, after the Sprint 1 tests: 87.23\,\% lines, 77.7\,\% branches}{screenshot only (no text file was saved for this run)}
+\logshot{run3-frontend-html.png}{0.9}{Run 3 in the browser report, after the Sprint 2 tests: 98.66\,\% lines, 92.44\,\% branches, 97.69\,\% functions (all three sprints' files together, not Sprint 1 only)}{\path{evidence/01-unit/run3-frontend-coverage.txt}}
+\logshot{run5-frontend.png}{0.62}{Run 5, after the Sprint 4 tests: 100\,\% lines, 98.05\,\% branches, 99.82\,\% functions}{\path{evidence/01-unit/run5-frontend-coverage.txt}}
+
+\signoff{29 November 2026}
+\end{document}

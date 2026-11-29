@@ -1,0 +1,471 @@
+TAP version 13
+# Subtest: US-40 isCompleted / isActive: no project, a Completed one and an active one
+ok 1 - US-40 isCompleted / isActive: no project, a Completed one and an active one
+  ---
+  duration_ms: 2007.2846
+  type: 'test'
+  ...
+# Subtest: US-40 an unknown action is 400; completing an unknown status reopens to In progress later
+ok 2 - US-40 an unknown action is 400; completing an unknown status reopens to In progress later
+  ---
+  duration_ms: 3.7141
+  type: 'test'
+  ...
+# Subtest: US-39 task counts: a missing row, a junk count and a row without status are safe
+ok 3 - US-39 task counts: a missing row, a junk count and a row without status are safe
+  ---
+  duration_ms: 1.2404
+  type: 'test'
+  ...
+# Subtest: US-39 milestone order: same due date falls back to creation time, a missing time counts as 0
+ok 4 - US-39 milestone order: same due date falls back to creation time, a missing time counts as 0
+  ---
+  duration_ms: 0.9985
+  type: 'test'
+  ...
+# Subtest: NFR-4 encryption refuses no key, an empty token and a token that is not text; decryption of nothing fails
+ok 5 - NFR-4 encryption refuses no key, an empty token and a token that is not text; decryption of nothing fails
+  ---
+  duration_ms: 4.9772
+  type: 'test'
+  ...
+# Subtest: US-33 event gate: repository IDs as text, junk, zero and negative numbers
+ok 6 - US-33 event gate: repository IDs as text, junk, zero and negative numbers
+  ---
+  duration_ms: 58.0905
+  type: 'test'
+  ...
+# Subtest: US-34 push: no message, author from username / name / sender / nobody; commits that are not a list
+ok 7 - US-34 push: no message, author from username / name / sender / nobody; commits that are not a list
+  ---
+  duration_ms: 2.7132
+  type: 'test'
+  ...
+# Subtest: US-34 issues: a number that is not whole, a missing title, author from the issue, or nobody
+ok 8 - US-34 issues: a number that is not whole, a missing title, author from the issue, or nobody
+  ---
+  duration_ms: 3.7176
+  type: 'test'
+  ...
+# Subtest: US-34 pull requests: the number from the payload, no number at all, author from the PR, or nobody
+ok 9 - US-34 pull requests: the number from the payload, no number at all, author from the PR, or nobody
+  ---
+  duration_ms: 2.211
+  type: 'test'
+  ...
+# Subtest: US-33 a repository check only counts when both authorization times are known and equal
+ok 10 - US-33 a repository check only counts when both authorization times are known and equal
+  ---
+  duration_ms: 1.9858
+  type: 'test'
+  ...
+# Subtest: US-33 a disconnected connection names who disconnected it, or nobody when that account is gone
+ok 11 - US-33 a disconnected connection names who disconnected it, or nobody when that account is gone
+  ---
+  duration_ms: 1.2216
+  type: 'test'
+  ...
+# Subtest: US-33 repository check: GitHub answers 200 with something that is not JSON
+ok 12 - US-33 repository check: GitHub answers 200 with something that is not JSON
+  ---
+  duration_ms: 71.9676
+  type: 'test'
+  ...
+# Subtest: US-33 Check connection: GitHub answers /user with something that is not JSON
+ok 13 - US-33 Check connection: GitHub answers /user with something that is not JSON
+  ---
+  duration_ms: 2.0731
+  type: 'test'
+  ...
+# Subtest: US-32 toRepository fills a missing name, owner and safe link from the full name
+ok 14 - US-32 toRepository fills a missing name, owner and safe link from the full name
+  ---
+  duration_ms: 0.6163
+  type: 'test'
+  ...
+# Subtest: US-32 parseRepositoryId: 16 digits above the safe integer limit is refused
+ok 15 - US-32 parseRepositoryId: 16 digits above the safe integer limit is refused
+  ---
+  duration_ms: 0.8465
+  type: 'test'
+  ...
+# Subtest: US-32 repositoryView: missing branch, time and an account that is not populated
+ok 16 - US-32 repositoryView: missing branch, time and an account that is not populated
+  ---
+  duration_ms: 0.2414
+  type: 'test'
+  ...
+# Subtest: US-31 exchanging the code: GitHub unreachable, a non-JSON answer, and an error code
+ok 17 - US-31 exchanging the code: GitHub unreachable, a non-JSON answer, and an error code
+  ---
+  duration_ms: 6.6442
+  type: 'test'
+  ...
+# Subtest: US-31 reading the GitHub account: unreachable, and a non-JSON answer
+ok 18 - US-31 reading the GitHub account: unreachable, and a non-JSON answer
+  ---
+  duration_ms: 1.9504
+  type: 'test'
+  ...
+# Subtest: US-34 webhookConfig: a URL that is not http(s) is reported missing
+ok 19 - US-34 webhookConfig: a URL that is not http(s) is reported missing
+  ---
+  duration_ms: 0.492
+  type: 'test'
+  ...
+# Subtest: US-34 defaultSleep really waits and resolves
+ok 20 - US-34 defaultSleep really waits and resolves
+  ---
+  duration_ms: 33.0032
+  type: 'test'
+  ...
+# Subtest: US-34 shortError: an API error without status, nothing at all, and a message that is not text
+ok 21 - US-34 shortError: an API error without status, nothing at all, and a message that is not text
+  ---
+  duration_ms: 1.8123
+  type: 'test'
+  ...
+# Subtest: US-34 rate limit back-off: no reset time is rethrown; a 0-second reset still waits 1 s
+ok 22 - US-34 rate limit back-off: no reset time is rethrown; a 0-second reset still waits 1 s
+  ---
+  duration_ms: 2.1567
+  type: 'test'
+  ...
+# Subtest: US-34 creating the hook: bad repository name, no token, GitHub unreachable
+ok 23 - US-34 creating the hook: bad repository name, no token, GitHub unreachable
+  ---
+  duration_ms: 4.4095
+  type: 'test'
+  ...
+# Subtest: US-34 creating the hook: an unreadable answer, and an answer without a hook ID
+ok 24 - US-34 creating the hook: an unreadable answer, and an answer without a hook ID
+  ---
+  duration_ms: 7.0876
+  type: 'test'
+  ...
+# Subtest: US-34 a 403 that is really a rate limit is not "not admin"
+ok 25 - US-34 a 403 that is really a rate limit is not "not admin"
+  ---
+  duration_ms: 5.0489
+  type: 'test'
+  ...
+# Subtest: US-34 422 (hook exists): listing fails, the list is not a list, no hook of ours, a bad ID, the refresh fails
+ok 26 - US-34 422 (hook exists): listing fails, the list is not a list, no hook of ours, a bad ID, the refresh fails
+  ---
+  duration_ms: 7.9072
+  type: 'test'
+  ...
+# Subtest: US-34 deleting the hook: no hook ID is already done; any other GitHub answer is an error
+ok 27 - US-34 deleting the hook: no hook ID is already done; any other GitHub answer is an error
+  ---
+  duration_ms: 1.9972
+  type: 'test'
+  ...
+# Subtest: US-34 webhookView: no hook, no status, another repository, and missing message / time
+ok 28 - US-34 webhookView: no hook, no status, another repository, and missing message / time
+  ---
+  duration_ms: 0.6345
+  type: 'test'
+  ...
+# Subtest: US-34 remove: nothing to remove, a hook of another repository, a shared hook, and a GitHub failure
+ok 29 - US-34 remove: nothing to remove, a hook of another repository, a shared hook, and a GitHub failure
+  ---
+  duration_ms: 105.9942
+  type: 'test'
+  ...
+# Subtest: US-34 setup: no connection or repository; moving from another repository takes the old hook off first
+ok 30 - US-34 setup: no connection or repository; moving from another repository takes the old hook off first
+  ---
+  duration_ms: 47.7857
+  type: 'test'
+  ...
+# Subtest: US-34 setup outcomes: not configured, not admin, and each GitHub failure gets its own message
+ok 31 - US-34 setup outcomes: not configured, not admin, and each GitHub failure gets its own message
+  ---
+  duration_ms: 37.9333
+  type: 'test'
+  ...
+# Subtest: US-34 setup: if the outcome cannot be saved it is still returned
+ok 32 - US-34 setup: if the outcome cannot be saved it is still returned
+  ---
+  duration_ms: 7.8034
+  type: 'test'
+  ...
+# Subtest: US-37 cleanFileName: a long name keeps a short extension, drops a long one, and names without a dot
+ok 33 - US-37 cleanFileName: a long name keeps a short extension, drops a long one, and names without a dot
+  ---
+  duration_ms: 1.6403
+  type: 'test'
+  ...
+# Subtest: US-37 file storage: no database connection gives 503 on upload; deleting nothing or a missing file is safe
+ok 34 - US-37 file storage: no database connection gives 503 on upload; deleting nothing or a missing file is safe
+  ---
+  duration_ms: 11.4389
+  type: 'test'
+  ...
+# Subtest: US-37 fileView: an uploader that is not populated is shown as nobody
+ok 35 - US-37 fileView: an uploader that is not populated is shown as nobody
+  ---
+  duration_ms: 0.7931
+  type: 'test'
+  ...
+# Subtest: US-31 status: a record without scopes, authorized by a deleted account, shows [] and nobody
+ok 36 - US-31 status: a record without scopes, authorized by a deleted account, shows [] and nobody
+  ---
+  duration_ms: 4831.6082
+  type: 'test'
+  ...
+# Subtest: US-31 status, authorize, disconnect and verify answer a generic 500 when the database fails
+ok 37 - US-31 status, authorize, disconnect and verify answer a generic 500 when the database fails
+  ---
+  duration_ms: 122.6913
+  type: 'test'
+  ...
+# Subtest: US-33 disconnect: nothing was ever connected is 409 github_not_authorized
+ok 38 - US-33 disconnect: nothing was ever connected is 409 github_not_authorized
+  ---
+  duration_ms: 47.3092
+  type: 'test'
+  ...
+# Subtest: US-33 disconnect without a stored token, repository or webhook: nothing to revoke, plain feed line
+ok 39 - US-33 disconnect without a stored token, repository or webhook: nothing to revoke, plain feed line
+  ---
+  duration_ms: 85.5174
+  type: 'test'
+  ...
+# Subtest: US-33 verify: server not configured is 503
+ok 40 - US-33 verify: server not configured is 503
+  ---
+  duration_ms: 41.608
+  type: 'test'
+  ...
+# Subtest: US-33 verify: GitHub refused (403) is 502 github_forbidden; unreachable is logged outside tests (no status)
+ok 41 - US-33 verify: GitHub refused (403) is 502 github_forbidden; unreachable is logged outside tests (no status)
+  ---
+  duration_ms: 137.9059
+  type: 'test'
+  ...
+# Subtest: US-33 verify: an answer that is not a real HTTP response is an unexpected error (500)
+ok 42 - US-33 verify: an answer that is not a real HTTP response is an unexpected error (500)
+  ---
+  duration_ms: 35.1501
+  type: 'test'
+  ...
+# Subtest: US-33 verify: the connection is re-authorized while being checked -> 409 github_changed
+ok 43 - US-33 verify: the connection is re-authorized while being checked -> 409 github_changed
+  ---
+  duration_ms: 55.6193
+  type: 'test'
+  ...
+# Subtest: US-33 recording "needs re-authorization" never throws; outside tests the failure is logged by name only
+ok 44 - US-33 recording "needs re-authorization" never throws; outside tests the failure is logged by name only
+  ---
+  duration_ms: 10.0966
+  type: 'test'
+  ...
+# Subtest: callback: without CLIENT_ORIGIN the browser goes back to the local frontend
+ok 45 - callback: without CLIENT_ORIGIN the browser goes back to the local frontend
+  ---
+  duration_ms: 25.0101
+  type: 'test'
+  ...
+# Subtest: callback: a state sent twice (array) is treated as missing
+ok 46 - callback: a state sent twice (array) is treated as missing
+  ---
+  duration_ms: 14.7568
+  type: 'test'
+  ...
+# Subtest: callback: the state lookup failing goes back with "error"
+ok 47 - callback: the state lookup failing goes back with "error"
+  ---
+  duration_ms: 67.1596
+  type: 'test'
+  ...
+# Subtest: callback: a cookie that cannot be decoded does not match the state ("invalid")
+ok 48 - callback: a cookie that cannot be decoded does not match the state ("invalid")
+  ---
+  duration_ms: 64.2477
+  type: 'test'
+  ...
+# Subtest: callback: a GitHub error other than access_denied, a missing code and a code over 200 characters
+ok 49 - callback: a GitHub error other than access_denied, a missing code and a code over 200 characters
+  ---
+  duration_ms: 156.1253
+  type: 'test'
+  ...
+# Subtest: callback: the project was deleted during the flow -> "forbidden"
+ok 50 - callback: the project was deleted during the flow -> "forbidden"
+  ---
+  duration_ms: 90.3944
+  type: 'test'
+  ...
+# Subtest: callback: a state saved without a purpose counts as "connect"
+ok 51 - callback: a state saved without a purpose counts as "connect"
+  ---
+  duration_ms: 38.1434
+  type: 'test'
+  ...
+# Subtest: callback: GitHub settings removed during the flow -> "error", nothing stored
+ok 52 - callback: GitHub settings removed during the flow -> "error", nothing stored
+  ---
+  duration_ms: 66.6219
+  type: 'test'
+  ...
+# Subtest: callback: re-authorizing a repository whose webhook is already active does not set it up again
+ok 53 - callback: re-authorizing a repository whose webhook is already active does not set it up again
+  ---
+  duration_ms: 81.2517
+  type: 'test'
+  ...
+# Subtest: US-32 list / choose: an answer that is not a real HTTP response is an unexpected error (500)
+not ok 54 - US-32 list / choose: an answer that is not a real HTTP response is an unexpected error (500)
+  ---
+  duration_ms: 38.0491
+  type: 'test'
+  location: 'C:\\Users\\URVISH\\devorbit-work\\DevOrbit-testing\\backend\\test\\sprint4.routes.whitebox.test.js:374:1'
+  failureType: 'testCodeFailure'
+  error: 'as(...).put is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/Users/URVISH/devorbit-work/DevOrbit-testing/backend/test/sprint4.routes.whitebox.test.js:378:36)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: US-32 outside tests a failed list is logged with its kind and, when known, the HTTP status
+ok 55 - US-32 outside tests a failed list is logged with its kind and, when known, the HTTP status
+  ---
+  duration_ms: 61.045
+  type: 'test'
+  ...
+# Subtest: US-34 webhook: JSON that is not an object (null, a number) is 400
+ok 56 - US-34 webhook: JSON that is not an object (null, a number) is 400
+  ---
+  duration_ms: 19.4898
+  type: 'test'
+  ...
+# Subtest: US-34 webhook: a ping keeps the repository name; a database failure while recording is a 500
+ok 57 - US-34 webhook: a ping keeps the repository name; a database failure while recording is a 500
+  ---
+  duration_ms: 31.1547
+  type: 'test'
+  ...
+# Subtest: US-34 deliveries log: a bad project ID is 400; a database failure is a 500
+ok 58 - US-34 deliveries log: a bad project ID is 400; a database failure is a 500
+  ---
+  duration_ms: 64.6493
+  type: 'test'
+  ...
+# Subtest: US-34 processing: an unsupported event whose log update fails is still finished (logged)
+ok 59 - US-34 processing: an unsupported event whose log update fails is still finished (logged)
+  ---
+  duration_ms: 2.1772
+  type: 'test'
+  ...
+# Subtest: US-34 processing: a push without a repository ID reaches no project
+ok 60 - US-34 processing: a push without a repository ID reaches no project
+  ---
+  duration_ms: 19.1594
+  type: 'test'
+  ...
+# Subtest: US-34 processing: the project lookup failing every time ends as "failed" after the retries
+ok 61 - US-34 processing: the project lookup failing every time ends as "failed" after the retries
+  ---
+  duration_ms: 17.427
+  type: 'test'
+  ...
+# Subtest: US-34 processing: a feed key that cannot be saved (not a duplicate) is retried, then "failed"
+ok 62 - US-34 processing: a feed key that cannot be saved (not a duplicate) is retried, then "failed"
+  ---
+  duration_ms: 42.1197
+  type: 'test'
+  ...
+# Subtest: US-34 processing: the feed entry cannot be written and its key cannot be released -> the event is lost (defect D-S4-1)
+ok 63 - US-34 processing: the feed entry cannot be written and its key cannot be released -> the event is lost (defect D-S4-1)
+  ---
+  duration_ms: 61.8278
+  type: 'test'
+  ...
+# Subtest: US-34 processing: linking the key to its feed entry may fail; the entry still counts
+ok 64 - US-34 processing: linking the key to its feed entry may fail; the entry still counts
+  ---
+  duration_ms: 47.0463
+  type: 'test'
+  ...
+# Subtest: US-37 a broken multipart body (upload cut off half way) is 400 "could not be read"
+ok 65 - US-37 a broken multipart body (upload cut off half way) is 400 "could not be read"
+  ---
+  duration_ms: 42.4765
+  type: 'test'
+  ...
+# Subtest: US-37 list, upload and download answer a generic 500 when the database fails
+ok 66 - US-37 list, upload and download answer a generic 500 when the database fails
+  ---
+  duration_ms: 250.622
+  type: 'test'
+  ...
+# Subtest: US-37 file storage refusing the bytes is a 500 and nothing is listed
+ok 67 - US-37 file storage refusing the bytes is a 500 and nothing is listed
+  ---
+  duration_ms: 19.4518
+  type: 'test'
+  ...
+# Subtest: US-37 a download stream that fails before anything was sent is a 500
+not ok 68 - US-37 a download stream that fails before anything was sent is a 500
+  ---
+  duration_ms: 79.7064
+  type: 'test'
+  location: 'C:\\Users\\URVISH\\devorbit-work\\DevOrbit-testing\\backend\\test\\sprint4.routes.whitebox.test.js:552:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + undefined
+    - 'Something went wrong. Please try again.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Something went wrong. Please try again.'
+  operator: 'strictEqual'
+  stack: |-
+    assertGeneric500 (file:///C:/Users/URVISH/devorbit-work/DevOrbit-testing/backend/test/sprint4.routes.whitebox.test.js:108:10)
+    TestContext.<anonymous> (file:///C:/Users/URVISH/devorbit-work/DevOrbit-testing/backend/test/sprint4.routes.whitebox.test.js:559:3)
+    process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: US-37 a download stream that fails half way closes the connection
+ok 69 - US-37 a download stream that fails half way closes the connection
+  ---
+  duration_ms: 93.1387
+  type: 'test'
+  ...
+# Subtest: US-38 every docs route answers a generic 500 when the database fails
+ok 70 - US-38 every docs route answers a generic 500 when the database fails
+  ---
+  duration_ms: 152.5066
+  type: 'test'
+  ...
+# Subtest: US-38 a page saved without content (older data) is listed with length 0
+ok 71 - US-38 a page saved without content (older data) is listed with length 0
+  ---
+  duration_ms: 35.7203
+  type: 'test'
+  ...
+# Subtest: US-39 the project dashboard answers a generic 500 when the database fails
+ok 72 - US-39 the project dashboard answers a generic 500 when the database fails
+  ---
+  duration_ms: 30.0942
+  type: 'test'
+  ...
+1..72
+# tests 72
+# suites 0
+# pass 70
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9800.7952

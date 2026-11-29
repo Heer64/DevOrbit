@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: login is required
+ok 1 - login is required
+  ---
+  duration_ms: 4819.607
+  type: 'test'
+  ...
+# Subtest: "trending" is not taken for a post ID by the M6 routes
+ok 2 - "trending" is not taken for a post ID by the M6 routes
+  ---
+  duration_ms: 19.2885
+  type: 'test'
+  ...
+# Subtest: AC1: posts are ordered by (up - down) / (ageHours + 2)^1.5, highest first
+ok 3 - AC1: posts are ordered by (up - down) / (ageHours + 2)^1.5, highest first
+  ---
+  duration_ms: 509.5448
+  type: 'test'
+  ...
+# Subtest: ties go to the newer post
+ok 4 - ties go to the newer post
+  ---
+  duration_ms: 148.2235
+  type: 'test'
+  ...
+# Subtest: AC2: votes after the last ranking run change the order within 5 minutes, not before
+ok 5 - AC2: votes after the last ranking run change the order within 5 minutes, not before
+  ---
+  duration_ms: 317.2367
+  type: 'test'
+  ...
+# Subtest: a scheduled run updates the stored scores without any feed request
+ok 6 - a scheduled run updates the stored scores without any feed request
+  ---
+  duration_ms: 88.2497
+  type: 'test'
+  ...
+# Subtest: "load more" pages through every post once, in the same order
+ok 7 - "load more" pages through every post once, in the same order
+  ---
+  duration_ms: 444.8102
+  type: 'test'
+  ...
+# Subtest: a bad cursor is refused
+ok 8 - a bad cursor is refused
+  ---
+  duration_ms: 18.8018
+  type: 'test'
+  ...
+# Subtest: each post has M6's shape, M7's votes and myVote, plus trendingScore
+ok 9 - each post has M6's shape, M7's votes and myVote, plus trendingScore
+  ---
+  duration_ms: 48.2401
+  type: 'test'
+  ...
+# Subtest: a deleted post leaves the trending feed straight away
+ok 10 - a deleted post leaves the trending feed straight away
+  ---
+  duration_ms: 113.9223
+  type: 'test'
+  ...
+# Subtest: NFR-1a: 100 users opening the feed at once (2,000 posts, first request also ranks) load within 3 s
+ok 11 - NFR-1a: 100 users opening the feed at once (2,000 posts, first request also ranks) load within 3 s
+  ---
+  duration_ms: 970.2274
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8610.6822

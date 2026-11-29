@@ -1,0 +1,196 @@
+TAP version 13
+# Subtest: tasks: a bad project ID is 400 and an unknown project 404, on every task route
+ok 1 - tasks: a bad project ID is 400 and an unknown project 404, on every task route
+  ---
+  duration_ms: 4976.9469
+  type: 'test'
+  ...
+# Subtest: US-21 create: title required; title 200 accepted, 201 refused (boundary values)
+ok 2 - US-21 create: title required; title 200 accepted, 201 refused (boundary values)
+  ---
+  duration_ms: 100.8866
+  type: 'test'
+  ...
+# Subtest: US-21 create: description 2,000 accepted, 2,001 refused (boundary values)
+ok 3 - US-21 create: description 2,000 accepted, 2,001 refused (boundary values)
+  ---
+  duration_ms: 72.2408
+  type: 'test'
+  ...
+# Subtest: US-21 create: an unknown status or priority is refused (invalid equivalence classes)
+ok 4 - US-21 create: an unknown status or priority is refused (invalid equivalence classes)
+  ---
+  duration_ms: 185.7008
+  type: 'test'
+  ...
+# Subtest: US-22 create: an assignee or milestone ID that is not an ID at all is refused
+ok 5 - US-22 create: an assignee or milestone ID that is not an ID at all is refused
+  ---
+  duration_ms: 38.5766
+  type: 'test'
+  ...
+# Subtest: a non-member of a Public project cannot create, move, edit or delete its tasks (403)
+ok 6 - a non-member of a Public project cannot create, move, edit or delete its tasks (403)
+  ---
+  duration_ms: 81.8434
+  type: 'test'
+  ...
+# Subtest: US-24 / US-67 a task ID that is not an ID is refused on move and delete
+ok 7 - US-24 / US-67 a task ID that is not an ID is refused on move and delete
+  ---
+  duration_ms: 49.587
+  type: 'test'
+  ...
+# Subtest: US-67 edit description: 2,001 refused, a new text saved trimmed, an empty one clears it
+ok 8 - US-67 edit description: 2,001 refused, a new text saved trimmed, an empty one clears it
+  ---
+  duration_ms: 190.45
+  type: 'test'
+  ...
+# Subtest: every task route answers a generic 500 when the database fails
+ok 9 - every task route answers a generic 500 when the database fails
+  ---
+  duration_ms: 136.7071
+  type: 'test'
+  ...
+# Subtest: US-63 a channel description of 200 characters is accepted, 201 refused (boundary values)
+ok 10 - US-63 a channel description of 200 characters is accepted, 201 refused (boundary values)
+  ---
+  duration_ms: 51.0385
+  type: 'test'
+  ...
+# Subtest: US-63 channel names: a missing name becomes empty and is refused
+ok 11 - US-63 channel names: a missing name becomes empty and is refused
+  ---
+  duration_ms: 21.9803
+  type: 'test'
+  ...
+# Subtest: every channel route refuses a project ID that is not an ID (400)
+ok 12 - every channel route refuses a project ID that is not an ID (400)
+  ---
+  duration_ms: 95.3329
+  type: 'test'
+  ...
+# Subtest: every channel route answers a generic 500 when the database fails
+ok 13 - every channel route answers a generic 500 when the database fails
+  ---
+  duration_ms: 109.3066
+  type: 'test'
+  ...
+# Subtest: US-18 mentions: no "@" means no lookup; a project without members finds nobody; nobody to notify is fine
+ok 14 - US-18 mentions: no "@" means no lookup; a project without members finds nobody; nobody to notify is fine
+  ---
+  duration_ms: 10.7637
+  type: 'test'
+  ...
+# Subtest: US-18 mentions: members given as populated users are matched too
+ok 15 - US-18 mentions: members given as populated users are matched too
+  ---
+  duration_ms: 6.1174
+  type: 'test'
+  ...
+# Subtest: US-25 milestone due date: empty clears it, a non-date is refused, a real date is kept
+ok 16 - US-25 milestone due date: empty clears it, a non-date is refused, a real date is kept
+  ---
+  duration_ms: 154.548
+  type: 'test'
+  ...
+# Subtest: US-25 edit milestone description: 1,001 refused, a new text saved, the same text again is no change
+ok 17 - US-25 edit milestone description: 1,001 refused, a new text saved, the same text again is no change
+  ---
+  duration_ms: 130.768
+  type: 'test'
+  ...
+# Subtest: US-25 create milestone: title required, description 1,000 accepted and 1,001 refused
+ok 18 - US-25 create milestone: title required, description 1,000 accepted and 1,001 refused
+  ---
+  duration_ms: 70.1234
+  type: 'test'
+  ...
+# Subtest: US-25 edit milestone title and due date: every decision of the PATCH handler
+ok 19 - US-25 edit milestone title and due date: every decision of the PATCH handler
+  ---
+  duration_ms: 186.3491
+  type: 'test'
+  ...
+# Subtest: milestone routes refuse a bad project ID (400) before anything else
+ok 20 - milestone routes refuse a bad project ID (400) before anything else
+  ---
+  duration_ms: 44.8328
+  type: 'test'
+  ...
+# Subtest: US-26 deleting a milestone reports 0 detached tasks when the database gives no count
+ok 21 - US-26 deleting a milestone reports 0 detached tasks when the database gives no count
+  ---
+  duration_ms: 65.4786
+  type: 'test'
+  ...
+# Subtest: every milestone route answers a generic 500 when the database fails
+ok 22 - every milestone route answers a generic 500 when the database fails
+  ---
+  duration_ms: 67.2557
+  type: 'test'
+  ...
+# Subtest: US-71 my dashboard lists answer a generic 500 when the database fails
+ok 23 - US-71 my dashboard lists answer a generic 500 when the database fails
+  ---
+  duration_ms: 50.1678
+  type: 'test'
+  ...
+# Subtest: US-71 limits: junk falls back to the default, out-of-range numbers are clamped
+ok 24 - US-71 limits: junk falls back to the default, out-of-range numbers are clamped
+  ---
+  duration_ms: 67.6949
+  type: 'test'
+  ...
+# Subtest: live updates: a token that is not text, or a signed token without a session, is refused
+ok 25 - live updates: a token that is not text, or a signed token without a session, is refused
+  ---
+  duration_ms: 52.356
+  type: 'test'
+  ...
+# Subtest: live updates: joining while the database fails is answered "Could not join"; join without a callback and leave are safe
+ok 26 - live updates: joining while the database fails is answered "Could not join"; join without a callback and leave are safe
+  ---
+  duration_ms: 28.8152
+  type: 'test'
+  ...
+# Subtest: live updates: every helper ignores incomplete input instead of sending a broken event
+ok 27 - live updates: every helper ignores incomplete input instead of sending a broken event
+  ---
+  duration_ms: 1.1577
+  type: 'test'
+  ...
+# Subtest: live updates: populated documents ({ _id }) and plain IDs reach the same rooms
+ok 28 - live updates: populated documents ({ _id }) and plain IDs reach the same rooms
+  ---
+  duration_ms: 2.1823
+  type: 'test'
+  ...
+# Subtest: live updates: removing access touches only the removed person's sockets
+ok 29 - live updates: removing access touches only the removed person's sockets
+  ---
+  duration_ms: 0.9092
+  type: 'test'
+  ...
+# Subtest: live updates: removing access never throws, even when the socket server fails
+ok 30 - live updates: removing access never throws, even when the socket server fails
+  ---
+  duration_ms: 0.897
+  type: 'test'
+  ...
+# Subtest: live updates: closing other sessions keeps the current one and sockets without a session id
+ok 31 - live updates: closing other sessions keeps the current one and sockets without a session id
+  ---
+  duration_ms: 0.7988
+  type: 'test'
+  ...
+1..31
+# tests 31
+# suites 0
+# pass 31
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8851.0421
