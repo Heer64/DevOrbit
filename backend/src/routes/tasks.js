@@ -36,6 +36,8 @@ function validId(id) {
 
 
 function memberRole(project, userId) {
+  // [Testing · coverage] unreachable: projects come from Project.findById(); Mongoose always gives a document a members array, so || [] never runs.
+  /* node:coverage ignore next */
   const member = (project.members || []).find(
     (item) =>
       item.user?._id?.toString() === userId ||
@@ -88,6 +90,8 @@ async function validateAssignee(project, assignee) {
     };
   }
 
+  // [Testing · coverage] unreachable: same as memberRole(): a loaded Project document always has a members array.
+  /* node:coverage ignore next */
   const assignedMember = (project.members || []).some(
     (member) =>
       member.user?._id?.toString() === assignee ||
@@ -129,6 +133,8 @@ async function validateMilestone(project, milestone) {
 }
 
 async function userName(userId) {
+  // [Testing · coverage] unreachable: userName() is only called after `assignee ?` has checked the ID, so it never gets an empty one.
+  /* node:coverage ignore next */
   if (!userId) return null;
   const user = await User.findById(userId).select('name').lean();
   return user?.name || 'a former member';
@@ -360,6 +366,8 @@ router.get('/', async (req, res, next) => {
 
     return res.json({
       tasks,
+      // [Testing · coverage] unreachable: non-members were already answered 403 above, so member is always true here.
+      /* node:coverage ignore next */
       membershipRole: member ? loaded.role : null,
     });
   } catch (error) {

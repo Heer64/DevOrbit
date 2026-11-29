@@ -245,6 +245,8 @@ router.post('/:id/reopen', (req, res, next) => changeCompletion(req, res, next, 
 // Every check below runs on the server; the UI only hides buttons.
 
 function memberView(member, usersById) {
+  // [Testing · coverage] unreachable: member.user is a BSON ObjectId, whose _id getter returns itself, so `|| member.user` never runs.
+  /* node:coverage ignore next */
   const id = (member.user?._id || member.user).toString();
   const user = usersById.get(id);
   return {

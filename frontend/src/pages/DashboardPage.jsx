@@ -57,6 +57,8 @@ export default function DashboardPage() {
       if (user.isDemo) {
         let localProjects = [];
         try { localProjects = JSON.parse(localStorage.getItem('devorbit_local_projects') || '[]'); } catch { localProjects = []; }
+        // [Testing · coverage] unreachable: the demo branch has no await before this line, so the effect cannot have been cleaned up yet.
+        /* v8 ignore else -- @preserve */
         if (active) { setProjects([...localProjects, ...baseProjects]); setProjectsError(''); setProjectsLoading(false); }
         return;
       }

@@ -27,6 +27,8 @@ function logWarning(message) {
 }
 
 function outcome(status, extra = {}) {
+  // [Testing · coverage] unreachable: every status passed to outcome() (active, not_configured, not_admin, failed) has a message, so the || '' fallback never runs.
+  /* node:coverage ignore next */
   return { status, message: WEBHOOK_MESSAGES[status] || '', ...extra, updatedAt: new Date() };
 }
 
