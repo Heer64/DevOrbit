@@ -121,6 +121,8 @@ router.post('/', async (req, res, next) => {
     if (!file) return res.status(400).json({ message: NO_FILE_MESSAGE });
     if (!file.buffer || file.size === 0) return res.status(400).json({ message: EMPTY_FILE_MESSAGE });
     // Belt and braces: multer already stops at the limit.
+    // [Testing · coverage] unreachable: multer's fileSize limit rejects a larger file before this handler runs (the comment above says so).
+    /* node:coverage ignore next 3 */
     if (file.size > MAX_PROJECT_FILE_BYTES) {
       return res.status(413).json({ message: FILE_TOO_LARGE_MESSAGE, code: 'file_too_large', maxBytes: MAX_PROJECT_FILE_BYTES });
     }

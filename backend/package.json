@@ -7,6 +7,8 @@
     "dev": "nodemon src/server.js",
     "start": "node src/server.js",
     "test": "node --test --test-concurrency=2",
+    "test:coverage": "node scripts/coverage.js",
+    "test:coverage:check": "node scripts/coverage.js --check",
     "seed": "node scripts/seed.js"
   },
   "dependencies": {

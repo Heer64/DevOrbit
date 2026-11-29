@@ -195,6 +195,8 @@ export default function TasksPanel({ projectId, myRole, currentUserId, members =
   const setField = (field) => (event) => setForm((old) => ({ ...old, [field]: event.target.value }));
 
   const cycleStatus = async (task) => {
+    // [Testing · coverage] unreachable: the status button that calls cycleStatus() is disabled for read-only roles and while any task is busy.
+    /* v8 ignore if -- @preserve */
     if (!canWrite || busyId) return;
     const status = nextStatus(task.status);
     setBusyId(idOf(task)); setActionError('');

@@ -102,6 +102,8 @@ router.post('/me/avatar', avatarUpload.single('avatar'), async (req, res, next) 
   try {
     if (!req.file) return res.status(400).json({ message: 'Choose a JPEG or PNG image to upload.' });
     // Both the declared type and the real file signature must say JPEG or PNG.
+    // [Testing · coverage] unreachable: multer always sets file.mimetype (busboy defaults it), so the || '' fallback never runs.
+    /* node:coverage ignore next */
     const declared = String(req.file.mimetype || '').toLowerCase();
     const detected = detectImageType(req.file.buffer);
     if (!detected || !['image/jpeg', 'image/png'].includes(declared) || declared !== detected.mime) {

@@ -212,6 +212,8 @@ githubWebhookRoutes.post(
 
       // Processed after answering: GitHub only waits 10 seconds for a reply.
       const work = processDelivery({ deliveryId, event, payload })
+        // [Testing · coverage] unreachable: processDelivery() catches every error itself and records it on the delivery, so this .catch never runs.
+        /* node:coverage ignore next */
         .catch((error) => console.error(`GitHub webhook delivery ${deliveryId} (${event}) could not be processed: ${shortError(error)}`))
         .finally(() => pending.delete(work));
       pending.add(work);

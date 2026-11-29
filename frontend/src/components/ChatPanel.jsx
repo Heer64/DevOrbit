@@ -147,6 +147,8 @@ export default function ChatPanel({ projectId, myRole, api = channelApi, channel
 
   const onScroll = () => {
     const box = listRef.current;
+    // [Testing · coverage] unreachable: onScroll is the list element's own handler, so listRef.current is always set when it runs.
+    /* v8 ignore else -- @preserve */
     if (box) stickToBottom.current = box.scrollHeight - box.scrollTop - box.clientHeight < 40;
   };
 
@@ -157,6 +159,8 @@ export default function ChatPanel({ projectId, myRole, api = channelApi, channel
   };
 
   const loadOlder = async () => {
+    // [Testing · coverage] unreachable: the only caller is the "Show older messages" button, which exists only with nextBefore and is disabled while loadingOlder.
+    /* v8 ignore if -- @preserve */
     if (!nextBefore || loadingOlder) return;
     setLoadingOlder(true); stickToBottom.current = false;
     try {
@@ -213,6 +217,8 @@ export default function ChatPanel({ projectId, myRole, api = channelApi, channel
   }, [messages, linkedThreadId, threadsOn]);
   const threadParent = useMemo(() => {
     if (!threadId) return null;
+    // [Testing · coverage] unreachable: messages is only null while a channel loads, and the same effect clears threadId, so `messages || []` never sees null with a thread open.
+    /* v8 ignore next -- @preserve */
     return (messages || []).find((message) => idOf(message) === threadId) || (threadId === linkedThreadId ? { _id: threadId } : null);
   }, [messages, threadId, linkedThreadId]);
 
