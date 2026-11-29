@@ -1,0 +1,1012 @@
+
+ RUN  v5.0.5 C:/Users/URVISH/devorbit-work/DevOrbit-testing/frontend
+
+ ✓ src/realtime.whitebox.test.js (16 tests) 62ms
+ ✓ src/context/AuthContext.whitebox.test.jsx (14 tests) 734ms
+ ✓ src/components/TeamPanel.whitebox.test.jsx (9 tests) 879ms
+   ✓ US-09 change a role from the role menu (5)
+     ✓ the Owner picks a new role; it is saved and confirmed, and the page is told about the new list 477ms
+ ✓ src/components/DashboardTasks.whitebox.test.jsx (9 tests) 989ms
+ ✓ src/components/KanbanBoard.whitebox.test.jsx (10 tests) 1497ms
+   ✓ dragging (dnd-kit callbacks) (3)
+     ✓ dropping a card on another column moves it; dropping outside any column does nothing 391ms
+node.exe : stderr | src/components/ChatPanel.whitebox.test.jsx > 
+older messages and scrolling > a failed older page shows its 
+message or the default
+At C:\Program Files\nodejs\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr... or the default:String) [] 
+   , RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Warning: The current testing environment is not configured to support act(...)
+
+ ✓ src/pages/AuthPages.whitebox.test.jsx (13 tests) 2753ms
+   ✓ Sign-up page (US-01) (3)
+     ✓ creates the account with the typed values and opens the dashboard 795ms
+     ✓ shows the server message when the account cannot be created, and the button works again 439ms
+   ✓ Log-in page (US-02) (6)
+     ✓ shows the server message for a wrong password, and a hint when the API is unreachable 315ms
+ ❯ src/components/MilestonesPanel.whitebox.test.jsx (15 tests | 2 failed) 2952ms
+   ✓ reading milestones (5)
+     ✓ shows a loading state, then every milestone with its tone, date and task count 582ms
+     ✓ an empty list says so, with a hint for managers only 61ms
+     ✓ a failed load shows the error and "Try again" reloads 285ms
+     ✓ a failed load without a message uses the default text 26ms
+     ✓ switching project shows loading again; a new refreshKey reloads 245ms
+   ❯ tasks under a milestone (2)
+     × opens (loading, then the tasks, Done ones crossed out) and closes again 101ms
+     ✓ no tasks, or a failed request, both show "No tasks attached yet." 170ms
+   ❯ managing milestones (Owner and Admin) (8)
+     ✓ a blank title is refused without calling the server 228ms
+     ✓ creates a milestone (trimmed, empty date sent as null), shows the notice, reloads and calls onChange 302ms
+     ✓ edits a milestone: the form is pre-filled (date as YYYY-MM-DD) and the update is sent 221ms
+     ✓ editing an undated milestone with a description pre-fills an empty date 105ms
+     ✓ a server error keeps the form open with its message, or the default text 205ms
+     ✓ the modal closes from the backdrop and the X, but not from a click inside the form 137ms
+     × delete: cancelled confirm does nothing; confirmed delete of the open milestone closes its task list 68ms
+     ✓ delete of a closed milestone without onChange; a failed delete shows the message or the default 208ms
+ ✓ src/pages/DashboardPage.whitebox.test.jsx (18 tests) 3032ms
+   ✓ greeting and header (5)
+     ✓ 9:00 -> "Good morning" 416ms
+   ✓ the project list (signed in) (6)
+     ✓ every project-card state and fallback 655ms
+ ❯ src/components/ChatPanel.whitebox.test.jsx (24 tests | 1 failed) 3678ms
+   ✓ applyReplyCount (1)
+     ✓ no list; missing counts count as 0; a lower count never wins; a missing time keeps the old one 10ms
+   ✓ loading channels and messages (5)
+     ✓ a channel load error shows the message (or default) and Try again reloads 552ms
+     ✓ an answer without channels: no channel is opened, the composer still has a placeholder 59ms
+     ✓ without a default channel the first one opens; a channel from the URL wins and can change 157ms
+     ✓ an answer without messages is the empty channel; a message load error shows its text or the default 302ms
+     ✓ answers that arrive after the chat is gone are dropped 100ms
+   ❯ older messages and scrolling (5)
+     ✓ "Show older messages" loads the page before; then the link goes away 71ms
+     ✓ older messages are merged in order; while loading the button says so 102ms
+     × a failed older page shows its message or the default 1023ms
+     ✓ a reader who scrolled up is not pulled down by a new message; one near the bottom is 85ms
+     ✓ a linked message is highlighted and scrolled into view; an unknown link falls back to the bottom 79ms
+   ✓ sending and creating channels (3)
+     ✓ an empty draft is not sent; a failed send shows its message or the default 92ms
+     ✓ a second Enter while sending is ignored; the sent message is added once 82ms
+     ✓ create channel: blank is not sent, cancel closes, a failure shows the message or default, success opens it 223ms
+   ✓ live events (4)
+     ✓ message events: other channel, no message, or not loaded yet are ignored 114ms
+     ✓ reply-count events: other channel or no parent are ignored; a real one updates the label 71ms
+     ✓ edit events: nothing, other channel, no message and thread replies leave the list; a channel edit shows 62ms
+     ✓ an api without live events still works 65ms
+   ✓ roles, authors and threads (6)
+     ✓ a Viewer reads only: no composer, no "Reply" on unanswered messages, but threads with replies open 59ms
+     ✓ a Viewer sees the empty channel without "Say hello" 45ms
+     ✓ a message whose author left shows "Former member"; the channel description is shown 51ms
+     ✓ threads open and close; the thread panel callbacks update counts, edits and close it 104ms
+     ✓ a thread link opens the thread once messages load, even for a parent on an older page 113ms
+     ✓ a thread link is ignored by an api without threads 51ms
+ ✓ src/components/TasksPanel.whitebox.test.jsx (34 tests) 5172ms
+   ✓ loading (4)
+     ✓ an answer without tasks shows the empty state, with the add button for writers 450ms
+   ✓ list rows (2)
+     ✓ filters by status, by me, by unassigned, by a member, and by text in title or description 393ms
+ ✓ src/components/sprint2Helpers.whitebox.test.js (13 tests) 85ms
+ ✓ src/roles.whitebox.test.js (7 tests) 30ms
+ ✓ src/pages/ProfilePage.whitebox.test.jsx (18 tests) 6579ms
+   ✓ US-05 edit the profile (4)
+     ✓ bio, skill tags and links are saved together, and the page confirms it 1463ms
+     ✓ removing a skill chip takes it out of the list; at most 10 skills can be added 755ms
+     ✓ a failed save keeps the editor open with the server message, or a fallback text 441ms
+     ✓ Cancel closes the editor; the About, Skills and "Add a skill" buttons open it 882ms
+   ✓ US-05 profile photo (JPEG or PNG, at most 2 MB) (5)
+     ✓ upload and removal errors are shown (with a fallback text) 551ms
+   ✓ the demo profile (3)
+     ✓ saving, a photo and removing it change the demo user in memory only 512ms
+     ✓ removing the demo photo needs no API either 340ms
+ ✓ src/components/MentionTextarea.whitebox.test.jsx (7 tests) 521ms
+   ✓ MentionTextarea keyboard and mouse (7)
+     ✓ ArrowUp from the first suggestion wraps to the last; ArrowDown wraps back 333ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 
+⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ChatPanel.whitebox.test.jsx > older 
+messages and scrolling > a failed older page shows its message or the default
+TestingLibraryElementError: Unable to find an element with the text: Show 
+older messages. This could be because the text is broken up by multiple elements. In this 
+case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-busy="true"
+      class="task-state"
+    >
+      <svg
+        class="lucide lucide-loader-circle spin"
+        fill="none"
+        height="20"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M21 12a9 9 0 1 1-6.219-8.56"
+        />
+      </svg>
+      <p>
+        Loading channels…
+      </p>
+    </div>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-busy="true"
+      class="task-state"
+    >
+      <svg
+        class="lucide lucide-loader-circle spin"
+        fill="none"
+        height="20"
+        stroke="currentColor"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="2"
+        viewBox="0 0 24 24"
+        width="20"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <path
+          d="M21 12a9 9 0 1 1-6.219-8.56"
+        />
+      </svg>
+      <p>
+        Loading channels…
+      </p>
+    </div>
+  </div>
+</body>
+ ❯ waitForWrapper 
+node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/components/ChatPanel.whitebox.test.jsx:191:56
+    189|       .mockRejectedValueOnce({});
+    190|     render(<ChatPanel projectId="p1" myRole="Contributor" api={api} 
+/>…
+    191|     await act(async () => fireEvent.click(await 
+screen.findByText('Sho…
+       |                                                        ^
+    192|     expect(screen.getByRole('alert').textContent).toBe('Timeout');
+    193|     await act(async () => fireEvent.click(screen.getByText('Show 
+older…
+ ❯ 
+node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ act node_modules/react/cjs/react.development.js:2512:16
+ ❯ Proxy.<anonymous> 
+node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/components/ChatPanel.whitebox.test.jsx:191:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+
+ FAIL  src/components/MilestonesPanel.whitebox.test.jsx > 
+tasks under a milestone > opens (loading, then the tasks, Done ones crossed 
+out) and closes again
+TestingLibraryElementError: Unable to find an element with the text: 
+[object HTMLElement]. This could be because the text is broken up by multiple elements. 
+In this case, you can provide a function for your text matcher to make your matcher more 
+flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <div
+        class="milestone-list"
+      >
+        <div>
+          <div
+            class="milestone"
+          >
+            <div
+              class="milestone-status green"
+            >
+              <svg
+                class="lucide lucide-check"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="15"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M20 6 9 17l-5-5"
+                />
+              </svg>
+            </div>
+            <div
+              class="milestone-copy"
+            >
+              <div>
+                <b>
+                  Alpha
+                </b>
+                <span>
+                  100
+                  %
+                </span>
+              </div>
+              <p>
+                First cut · 
+                <svg
+                  class="lucide lucide-calendar-days"
+                  fill="none"
+                  height="10"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  style="vertical-align: -1px;"
+                  viewBox="0 0 24 24"
+                  width="10"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 2v4"
+                  />
+                  <path
+                    d="M16 2v4"
+                  />
+                  <rect
+                    height="18"
+                    rx="2"
+                    width="18"
+                    x="3"
+                    y="4"
+                  />
+                  <path
+                    d="M3 10h18"
+                  />
+                  <path
+                    d="M8 14h.01"
+                  />
+                  <path
+                    d="M12 14h.01"
+                  />
+                  <path
+                    d="M16 14h.01"
+                  />
+                  <path
+                    d="M8 18h.01"
+                  />
+                  <path
+                    d="M12 18h.01"
+                  />
+                  <path
+                    d="M16 18h.01"
+                  />
+                </svg>
+                 
+                Nov 19
+              </p>
+              <div
+                class="progress green"
+              >
+                <i
+                  style="width: 100%;"
+                />
+              </div>
+              <div
+                class="task-meta"
+                style="margin-top: 8px; gap: 10px;"
+              >
+                <button
+                  aria-expanded="false"
+                  class="link"
+                >
+                  1
+                   of 
+                  1
+                   task
+                   done
+                  <svg
+                    class="lucide lucide-chevron-down"
+                    fill="none"
+                    height="12"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="12"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="m6 9 6 6 6-6"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div
+            class="milestone"
+          >
+            <div
+              class="milestone-status orange"
+            >
+              <svg
+                class="lucide lucide-circle"
+                fill="none"
+                height="13"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="13"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
+            </div>
+            <div
+              class="milestone-copy"
+            >
+              <div>
+                <b>
+                  Beta
+                </b>
+                <span>
+                  50
+                  %
+                </span>
+              </div>
+              <p>
+                <svg
+                  class="lucide lucide-calendar-days"
+                  fill="none"
+                  height="10"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  style="vertical-align: -1px;"
+                  viewBox="0 0 24 24"
+                  width="10"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 2v4"
+                  />
+                  <path
+                    d="M16 2v4"
+                  />
+                  <rect
+                    height="18"
+                    rx="2"
+                    width="18"
+                    x="3"
+                    y="4"
+                  />
+                  <path
+                    d="M3 10h18"
+                  />
+                  <path
+                    d="M8 14h.01"
+                  />
+                  <path
+                    d="M12 14h.01"
+                  />
+                  <path
+                    d="M16 14h.01"
+                  />
+                  <path
+                    d="M8 18h.01"
+                  />
+                  <path
+                    d="M12 18h.01"
+                  />
+                  <path
+                    d="M16 18h.01"
+                  />
+                </svg>
+                 
+                Nov 19
+                 · overdue
+              </p>
+              <div
+                class="progress orange"
+              >
+                <i
+                  style="width: 50%;"
+                />
+              </div>
+              <div
+                class="task-meta"
+                style="margin-top: 8px; gap: 10px;"
+              >
+                <button
+                  aria-expanded="false"
+                  class="link"
+                >
+                  1
+                   of 
+                  2
+                   task
+                  s
+                   done
+                  <svg
+                    class="lucide lucide-chevron-down"
+                    fill="none"
+                    height="12"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="12"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="m6 9 6 6 6-6"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div
+            class="milestone"
+          >
+            <div
+              class="milestone-status violet"
+            >
+              <svg
+                class="lucide lucide-circle"
+                fill="none"
+                height="13"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="13"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
+            </div>
+            <div
+              class="milestone-copy"
+            >
+              <div>
+                <b>
+                  Launch
+                </b>
+                <span>
+                  0
+                  %
+                </span>
+              </div>
+              <p>
+                <svg
+                  class="lucide lucide-calendar-days"
+                  fill="none"
+                  height="10"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  style="vertical-align: -1px;"
+                  viewBox="0 0 24 24"
+                  width="10"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 2v4"
+                  />
+                  <path
+                    d="M16 2v4"
+                  />
+                  <rect
+                    height="18"
+                    rx="2"
+                    width="18"
+                    x="3"
+                    y="4"
+                  />
+                  <path
+                    d="M3 10h18"
+                  />
+                  <path
+                    d="M8 14h.01"
+                  />
+                  <path
+                    d="M12 14h.01"
+                  />
+                  <path
+                    d="M16 14h.01"
+                  />
+                  <path
+                    d="M8 18h.01"
+                  />
+                  <path
+                    d="M12 18h.01"
+                  />
+                  <path
+                    d="M16 18h.01"
+                  />
+                </svg>
+                 
+                Dec 29
+              </p>
+              <div
+                class="progress violet"
+              >
+                <i
+                  style="width: 0%;"
+                />
+              </div>
+              <div
+                class="task-meta"
+                style="margin-top: 8px; gap: 10px;"
+              >
+                <button
+                  aria-expanded="false"
+                  class="link"
+                >
+                  0
+                   of 
+                  0
+                   task
+                  s
+                   done
+                  <svg
+                    class="lucide lucide-chevron-down"
+                    fill="none"
+                    height="12"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="12"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="m6 9 6 6 6-6"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div>
+          <div
+            class="milestone"
+          >
+            <div
+              class="milestone-status violet"
+            >
+              <svg
+                class="lucide lucide-circle"
+                fill="none"
+                height="13"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="13"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                />
+              </svg>
+            </div>
+            <div
+              class="milestone-copy"
+            >
+              <div>
+                <b>
+                  Someday
+                </b>
+                <span>
+                  0
+                  %
+                </span>
+              </div>
+              <p>
+                <svg
+                  class="lucide lucide-calendar-days"
+                  fill="none"
+                  height="10"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  style="vertical-align: -1px;"
+                  viewBox="0 0 24 24"
+                  width="10"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 2v4"
+                  />
+                  <path
+                    d="M16 2v4"
+                  />
+                  <rect
+                    height="18"
+                    rx="2"
+                    width="18"
+                    x="3"
+                    y="4"
+                  />
+                  <path
+                    d="M3 10h18"
+                  />
+                  <path
+                    d="M8 14h.01"
+                  />
+                  <path
+                    d="M12 14h.01"
+                  />
+                  <path
+                    d="M16 14h.01"
+                  />
+                  <path
+                    d="M8 18h.01"
+                  />
+                  <path
+                    d="M12 18h.01"
+                  />
+                  <path
+                    d="M16 18h.01"
+                  />
+                </svg>
+                 
+                No due date
+              </p>
+              <div
+                class="progress violet"
+              >
+                <i
+                  style="width: 0%;"
+                />
+              </div>
+              <div
+                class="task-meta"
+                style="margin-top: 8px; gap: 10px;"
+              >
+                <button
+                  aria-expanded="false"
+                  class="link"
+                >
+                  0
+                   of 
+                  3
+                   task
+                  s
+                   done
+                  <svg
+                    class="lucide lucide-chevron-down"
+                    fill="none"
+                    height="12"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="12"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="m6 9 6 6 6-6"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError 
+node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ rowOf 
+src/components/MilestonesPanel.whitebox.test.jsx:42:33
+     40| });
+     41|
+     42| const rowOf = (title) => screen.getByText(title).closest('.milestone');
+       |                                 ^
+     43|
+     44| describe('reading milestones', () => {
+ ❯ src/components/MilestonesPanel.whitebox.test.jsx:107:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ FAIL  src/components/MilestonesPanel.whitebox.test.jsx > 
+managing milestones (Owner and Admin) > delete: cancelled confirm does 
+nothing; confirmed delete of the open milestone closes its task list
+TestingLibraryElementError: Unable to find an element with the text: 
+[object HTMLElement]. This could be because the text is broken up by multiple elements. 
+In this case, you can provide a function for your text matcher to make your matcher more 
+flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div>
+      <div
+        class="task-toolbar"
+        style="justify-content: flex-end;"
+      >
+        <button
+          class="btn  small"
+          type="button"
+        >
+          <svg
+            class="lucide lucide-plus"
+            fill="none"
+            height="15"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="15"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M5 12h14"
+            />
+            <path
+              d="M12 5v14"
+            />
+          </svg>
+           
+          New milestone
+        </button>
+      </div>
+      <div
+        class="milestone-list"
+      >
+        <div>
+          <div
+            class="milestone"
+          >
+            <div
+              class="milestone-status green"
+            >
+              <svg
+                class="lucide lucide-check"
+                fill="none"
+                height="15"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="15"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M20 6 9 17l-5-5"
+                />
+              </svg>
+            </div>
+            <div
+              class="milestone-copy"
+            >
+              <div>
+                <b>
+                  Alpha
+                </b>
+                <span>
+                  100
+                  %
+                </span>
+              </div>
+              <p>
+                First cut · 
+                <svg
+                  class="lucide lucide-calendar-days"
+                  fill="none"
+                  height="10"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  style="vertical-align: -1px;"
+                  viewBox="0 0 24 24"
+                  width="10"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M8 2v4"
+                  />
+                  <path
+                    d="M16 2v4"
+                  />
+                  <rect
+                    height="18"
+                    rx="2"
+                    width="18"
+                    x="3"
+                    y="4"
+                  />
+                  <path
+                    d="M3 10h18"
+                  />
+                  <path
+                    d="M8 14h.01"
+                  />
+                  <path
+                    d="M12 14h.01"
+                  />
+                  <path
+                    d="M16 14h.01"
+                  />
+                  <path
+                    d="M8 18h.01"
+                  />
+                  <path
+
+                    d="M12 18h.01"
+                  />
+                  <path
+                    d="M16 18h.01"
+                  />
+                </svg>
+                 
+                Nov 19
+              </p>
+              <div
+                class="progress green"
+              >
+ Test Files  2 failed | 12 passed (14)
+      Tests  3 failed | 204 passed (207)
+     Errors  1 error
+   Start at  14:42:34
+   Duration  14.32s (environment 43%, tests 24%, setup 18%, transform 9%, import 5%)
+
+Environment  jsdom was created 14 times · 52.31s total, 43% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+                <i
+                  style="width: 100%;"
+                />
+              </div>
+              <div
+                class="task-meta"
+                style="margin-top: 8px; gap: 10px;"
+              >
+                <button
+                  aria-expanded="false"
+                  class="link"
+                >
+                  1
+                   of 
+                  1
+                   task
+                   done
+                  <svg
+                    class="lucide lucide-chevron-down"
+                    fill="none"
+                    height="12"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    viewBox="0 0 24 24"
+                    width="12"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="m6 9 6 6 6-6"
+                    />
+                  </svg>
+                </button>
+                <button
+                  aria-label="Edit Alpha"
+                  class="task-more"
+                  title="Edit milestone"
+                >
+                  <svg
+                    class="lucide l...
+ ❯ Object.getElementError 
+node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ 
+node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ rowOf 
+src/components/MilestonesPanel.whitebox.test.jsx:42:33
+     40| });
+     41|
+     42| const rowOf = (title) => screen.getByText(title).closest('.milestone');
+       |                                 ^
+     43|
+     44| describe('reading milestones', () => {
+ ❯ src/components/MilestonesPanel.whitebox.test.jsx:225:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors 
+⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests 
+are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: late
+ ❯ src/components/ChatPanel.whitebox.test.jsx:151:22
+    149|     await act(async () => {
+    150|       messages.resolve({ messages: [] });
+    151|       failing.reject(new Error('late'));
+       |                      ^
+    152|     });
+    153|     expect(screen.queryByRole('alert')).toBeNull();
+ ❯ 
+node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ act node_modules/react/cjs/react.development.js:2512:16
+ ❯ Proxy.<anonymous> 
+node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/components/ChatPanel.whitebox.test.jsx:149:11
+ ❯ node_modules/vitest/dist/chunks/run.BPv-BBRv.js:2801:20
+
+This error originated in "src/components/ChatPanel.whitebox.test.jsx" test 
+file. It doesn't mean the error was thrown inside the file itself, but while it was 
+running.
+The last test to run before this error was "answers that arrive after the chat 
+is gone are dropped". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at 
+that point.
+ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»Γ
+Ä»ΓÄ»
+

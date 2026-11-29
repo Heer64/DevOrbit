@@ -1,0 +1,30 @@
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[T1]{fontenc}
+\IfFileExists{lmodern.sty}{\usepackage{lmodern}}{}
+\usepackage{graphicx}\usepackage{float}\usepackage{booktabs}\usepackage{tabularx}\usepackage{xltabular}
+\usepackage{array}\usepackage[table]{xcolor}\usepackage{enumitem}\usepackage{caption}\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}\usepackage{xurl}
+\definecolor{passgreen}{HTML}{1E8E4E}\definecolor{failred}{HTML}{C62828}\definecolor{pendorange}{HTML}{E08A00}
+\definecolor{headgray}{HTML}{EEF0F5}\definecolor{accent}{HTML}{6343D7}
+\newcommand{\PASS}{\textbf{\textcolor{passgreen}{PASS}}}
+\newcommand{\FAIL}{\textbf{\textcolor{failred}{FAIL}}}
+\newcommand{\OPEN}{\textbf{\textcolor{pendorange}{OPEN}}}
+\newcommand{\FIXED}{\textbf{\textcolor{passgreen}{FIXED}}}
+\newcommand{\shot}[3]{\begin{figure}[H]\centering\includegraphics[width=#2\linewidth,height=0.40\textheight,keepaspectratio]{images/#1}\caption{#3}\end{figure}}
+\newenvironment{checkinfo}{\par\smallskip\noindent\tabularx{\linewidth}{>{\bfseries}p{2.6cm} X}\toprule}{\bottomrule\endtabularx\par\medskip}
+\setlist{itemsep=2pt,topsep=4pt}\captionsetup{font=small,labelfont=bf}
+\pagestyle{fancy}\fancyhf{}\cfoot{\small\thepage}
+\newcommand{\signoff}[1]{\vspace{1cm}\noindent\begin{tabularx}{\linewidth}{X X}
+Tested by: \rule{5cm}{0.4pt} & Reviewed by: \rule{5cm}{0.4pt}\\[2pt]
+Urvish Babariya (tester) & \\[14pt]
+Date: #1 & Date: \rule{3.5cm}{0.4pt}\\\end{tabularx}}
+% [Testing-Sprint-1-2-4] code listings
+\usepackage{listings}
+\definecolor{codebg}{HTML}{F6F7FA}\definecolor{codecomment}{HTML}{6A737D}\definecolor{codestr}{HTML}{0B6E4F}
+\lstset{basicstyle=\ttfamily\scriptsize,backgroundcolor=\color{codebg},frame=single,rulecolor=\color{headgray},
+  breaklines=true,columns=fullflexible,keepspaces=true,showstringspaces=false,commentstyle=\color{codecomment},
+  stringstyle=\color{codestr},keywordstyle=\bfseries\color{accent},
+  morekeywords={const,let,await,async,import,from,export,function,return,test,it,describe,expect,assert},
+  literate={·}{{$\cdot$}}1 {→}{{$\rightarrow$}}1 {…}{{\ldots}}1 {–}{{--}}1}
+\lstdefinelanguage{ps}{morekeywords={cd,git,npm,Copy-Item,Get-Item,Select-Object,explorer.exe},sensitive=false,morecomment=[l]{\#}}
+\newcommand{\cov}[3]{#1 & #2 & #3}

@@ -1,0 +1,388 @@
+
+> devorbit-frontend@1.0.0 test:coverage
+> vitest run --coverage
+
+
+ RUN  v5.0.5 C:/Users/URVISH/devorbit-work/DevOrbit-testing/frontend
+      Coverage enabled with v8
+
+ ✓ src/components/ProjectDashboard.test.jsx (16 tests) 2711ms
+   ✓ ProjectDashboard (13)
+     ✓ reloads once after live task changes from a teammate, and stops listening on unmount 985ms
+ ✓ src/pages/PasswordReset.test.jsx (13 tests) 2766ms
+   ✓ Forgot password page (AC1, AC2) (4)
+     ✓ sends the email and shows the server confirmation 726ms
+     ✓ keeps the email typed on the login page, and can send another link 336ms
+   ✓ Reset password page (AC1, AC3) (6)
+     ✓ AC3: changes the password, signs this browser out and goes to log in with the confirmation 321ms
+ ✓ src/pages/AuthPages.whitebox.test.jsx (13 tests) 2928ms
+   ✓ Sign-up page (US-01) (3)
+     ✓ creates the account with the typed values and opens the dashboard 715ms
+     ✓ shows the server message when the account cannot be created, and the button works again 338ms
+   ✓ Log-in page (US-02) (6)
+     ✓ shows the server message for a wrong password, and a hint when the API is unreachable 454ms
+ ✓ src/pages/AdminPage.test.jsx (16 tests) 3211ms
+   ✓ AdminPage list (5)
+     ✓ lists every account with its role and status, and the platform summary 333ms
+     ✓ search and filters ask the server again, from page 1 604ms
+     ✓ pages through more than 20 accounts 637ms
+ ✓ src/pages/DashboardPage.whitebox.test.jsx (18 tests) 3247ms
+   ✓ greeting and header (5)
+     ✓ 9:00 -> "Good morning" 362ms
+   ✓ the project list (signed in) (6)
+     ✓ every project-card state and fallback 861ms
+     ✓ "In progress" hides finished and archived projects; "All projects" brings them back 388ms
+ ✓ src/components/ChatPanel.editDelete.test.jsx (14 tests) 3590ms
+   ✓ ChatPanel edit / delete (Sprint 7 · M1) (11)
+     ✓ shows Edit and Delete only on my own messages 542ms
+     ✓ edits a message in place: Enter saves, and it shows "(edited)" 380ms
+     ✓ Escape cancels an edit and saving the same text calls nothing 384ms
+   ✓ ThreadPanel edit / delete (Sprint 7 · M1) (3)
+     ✓ deletes my reply: it stays in the thread as "Message deleted" and the count is kept 306ms
+ ✓ src/components/TaskDueDates.test.jsx (8 tests) 3456ms
+   ✓ Due date display (US-23) (3)
+     ✓ list rows show the day with overdue / due today / due tomorrow 504ms
+     ✓ a viewer west of UTC still sees 28 Oct, not 27 Oct 477ms
+   ✓ Editing the due date (US-23) (5)
+     ✓ sends the picked day as YYYY-MM-DD when creating a task 635ms
+     ✓ shows how the picked day reads before saving 366ms
+     ✓ Clear removes the due date and only the due date is sent 640ms
+     ✓ saving without touching the date does not send it 385ms
+ ✓ src/taskMock.test.js (8 tests) 5046ms
+   ✓ mockTaskApi Kanban contract (8)
+     ✓ updateStatus saves and bumps the version 647ms
+     ✓ a stale version is rejected with 409 { message, task } 832ms
+     ✓ rejects a missing version or unknown status 775ms
+     ✓ the general update also bumps the version 551ms
+     ✓ subscribe receives task:updated events and can unsubscribe 899ms
+     ✓ the "conflict" demo switch produces a 409 once 534ms
+     ✓ the "reject" demo switch fails the move with 500 518ms
+ ✓ src/pages/DiscoverPage.test.jsx (20 tests) 4642ms
+   ✓ Discover with real data: projects (8)
+     ✓ loads public projects from the API instead of the sample cards 522ms
+     ✓ debounces the search: one request after typing stops 862ms
+     ✓ lists the agreed domains and asks the server for the chosen one 311ms
+   ✓ Discover with real data: people (2)
+     ✓ loads discoverable people from the API 353ms
+   ✓ Discover for visitors and filters (US-45) (8)
+     ✓ skill-tag and status filters go to the server and into the URL; Clear filters resets them 302ms
+ ✓ src/components/TasksPanel.whitebox.test.jsx (34 tests) 6144ms
+   ✓ loading (4)
+     ✓ an answer without tasks shows the empty state, with the add button for writers 385ms
+   ✓ list rows (2)
+     ✓ shows each status, priority fallback, label, overdue, due soon, and assignee avatars 318ms
+     ✓ filters by status, by me, by unassigned, by a member, and by text in title or description 452ms
+   ✓ the task form (10)
+     ✓ create: sends every field (empty ones as null), cannot close while saving, then adds the task 338ms
+ ✓ src/pages/ProfilePage.whitebox.test.jsx (18 tests) 8702ms
+   ✓ US-05 edit the profile (4)
+     ✓ bio, skill tags and links are saved together, and the page confirms it 1623ms
+     ✓ removing a skill chip takes it out of the list; at most 10 skills can be added 1070ms
+     ✓ a failed save keeps the editor open with the server message, or a fallback text 687ms
+     ✓ Cancel closes the editor; the About, Skills and "Add a skill" buttons open it 1238ms
+   ✓ US-05 profile photo (JPEG or PNG, at most 2 MB) (5)
+     ✓ a valid photo of exactly 2 MB is uploaded straight away 319ms
+     ✓ upload and removal errors are shown (with a fallback text) 726ms
+     ✓ removing the photo saves the change 329ms
+     ✓ the camera button opens the file picker 326ms
+   ✓ the demo profile (3)
+     ✓ saving, a photo and removing it change the demo user in memory only 619ms
+     ✓ removing the demo photo needs no API either 490ms
+   ✓ projects, numbers and navigation (6)
+     ✓ lists my projects and opens one; reloads when projects change 364ms
+ ✓ src/components/Threads.test.jsx (10 tests) 1755ms
+   ✓ ChatPanel threads (US-17) (7)
+     ✓ opens the thread, shows its replies and updates the count after replying 467ms
+ ✓ src/components/KanbanBoard.test.jsx (13 tests) 1856ms
+   ✓ KanbanBoard: US-27 view the board (2)
+     ✓ shows To Do, In Progress, Blocked and Done columns 341ms
+ ✓ src/components/PostComments.test.jsx (13 tests) 2130ms
+   ✓ PostComments (13)
+     ✓ loads the comments with their replies nested under them, and reports the count 368ms
+ ✓ src/pages/MessagesPage.editSeen.test.jsx (13 tests) 2117ms
+ ✓ src/pages/MessagesPage.test.jsx (14 tests) 1909ms
+   ✓ MessagesPage inbox (4)
+     ✓ lists my conversations newest first, with "You:" previews and unread counts 408ms
+ ✓ src/components/CreateProject.test.jsx (5 tests) 2610ms
+   ✓ create project form (4)
+     ✓ offers exactly the agreed domains 562ms
+     ✓ sends no members when none were added 472ms
+     ✓ sends starting members with their roles; blank rows are dropped 1050ms
+     ✓ shows the server message when a starting member is unknown 518ms
+ ✓ src/pages/DiscoverPage.skillSearch.test.jsx (7 tests) 2074ms
+   ✓ Discover → People: find a collaborator by skill (US-48) (4)
+     ✓ searching by tags shows the server's ranking and highlights the matching tags 757ms
+     ✓ a comma also adds a tag, and removing every tag goes back to the normal list 461ms
+     ✓ shows a clear empty state when nobody has the tags 463ms
+     ✓ demo users keep the sample cards and no tag box 371ms
+ ✓ src/components/GithubConnectionManagement.test.jsx (11 tests) 1704ms
+   ✓ US-33 GithubIntegrationPanel: manage the GitHub connection (11)
+     ✓ AC1: Owner and Admin see the repository name and the connection status 563ms
+ ✓ src/components/DecisionsPanel.test.jsx (11 tests) 1759ms
+   ✓ DecisionsPanel (8)
+     ✓ a Contributor records a decision with participants, date and a related task (US-35) 472ms
+ ✓ src/pages/DashboardPage.test.jsx (8 tests) 1483ms
+   ✓ Dashboard stat cards (4)
+     ✓ shows tasks completed in the last 7 days and my open tasks 391ms
+ ✓ src/components/TrendingFeed.test.jsx (10 tests) 1622ms
+   ✓ TrendingFeed (7)
+     ✓ shows the server's trending order and when it was ranked 394ms
+     ✓ loads more with the cursor, without repeating a post 321ms
+ ✓ src/pages/ProfilePage.d6.test.jsx (5 tests) 1369ms
+   ✓ ProfilePage D6 (Sprint 7 · M4) (5)
+     ✓ Contribution snapshot shows the real numbers, not the old fixed ones 374ms
+     ✓ real follower / following counts and the lists on My profile 424ms
+     ✓ About fields are saved with "Save changes" 431ms
+ ✓ src/components/CopilotPanel.test.jsx (19 tests) 1585ms
+ ✓ src/pages/PublicProjectPage.test.jsx (11 tests) 1344ms
+   ✓ US-46 public project page (6)
+     ✓ AC1: shows name, description, domain, status and member names, loaded by the ID in the link 350ms
+ ✓ src/components/ReportPostDialog.test.jsx (10 tests) 1669ms
+   ✓ ReportPostDialog (10)
+     ✓ asks the server first, then shows the six reasons and an optional details box 422ms
+ ✓ src/components/TasksPanel.board.test.jsx (9 tests) 1645ms
+   ✓ TasksPanel board view (9)
+     ✓ switches between list and board 594ms
+ ✓ src/pages/ModerationPage.test.jsx (11 tests) 1485ms
+   ✓ ModerationPage (US-56) (11)
+     ✓ Remove asks first, then deletes and the card leaves the queue 342ms
+ ✓ src/pages/FeedPage.test.jsx (6 tests) 1406ms
+   ✓ FeedPage (4)
+     ✓ lists posts newest first and loads older ones 828ms
+     ✓ a new post appears at the top; a deleted post disappears 375ms
+ ✓ src/components/CopilotPanel.sources.test.jsx (10 tests) 1443ms
+   ✓ US-42: answers show the records they are built from (8)
+     ✓ each [T2] citation becomes a numbered link to that record 509ms
+ ✓ src/components/TasksPanel.label.test.jsx (5 tests) 1442ms
+   ✓ Task label (US-21) (5)
+     ✓ sends a trimmed label when creating a task 590ms
+     ✓ only sends the label (plus version) when just the label was edited 302ms
+ ✓ src/components/ChatPanel.test.jsx (9 tests) 1394ms
+   ✓ ChatPanel (US-16) (6)
+     ✓ opens #general and shows each message with its author 461ms
+     ✓ only Owners and Admins see "New channel" 352ms
+ ✓ src/components/DocsPanel.test.jsx (11 tests) 1416ms
+ ✓ src/components/GithubRepository.test.jsx (14 tests) 1561ms
+   ✓ US-32 GithubIntegrationPanel: choose a repository (7)
+     ✓ AC: authorized Owner picks a repository from the list; it is connected and shows Active 676ms
+ ✓ src/components/PostCard.report.test.jsx (5 tests) 1405ms
+   ✓ PostCard · Report (US-55) (5)
+     ✓ AC1: Report -> choose a reason -> Send: the dialog closes and the card confirms it was sent 520ms
+     ✓ AC2: reporting the same post again tells the user it was already reported, without sending again 307ms
+ ✓ src/components/KanbanBoard.whitebox.test.jsx (10 tests) 1451ms
+ ✓ src/components/CatchMeUpPanel.test.jsx (10 tests) 1447ms
+   ✓ CatchMeUpPanel (10)
+     ✓ AC1: shows the summary since my previous login, with what changed and numbered links to the events 600ms
+ ✓ src/pages/UserProfilePage.test.jsx (10 tests) 1337ms
+   ✓ UserProfilePage (US-06) (10)
+     ✓ AC1: shows photo, bio, skill tags, follower count and score for the username in the link 600ms
+ ✓ src/components/ProjectHealth.test.jsx (8 tests) 1336ms
+   ✓ ProjectHealth (6)
+     ✓ lists overdue and blocked tasks and shows the activity level 439ms
+     ✓ reloads when a teammate changes a task 485ms
+ ✓ src/components/TaskComments.test.jsx (16 tests) 1367ms
+ ✓ src/components/TeamPanel.test.jsx (10 tests) 1594ms
+   ✓ Remove a member (US-13) (6)
+     ✓ asks for confirmation and does nothing when cancelled 559ms
+ ✓ src/pages/SettingsPage.test.jsx (4 tests) 1295ms
+   ✓ SettingsPage (4)
+     ✓ has the account, change password, privacy and appearance sections 454ms
+     ✓ the privacy switches work here and save with the profile API 336ms
+     ✓ changing the password goes through the settings API 330ms
+ ✓ src/components/NotificationBell.test.jsx (12 tests) 1302ms
+   ✓ NotificationBell (US-30) (10)
+     ✓ shows the unread count and lists notifications labelled by type 457ms
+ ✓ src/components/QueriesPanel.test.jsx (12 tests) 1187ms
+   ✓ QueriesPanel · team (workspace Queries tab) (6)
+     ✓ lists every query with the asker linked to their profile 381ms
+ ✓ src/components/JoinRequests.test.jsx (13 tests) 1257ms
+   ✓ JoinRequestCard (US-47) (6)
+     ✓ sends a request with an optional message and then shows it as pending 458ms
+ ✓ src/components/ChangePasswordForm.test.jsx (7 tests) 1355ms
+   ✓ ChangePasswordForm (7)
+     ✓ shows three password boxes, hidden by default, and the button waits for all three 465ms
+     ✓ checks the form before sending anything 301ms
+ ✓ src/pages/PublicProjectPage.authentication.test.jsx (8 tests) 1408ms
+   ✓ [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link (2)
+     ✓ shows the GitHub ID and repository next to the project name 507ms
+ ✓ src/components/PostCard.test.jsx (7 tests) 1263ms
+   ✓ PostCard (7)
+     ✓ US-51 AC1: the author edits the text and the card shows it as edited 401ms
+ ✓ src/components/AppShell.moderation.test.jsx (5 tests) 1230ms
+   ✓ Moderation link (5)
+     ✓ a Content Moderator sees it, and the top bar names the page 525ms
+ ✓ src/components/ChatPanel.whitebox.test.jsx (24 tests) 3244ms
+   ✓ loading channels and messages (5)
+     ✓ a channel load error shows the message (or default) and Try again reloads 505ms
+     ✓ an answer without messages is the empty channel; a message load error shows its text or the default 302ms
+ ✓ src/components/TeamPanel.transfer.test.jsx (6 tests) 1277ms
+   ✓ Transfer ownership (6)
+     ✓ only the Owner sees the crown button, next to every other member 486ms
+ ✓ src/components/ChatMentions.test.jsx (4 tests) 1178ms
+   ✓ Chat @mentions (US-18) (4)
+     ✓ highlights mentions in sent messages 327ms
+     ✓ typing @ in the message box suggests project members (not yourself) and Enter picks one 323ms
+     ✓ the thread reply box suggests members too 399ms
+ ✓ src/components/Invitations.test.jsx (12 tests) 1206ms
+   ✓ InvitationsPanel (US-10) (5)
+     ✓ sends an invitation with the chosen role and adds it to the list 356ms
+ ✓ src/components/PostComposer.test.jsx (6 tests) 1030ms
+   ✓ PostComposer (US-50) (6)
+     ✓ AC1: publishes a text post and shows the success message 462ms
+ ✓ src/components/MyPortfolioPanel.test.jsx (10 tests) 1109ms
+   ✓ MyPortfolioPanel (7)
+     ✓ AC1: lists my Completed projects with my role, each linking to its workspace 486ms
+ ✓ src/components/AppShell.settings.test.jsx (3 tests) 989ms
+   ✓ AppShell → Settings (3)
+     ✓ the sidebar has a Settings link 485ms
+     ✓ the account menu has a Settings item 412ms
+ ✓ src/components/AppShell.admin.test.jsx (5 tests) 1191ms
+   ✓ Admin panel link (5)
+     ✓ a Platform Admin sees it, and the top bar names the page 486ms
+ ✓ src/pages/UserProfilePage.follow.test.jsx (7 tests) 1098ms
+   ✓ UserProfilePage follow (US-54) (7)
+     ✓ AC1: Follow raises the follower count by one, from the server's answer 515ms
+ ✓ src/components/FilesPanel.test.jsx (11 tests) 970ms
+   ✓ FilesPanel (8)
+     ✓ lists the project files with size, uploader and date 377ms
+ ✓ src/pages/UserProfilePage.connections.test.jsx (2 tests) 980ms
+   ✓ UserProfilePage lists and projects (Sprint 7 · M4) (2)
+     ✓ shows the Following count, the followers list and the user's projects 557ms
+     ✓ reloads the followers list after Follow 416ms
+ ✓ src/components/DashboardTasks.whitebox.test.jsx (9 tests) 756ms
+ ✓ src/components/PrivacySettings.test.jsx (8 tests) 989ms
+   ✓ PrivacySettings (US-07) (8)
+     ✓ shows both switches with the saved values 301ms
+ ✓ src/components/PostCard.comments.test.jsx (4 tests) 980ms
+   ✓ PostCard · comments (Sprint 7 M3) (4)
+     ✓ shows the comment count; comments load only when opened 559ms
+ ✓ src/components/TeamPanel.whitebox.test.jsx (9 tests) 982ms
+   ✓ US-09 change a role from the role menu (5)
+     ✓ the Owner picks a new role; it is saved and confirmed, and the page is told about the new list 461ms
+ ✓ src/components/ProfileConnections.test.jsx (7 tests) 899ms
+   ✓ ProfileConnections (Sprint 7 · M4) (7)
+     ✓ shows followers first, each linking to their profile, with the counts on the tabs 415ms
+ ✓ src/components/ProjectDashboard.overdue.test.jsx (5 tests) 886ms
+   ✓ Project dashboard: overdue (FR-15) (5)
+     ✓ shows an Overdue tile and lists overdue tasks with how late they are 546ms
+ ✓ src/components/GithubIntegrationPanel.test.jsx (9 tests) 897ms
+   ✓ GithubIntegrationPanel (9)
+     ✓ Owner clicks Connect GitHub and is sent to the GitHub authorize URL from the API 467ms
+ ✓ src/pages/DiscoverPage.profileLink.test.jsx (2 tests) 788ms
+   ✓ Discover people → profile (US-06) (2)
+     ✓ "View profile" on a real person opens /people/:username 776ms
+ ✓ src/components/MilestonesPanel.whitebox.test.jsx (15 tests) 3375ms
+   ✓ reading milestones (5)
+     ✓ shows a loading state, then every milestone with its tone, date and task count 389ms
+   ✓ managing milestones (Owner and Admin) (8)
+     ✓ creates a milestone (trimmed, empty date sent as null), shows the notice, reloads and calls onChange 342ms
+ ✓ src/pages/PortfolioPage.test.jsx (5 tests) 691ms
+   ✓ PortfolioPage (5)
+     ✓ loads the portfolio for the username in the link and shows each project with role and numbers 528ms
+ ✓ src/pages/UserProfilePage.message.test.jsx (5 tests) 788ms
+   ✓ Message button on a profile (US-19) (3)
+     ✓ AC1: choosing Message opens the direct conversation with that user 471ms
+ ✓ src/context/AuthContext.whitebox.test.jsx (14 tests) 484ms
+ ✓ src/components/ThemeSettings.test.jsx (7 tests) 750ms
+   ✓ ThemeSettings (5)
+     ✓ starts on Dark when nothing is saved (the old default) 344ms
+ ✓ src/components/PublicProjectFeed.test.jsx (5 tests) 599ms
+ ✓ src/components/ProjectCompletion.test.jsx (8 tests) 722ms
+   ✓ ProjectCompletion (8)
+     ✓ Owner marks an active project Completed after confirming 372ms
+ ✓ src/components/PostCard.profileLink.test.jsx (8 tests) 751ms
+   ✓ PostCard author links to their profile (6)
+     ✓ the name is a link to /people/:username and opens that profile 422ms
+ ✓ src/components/DashboardTasks.test.jsx (10 tests) 725ms
+ ✓ src/components/GithubEvents.test.jsx (11 tests) 686ms
+   ✓ ActivityPanel with GitHub events (3)
+     ✓ shows type, title, GitHub author and an "Open on GitHub" link that opens safely 422ms
+ ✓ src/components/PostVotes.test.jsx (11 tests) 678ms
+ ✓ src/components/NotificationBell.personal.test.jsx (3 tests) 552ms
+   ✓ personal notifications in the bell (3)
+     ✓ shows a warning without a project or actor, and join outcomes with their project 381ms
+ ✓ src/App.discover.test.jsx (9 tests) 658ms
+   ✓ /discover routing (US-45) (5)
+     ✓ a logged-out visitor opens Discover in the public frame, not the login page 386ms
+ ✓ src/components/MentionTextarea.whitebox.test.jsx (7 tests) 685ms
+   ✓ MentionTextarea keyboard and mouse (7)
+     ✓ ArrowUp from the first suggestion wraps to the last; ArrowDown wraps back 396ms
+ ✓ src/components/ActivityPanel.test.jsx (4 tests) 520ms
+ ✓ src/components/ProfileProjects.test.jsx (4 tests) 438ms
+   ✓ ProfileProjects (Sprint 7 · M4) (4)
+     ✓ lists the projects the server sends, each linking to its project page 350ms
+ ✓ src/components/DmUnreadBadge.test.jsx (4 tests) 194ms
+ ✓ src/components/markdown.test.jsx (13 tests) 330ms
+ ✓ src/components/DecisionsPanel.highlight.test.jsx (2 tests) 383ms
+ ✓ src/components/ProjectGithubLinks.test.jsx (6 tests) 401ms
+ ✓ src/App.portfolio.test.jsx (2 tests) 363ms
+   ✓ /portfolio/:username routing (US-49) (2)
+     ✓ anyone with the link opens it without logging in, in the public frame 347ms
+ ✓ src/App.userProfile.test.jsx (3 tests) 150ms
+ ✓ src/components/sprint2Helpers.whitebox.test.js (13 tests) 66ms
+ ✓ src/App.admin.test.jsx (2 tests) 156ms
+ ✓ src/copilotAnswer.test.js (11 tests) 78ms
+ ✓ src/catchUpDisplay.test.js (5 tests) 77ms
+ ✓ src/platformRoles.test.js (6 tests) 66ms
+ ✓ src/weekGoal.test.js (5 tests) 63ms
+ ✓ src/channelMessages.test.js (9 tests) 66ms
+ ✓ src/directMessages.test.js (20 tests) 44ms
+ ✓ src/realtime.whitebox.test.js (16 tests) 63ms
+ ✓ src/roles.whitebox.test.js (7 tests) 28ms
+ ✓ src/comments.test.js (6 tests) 32ms
+ ✓ src/components/kanbanLogic.test.js (10 tests) 25ms
+ ✓ src/reports.test.js (4 tests) 18ms
+ ✓ src/dueDates.test.js (7 tests) 16ms
+ ✓ src/settings.test.js (8 tests) 10ms
+ ✓ src/lib/publicLinks.test.js (4 tests) 13ms
+ ✓ src/pages/LoginPage.test.jsx (2 tests) 7ms
+ ✓ src/pages/ProjectPage.tabs.test.js (6 tests) 9ms
+
+ Test Files  108 passed (108)
+      Tests  990 passed (990)
+   Start at  14:55:19
+   Duration  73.66s (environment 55%, tests 20%, setup 18%, import 5%, worker 1%, transform 1%)
+
+Environment  jsdom was created 108 times · 397.64s total, 55% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   97.41 |    92.44 |   97.69 |   98.66 |                   
+ src               |     100 |      100 |     100 |     100 |                   
+  domains.js       |     100 |      100 |     100 |     100 |                   
+  realtime.js      |     100 |      100 |     100 |     100 |                   
+  roles.js         |     100 |      100 |     100 |     100 |                   
+ src/components    |    96.8 |    91.75 |   96.91 |   98.32 |                   
+  AuthLayout.jsx   |     100 |      100 |     100 |     100 |                   
+  ChatPanel.jsx    |   99.49 |    96.19 |     100 |     100 | ...64,180,195,216 
+  ...oardTasks.jsx |     100 |      100 |     100 |     100 |                   
+  DocsPanel.jsx    |   93.22 |    81.57 |    86.2 |    95.5 | 80-81,150,187     
+  FilesPanel.jsx   |   85.47 |    75.26 |   78.94 |   86.66 | ...,98-99,129,173 
+  ...tionPanel.jsx |   95.76 |    90.14 |   86.36 |      96 | 93,155,300-314    
+  ...oryPicker.jsx |   94.73 |    90.74 |     100 |     100 | 51,55,70,89,99    
+  ...ookStatus.jsx |    90.9 |    74.41 |   85.71 |   94.73 | 49                
+  KanbanBoard.jsx  |     100 |      100 |     100 |     100 |                   
+  MentionText.jsx  |     100 |      100 |     100 |     100 |                   
+  ...nTextarea.jsx |     100 |    98.33 |     100 |     100 | 65                
+  ...onesPanel.jsx |     100 |      100 |     100 |     100 |                   
+  ...ompletion.jsx |    86.2 |    68.75 |   83.33 |     100 | 22,34,44-48       
+  ...Dashboard.jsx |   95.69 |    92.37 |     100 |     100 | ...65,168-180,228 
+  ...ectHealth.jsx |   92.42 |    74.54 |     100 |     100 | ...87-105,145-163 
+  TasksPanel.jsx   |   99.25 |    97.55 |     100 |     100 | ...65,198,226,267 
+  TeamPanel.jsx    |     100 |    88.57 |     100 |     100 | 39,47-92          
+  ...ityDisplay.js |   91.42 |    79.48 |     100 |     100 | ...92,100,106-109 
+  kanbanLogic.js   |     100 |      100 |     100 |     100 |                   
+  markdown.jsx     |   97.45 |    91.15 |     100 |   98.57 | 226-227           
+  mentions.js      |     100 |      100 |     100 |     100 |                   
+ src/context       |     100 |      100 |     100 |     100 |                   
+  AuthContext.jsx  |     100 |      100 |     100 |     100 |                   
+ src/pages         |   99.66 |    94.35 |     100 |     100 |                   
+  ...boardPage.jsx |     100 |    99.03 |     100 |     100 | 60                
+  LoginPage.jsx    |     100 |      100 |     100 |     100 |                   
+  ProfilePage.jsx  |   99.39 |    90.69 |     100 |     100 | ...96,156,251,275 
+  SignupPage.jsx   |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------

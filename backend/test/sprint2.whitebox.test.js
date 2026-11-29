@@ -17,7 +17,8 @@ import { io as connect } from 'socket.io-client';
 import { setup, teardown, signup, authed } from './helpers.js';
 import { breakDatabase, SIMULATED_FAILURE } from './dbFailure.js';
 import * as realtime from '../src/lib/realtime.js';
-import { normalizeChannelName } from '../src/lib/channels.js';
+import { ensureDefaultChannel, normalizeChannelName } from '../src/lib/channels.js';
+import Channel, { DEFAULT_CHANNEL } from '../src/models/Channel.js';
 import Activity from '../src/models/Activity.js';
 import Message from '../src/models/Message.js';
 import User from '../src/models/User.js';
@@ -673,4 +674,32 @@ test('live updates: outside tests a failed access removal is logged (and still n
   }));
   await realtime.revokeProjectAccess('p1', 'u1');
   assert.deepEqual(logged.mock.calls[0].arguments, ['Could not revoke live access:', 'adapter down']);
+});
+
+// ---------------------------------------------------------------- lib/channels.js (US-16) — the #general race, made deterministic
+// Before this test the catch block (lines 20-24) was only reached when two real requests happened to race,
+// so one full run showed lib/channels.js at 88.37 % lines and the next at 100 %. Here the race is forced.
+
+test('US-16 #general race: a duplicate-key error returns the channel the other call created', async (t) => {
+  const project = randomId();
+  const winner = { _id: randomId(), project, name: DEFAULT_CHANNEL, isDefault: true };
+  const findOne = t.mock.method(Channel, 'findOne', async () => winner); // the channel the other call saved
+  findOne.mock.mockImplementationOnce(async () => null); // first look: "no #general yet"
+  t.mock.method(Channel, 'create', async () => {
+    const duplicate = new Error('E11000 duplicate key error');
+    duplicate.code = 11000; // the other call won the race
+    throw duplicate;
+  });
+  const channel = await ensureDefaultChannel(project);
+  assert.equal(channel, winner);
+  assert.deepEqual(findOne.mock.calls[1].arguments, [{ project, name: DEFAULT_CHANNEL }]);
+  assert.equal(findOne.mock.callCount(), 2); // looked once, then read the winner
+});
+
+test('US-16 #general race: any other database error is passed on, not swallowed', async (t) => {
+  t.mock.method(Channel, 'findOne', async () => null);
+  t.mock.method(Channel, 'create', async () => {
+    throw new Error('disk full');
+  });
+  await assert.rejects(ensureDefaultChannel(randomId()), /disk full/);
 });

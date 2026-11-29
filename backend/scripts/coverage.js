@@ -3,6 +3,7 @@
  *
  *   npm run test:coverage          runs every backend test and prints line / branch / function
  *                                  coverage for the files listed below (and writes coverage/lcov.info)
+ *   npm run test:coverage -- --sprint=2   the same for ONE sprint's files only (1, 2 or 4), for a per-sprint report
  *   npm run test:coverage:check    the same, but fails (exit code 1) if any of the three totals is
  *                                  below 100 % — this is the proof of the "100 % code coverage" target
  *
@@ -72,7 +73,16 @@ export const SCOPE = {
   ],
 };
 
-const files = Object.values(SCOPE).flat();
+// --sprint=1 | 2 | 4 limits the report to that sprint's files (all tests still run).
+const sprintArg = process.argv.find((arg) => arg.startsWith('--sprint='));
+const sprint = sprintArg ? sprintArg.slice('--sprint='.length) : '';
+const groups = Object.entries(SCOPE).filter(([name]) => !sprint || name.startsWith(`Sprint ${sprint} `));
+if (!groups.length) {
+  console.error(`Unknown sprint "${sprint}". Use --sprint=1, --sprint=2 or --sprint=4.`);
+  process.exit(2);
+}
+const files = groups.flatMap(([, list]) => list);
+console.log(`Coverage report for: ${groups.map(([name]) => name).join(' + ')} (${files.length} files)`);
 const missing = files.filter((file) => !fs.existsSync(file));
 if (missing.length) {
   console.error(`Coverage scope lists files that do not exist: ${missing.join(', ')}`);
@@ -90,7 +100,7 @@ const args = [
   '--test-reporter=spec',
   '--test-reporter-destination=stdout',
   '--test-reporter=lcov',
-  '--test-reporter-destination=coverage/lcov.info',
+  `--test-reporter-destination=coverage/${sprint ? `lcov-sprint${sprint}` : 'lcov'}.info`,
 ];
 
 const result = spawnSync(process.execPath, args, { stdio: 'inherit' });
