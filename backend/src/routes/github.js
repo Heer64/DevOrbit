@@ -130,8 +130,13 @@ export function githubStatusBody({ connection, configured, role }) {
     ...connectionStatus({ connection, configured, role }),
     webhook: webhookView(connection), // [Sprint 4 · M4] US-34: { status, message, events, updatedAt } or null
     // [Sprint 7 · M8] D4: a webhook Disconnect could not remove from GitHub (shown until GitHub is connected again).
-    webhookLeftOnGithub: Boolean(leftWebhookView(connection)),
-    leftWebhook: leftWebhookView(connection), // { repositoryFullName, settingsUrl, reason, at, message } or null
+    // Only when the project has a GitHub connection: the "not connected" answer stays exactly as before.
+    ...(connection
+      ? {
+          webhookLeftOnGithub: Boolean(leftWebhookView(connection)),
+          leftWebhook: leftWebhookView(connection), // { repositoryFullName, settingsUrl, reason, at, message } or null
+        }
+      : {}),
   };
 }
 
