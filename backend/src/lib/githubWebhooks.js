@@ -228,3 +228,58 @@ export const WEBHOOK_MESSAGES = {
   rate_limited: 'Webhook not set up: GitHub\'s rate limit was reached. Choose the repository again in a few minutes.',
   reauthorize: 'Webhook not set up: GitHub no longer accepts this project\'s authorization. Re-authorize GitHub, then choose the repository again.',
 };
+
+// ---------------------------------------------------------------------------------------------
+// [Sprint 7 · M8] D4: Disconnect could not take the webhook off GitHub.
+// ---------------------------------------------------------------------------------------------
+
+const FULL_NAME = /^[A-Za-z0-9-]+\/[A-Za-z0-9._-]+$/;
+
+// Where the Owner deletes a webhook by hand: the repository's Settings -> Webhooks. null for a bad name.
+export function webhookSettingsUrl(fullName) {
+  return typeof fullName === 'string' && FULL_NAME.test(fullName) ? `https://github.com/${fullName}/settings/hooks` : null;
+}
+
+export const LEFT_WEBHOOK_MESSAGE = 'We couldn\'t remove the webhook from GitHub. Delete it in the repository\'s Settings → Webhooks.';
+
+/*
+ * After Disconnect: was a webhook left on GitHub? -> { left: false } | { left: true, reason }
+ *   hadHook       the connection had a webhook (hookId) when it was disconnected
+ *   hasToken      a usable token was there to remove it with
+ *   removal       what removeProjectWebhook() returned ({ removed, reason }) or null when not called
+ * Only a real failure counts. Normal cases are not warnings: no webhook, a hook another project still
+ * uses ('shared'), or a stored hook for an earlier repository ('other_repository').
+ */
+export function webhookLeftAfterDisconnect({ hadHook, hasToken, removal }) {
+  if (!hadHook) return { left: false };
+  if (!hasToken) return { left: true, reason: 'no_token' };
+  if (removal && removal.removed !== true && removal.reason === 'error') return { left: true, reason: 'github_refused' };
+  return { left: false };
+}
+
+/*
+ * What Disconnect stores on the connection when the webhook was left on GitHub, or null.
+ *   connection   the connection as it was before Disconnect
+ *   hasToken     a usable token was there to remove the webhook with
+ *   removal      what removeProjectWebhook() returned, or null when it was not called
+ *   at           when (Date)
+ */
+export function leftWebhookRecord({ connection, hasToken, removal, at }) {
+  const left = webhookLeftAfterDisconnect({ hadHook: Boolean(connection?.webhook?.hookId), hasToken, removal });
+  const fullName = connection?.repository?.fullName;
+  if (!left.left || !fullName) return null;
+  return { hookId: connection.webhook.hookId, repositoryFullName: fullName, reason: left.reason, at };
+}
+
+// What the panel shows (Owner/Admin only, never the hook ID). null when nothing was left behind.
+export function leftWebhookView(connection) {
+  const left = connection?.webhookLeft;
+  if (!left || !left.repositoryFullName) return null;
+  return {
+    repositoryFullName: left.repositoryFullName,
+    settingsUrl: webhookSettingsUrl(left.repositoryFullName),
+    reason: left.reason || 'github_refused',
+    at: left.at || null,
+    message: LEFT_WEBHOOK_MESSAGE,
+  };
+}
