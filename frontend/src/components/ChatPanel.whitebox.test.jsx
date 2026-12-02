@@ -1,4 +1,4 @@
-// [Testing · Sprint 2 · white box] Chat tab (US-16 channels and messages, US-63 create channel), with the
+// [Testing Â· Sprint 2 Â· white box] Chat tab (US-16 channels and messages, US-63 create channel), with the
 // Sprint 3 thread link and Sprint 7 live edit hooks that live in the same component. Written from the
 // coverage report: load errors and retry, "Show older messages", send / create failures, the scroll
 // position logic, highlighted links, every guard on the three live events, read-only Viewers and thread links.
@@ -118,8 +118,10 @@ describe('loading channels and messages', () => {
     const { rerender } = render(<ChatPanel projectId="p1" myRole="Contributor" api={api} />);
     expect((await screen.findByRole('button', { name: 'design' })).getAttribute('aria-current')).toBe('true');
     rerender(<ChatPanel projectId="p1" myRole="Contributor" api={api} channelId="c3" />);
-    expect(screen.getByRole('button', { name: 'random' }).getAttribute('aria-current')).toBe('true');
-    expect(api.messages).toHaveBeenLastCalledWith('p1', 'c3');
+    await waitFor(() => {
+      expect(screen.getByRole('button', { name: 'random' }).getAttribute('aria-current')).toBe('true');
+      expect(api.messages).toHaveBeenLastCalledWith('p1', 'c3');
+    });
   });
 
   it('an answer without messages is the empty channel; a message load error shows its text or the default', async () => {
