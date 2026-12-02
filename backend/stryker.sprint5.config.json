@@ -1,0 +1,23 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "mutate": [
+    "src/lib/postRules.js"
+  ],
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "node --test test/postRules.test.js"
+  },
+  "coverageAnalysis": "off",
+  "concurrency": 2,
+  "reporters": [
+    "clear-text",
+    "html",
+    "json"
+  ],
+  "htmlReporter": {
+    "fileName": "reports/mutation/sprint5.html"
+  },
+  "jsonReporter": {
+    "fileName": "reports/mutation/sprint5.json"
+  }
+}

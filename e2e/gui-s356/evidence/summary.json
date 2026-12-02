@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-01T21:52:49.440Z",
+  "results": [
+    {
+      "stage": "frontend-build",
+      "status": "PASS",
+      "exitCode": 0
+    },
+    {
+      "stage": "selenium-chrome",
+      "status": "PASS",
+      "exitCode": 0
+    }
+  ]
+}
