@@ -1,3 +1,4 @@
+/* global __ENV */
 // Optional real load profile for an ISOLATED test environment only (k6 CLI required).
 // Example: k6 run -e BASE_URL=http://localhost:5000 -e VUS=20 -e DURATION=10s e2e/nfr-s356/k6-public-api.js
 // This measures public API response time; it is NOT a substitute for full 300-user user-journey load testing.

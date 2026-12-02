@@ -1,3 +1,4 @@
+/* global describe, it, cy */
 describe('DevOrbit Sprint 5/6 public GUI acceptance — Cypress', () => {
   it('Sprint 3: sign up, create project and reach Decisions UI', () => {
     const id = Date.now().toString(36);
