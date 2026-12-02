@@ -8,36 +8,45 @@ This project is built for our Software Engineering course.
 
 ## What the app does
 
-- **Accounts and profiles:** sign up, log in, and add a photo, bio and skills to your profile
-- **Projects:** create public or private projects and give members roles (Owner, Admin, Contributor, Viewer)
-- **Team chat:** project channels with @mentions, plus direct messages
-- **Tasks:** create and assign tasks, group them into milestones, and track them on a Kanban board
-- **Activity Feed:** one feed that shows messages, task updates and GitHub commits, issues and pull requests
+- **Accounts and profiles:** sign up, log in, reset a forgotten password by email, and add a photo, bio and skills. See anyone's followers, following and projects. Change your password, privacy switches and theme on the Settings page
+- **Projects:** create public or private projects and give members roles (Owner, Admin, Contributor, Viewer). Invite people, approve join requests, and transfer ownership to another member
+- **Team chat:** project channels with threads and @mentions, plus direct messages. Edit or delete your own messages, and see when a direct message was seen
+- **Tasks:** create and assign tasks with due dates, group them into milestones, and track them on a Kanban board. Record decisions, upload files and write Markdown docs
+- **Activity Feed and notifications:** one feed that shows messages, task updates and GitHub commits, issues and pull requests, plus in-app notifications for mentions, assignments, deadlines and replies
+- **GitHub:** connect a project to its repository, so its commits, issues and pull requests appear in the feed
+- **Dashboards:** project progress, open and overdue tasks, tasks due this week and project health
 - **AI Copilot:** ask questions about your project and get a "Catch Me Up" summary of what you missed
-- **Public side:** discover public projects, share posts, vote, follow people, and build a portfolio
+- **Public side:** discover public projects and see their public page, feed and Queries. Share posts, comment, vote, follow people, and build a portfolio
+- **Moderation:** report posts. Content Moderators review reports, and Platform Admins manage moderators and suspend accounts
 
 ---
 
 ## Tech Stack
 
 **Frontend**
-- HTML
-- CSS
-- JavaScript
-- React
+- HTML, CSS, JavaScript
+- React 18 with Vite
+- React Router, Socket.IO client, dnd-kit (Kanban drag and drop), Lucide icons
 
 **Backend**
 - Node.js
 - Express.js
-- MongoDB
+- MongoDB with Mongoose (files, images and photos in GridFS)
+- Socket.IO (live updates)
+- JWT access tokens with refresh cookies, bcrypt password hashing
+
+**Services**
+- AI Copilot: Anthropic Claude, or any OpenAI-compatible API
+- Email (password reset): Brevo
 
 **Testing**
-- Jest
-- Vitest
+- Backend: node:test + supertest, with an in-memory MongoDB
+- Frontend: Vitest + Testing Library
+- End-to-end: Playwright
 
 **Tools and Hosting**
-- Docker
-- CI (automated tests before merging)
+- GitHub Actions CI (lint, tests on Node 20 and 22, build and end-to-end tests before merging)
+- ESLint and Prettier
 - Vercel (frontend hosting)
 - Render (backend hosting)
 - MongoDB Atlas (database hosting)
@@ -47,13 +56,18 @@ This project is built for our Software Engineering course.
 ## Project Structure
 
 ```
-devorbit/
-├── client/        # Frontend (React)
-├── server/        # Backend (Node + Express)
-├── docs/          # Project documents
-├── .env.example   # Example environment variables
+DevOrbit/
+├── backend/            # API: Node.js + Express + MongoDB (src/, test/, scripts/seed.js, .env.example)
+├── frontend/           # React app built with Vite (src/, vercel.json)
+├── e2e/                # Playwright end-to-end tests
+├── Documents/          # Requirements, user stories and testing reports
+├── .github/            # CI workflow and pull request template
+├── eslint.config.mjs   # Lint rules
+├── .prettierrc.json    # Format rules
+├── package.json        # Root scripts: lint, format, test, seed
 └── README.md
 ```
+
 ---
 
 ## Getting Started
@@ -131,27 +145,29 @@ npm run test:e2e           # in the repository root: Playwright end-to-end tests
 
 ## Deployment
 
+- **Live app:** https://devorbit-two-kappa.vercel.app
 - **Frontend:** hosted on Vercel
 - **Backend:** hosted on Render
 - **Database:** MongoDB Atlas
-- **Render environment:** set `TRUST_PROXY=1` on the API service (Render puts one proxy in front of it). Without it, every user shares one rate-limit bucket. See *Sprint 6 — M1* below.
-- **AI Copilot:** set `LLM_API_KEY` (and `LLM_PROVIDER` / `LLM_MODEL` if not using the defaults) on the API service. Without a key the Copilot shows *AI temporarily unavailable* and everything else works. See *Sprint 6 — M3* below.
-- **Platform Admin:** set `PLATFORM_ADMIN_EMAIL` and `PLATFORM_ADMIN_PASSWORD` on the API service to create the first Platform Admin when the server starts (the seed script never runs in production). See *Sprint 6 — M8* below.
+- **Render environment:** set `TRUST_PROXY=1` on the API service (Render puts one proxy in front of it). Without it, every user shares one rate-limit bucket. (Sprint 6 M1)
+- **AI Copilot:** set `LLM_API_KEY` (and `LLM_PROVIDER` / `LLM_MODEL` if not using the defaults) on the API service. Without a key the Copilot shows *AI temporarily unavailable* and everything else works. (Sprint 6 M3)
+- **Platform Admin:** set `PLATFORM_ADMIN_EMAIL` and `PLATFORM_ADMIN_PASSWORD` on the API service to create the first Platform Admin when the server starts (the seed script never runs in production). (Sprint 6 M8)
 
 ---
 
 ## Sprints at a glance
 
-DevOrbit was built in six sprints. Sprint 2 was split into pairs (one backend and one frontend developer each). From Sprint 3 on, each sprint was split into eight parts, **M1 to M8**, one per developer, plus two testers who tested and deployed each sprint.
+DevOrbit was built in seven sprints. Sprint 2 was split into pairs (one backend and one frontend developer each). From Sprint 3 on, each sprint was split into eight parts, **M1 to M8**, one per developer, plus two testers who tested and deployed each sprint.
 
 | Sprint | Focus | User stories |
 |---|---|---|
 | [Sprint 1](#sprint-1--accounts-profiles-and-projects) | Accounts, profiles, projects and roles | US-01, US-02, US-03, US-05, US-08, US-09 |
 | [Sprint 2](#sprint-2--tasks-milestones-kanban-board-and-channels) | Tasks, milestones, Kanban board, activity log, project channels | US-16, US-21, US-23, US-27, US-28 |
-| [Sprint 3](#sprint-3--team-collaboration) | Invitations, join requests, members, threads, comments, @mentions, due dates, decisions, notifications | US-10, US-11, US-12, US-13, US-14, US-17, US-18, US-20, US-23, US-30, US-35, US-36, US-47 |
+| [Sprint 3](#sprint-3--team-collaboration) | Invitations, join requests, members, threads, comments, @mentions, due dates, Activity Feed, decisions, notifications | US-10, US-11, US-12, US-13, US-14, US-17, US-18, US-20, US-23, US-29, US-30, US-35, US-36, US-47 |
 | [Sprint 4](#sprint-4--github-integration-dashboard-files-and-docs) | GitHub OAuth, repository, webhooks into the feed, project dashboard and health, files, docs | US-15, US-31, US-32, US-33, US-34, US-37, US-38, US-39, US-40 |
 | [Sprint 5](#sprint-5--the-public-side) | Discover, public project page, profiles and privacy, portfolio, posts, votes, trending feed, follows | US-06, US-07, US-45, US-46, US-47, US-48, US-49, US-50, US-51, US-52, US-53, US-54 |
 | [Sprint 6](#sprint-6--final-sprint-ai-copilot-messages-moderation-and-fixes) | Defect fixes, password reset, direct messages, AI Copilot, Catch Me Up, reporting and moderation, platform roles | US-04, US-19, US-41, US-42, US-43, US-44, US-55, US-56, US-57, US-58 |
+| [Sprint 7](#sprint-7--missing-features-fixes-and-the-authentication-part) | Edit/delete messages, Sent/Seen, comments on posts, followers and projects on profiles, Settings, transfer ownership, and the Authentication part (GitHub links, Queries, public project feed) | US-59, US-60, US-61, US-62, US-64, US-65, US-66, US-71, US-72, US-73, US-74, US-75, US-76 |
 
 ---
 
@@ -216,7 +232,7 @@ DevOrbit was built in six sprints. Sprint 2 was split into pairs (one backend an
 
 ## Sprint 3 — Team collaboration
 
-**Focus:** bring people into a project and let the team work together: invitations, join requests, threads, comments, @mentions, deadlines, decisions and notifications.
+**Focus:** bring people into a project and let the team work together: invitations, join requests, threads, comments, @mentions, deadlines, the Activity Feed, decisions and notifications.
 
 | Part | User stories | What we built |
 |---|---|---|
@@ -226,6 +242,7 @@ DevOrbit was built in six sprints. Sprint 2 was split into pairs (one backend an
 | M4 | US-17, US-20 | Thread replies with a reply count, and task comments showing the author, the time and @mentions |
 | M4 extra | US-18 | @mentions in channel messages and thread replies, with suggestions while you type and a Mention notification |
 | M5 | US-23 | Due dates are stored as calendar days (UTC), so every member sees the same day. Tasks show *due today*, *due tomorrow* or *overdue*, and the server can list tasks that are due within 24 hours |
+| M6 | US-29 | An Activity tab with one feed, newest first: messages, task changes, decisions and (from Sprint 4) GitHub events, each with its type, who did it and when. It can be filtered by type, and new events appear live |
 | M7 Part 1 | US-30 | Storage and an API for notifications: list them, count unread ones and mark them read |
 | M7 Part 2 | US-30 | Mention, Assignment and Deadline notifications are created automatically and pushed live to the bell in the top bar |
 | M8 | US-35, US-36 | A Decisions tab where members record and edit decisions: title, description, people involved, date and a link to a task or chat thread |
@@ -284,18 +301,19 @@ DevOrbit was built in six sprints. Sprint 2 was split into pairs (one backend an
 
 ---
 
-## Sprint 7 — Polish and fixes
+## Sprint 7 — Missing features, fixes and the Authentication part
 
-| Part | Task | What we built |
+**Focus:** after using the deployed site, the team added the features that were still missing, fixed the leftover defects, and built the Authentication part: what a visitor sees before asking to join a project.
+
+| Part | User stories | What we built |
 |---|---|---|
-| M1 | Edit and delete channel messages | In a project channel or a thread, hover your own message or reply (always shown on touch screens) for **Edit** and **Delete**. Edit happens in place (Enter saves, Esc cancels, @mentions work; a newly mentioned member is notified once) and the message shows *(edited)*. Delete asks first, then the message stays in place as *Message deleted* so its thread still makes sense: replies stay readable and the reply count is kept. Its text and mentions are removed from the database, from the Activity Feed line (so from Catch me up too), from Ask the Copilot and from a Decision that links to it. Other people's messages cannot be changed, the project Owner included: the API answers **403**. Viewers cannot edit but can delete what they wrote earlier. Changes appear live for every member (`message:updated`). `PATCH` / `DELETE /api/projects/:id/channels/:channelId/messages/:messageId` (thread replies use the same URL). Messages from before Sprint 7 work unchanged |
-| M2 | Edit and delete DMs | In a direct conversation, hover your own message (always shown on touch screens) for **Edit** and **Delete**. An edited message shows *edited*; a deleted one stays in place as *Message deleted* for both people (its text is removed from the database), after a confirmation. The other person's messages cannot be changed: the API answers **403**. Changes appear live on both sides (`dm:updated`) and in the inbox line. `PATCH` / `DELETE /api/direct-messages/:conversationId/messages/:messageId` |
-| M2 | Sent / Seen | Each of your messages shows **Sent**, then **Seen** once the other person has opened the conversation. Based on the read time already saved per person in the conversation, so it survives reloads; the sender is told live (`dm:seen`). Messages also carry `status`, and conversations `otherReadAt`. Messages from before Sprint 7 work unchanged |
-| M5 | Settings page | A **Settings** page in the sidebar and the account menu (`/settings`, shortcut *G then S*). **Change password:** your current password is required, the new one is typed twice (8–128 characters, must differ). On success every *other* session of the account is signed out at once (their tokens, refresh cookies and live connections stop working) and this browser stays signed in; an open reset link is retired too. A wrong current password answers **400** (`current_password_wrong`), never 401, so a typo does not sign you out; 10 wrong tries per account per 15 minutes. `POST /api/settings/password`. The **privacy switches** (collaborator search, public portfolio) moved here from My profile. **Theme:** Dark, Light or System (follows the device), saved in the browser |
-| M5 | O9 | Fixed the `res.clearCookie` deprecation in `auth.js`: the refresh cookie was cleared with `maxAge`, which Express 4.21+ warns about and which actually kept an empty cookie alive for 7 days. Every clear now uses one helper (`clearRefreshCookie`) with no `maxAge`, so the cookie expires at once |
-| M7 | Transfer ownership | The Owner makes another member the Owner (crown button in Team & roles, after confirming) and becomes an Admin, in one step, so a project always has exactly one Owner. The former Owner can then leave. Logged in the activity feed; both people's open pages switch role live. `POST /api/projects/:id/transfer-ownership` |
-| M7 | Overdue on the dashboard (FR-15) | The project Dashboard tab now also shows **overdue** tasks (open, due day passed), most overdue first with *N days overdue*, using the same rule as project health. Every member sees it |
-| M7 | D7 | The Dashboard's progress card shows the real **weekly goal**: *X of Y done* for your tasks due this week (Mon–Sun, UTC), instead of the fixed "4 of 5". `GET /api/tasks/stats` returns `weekGoal` |
-| Auth | GitHub ID + repository link | The public project page (`/discover/:projectId`) and the project header for members show the project's **GitHub ID** (linking to the GitHub profile) and its **repository** (linking to it on GitHub). Both come from the checked GitHub connection (Sprint 4); with no connection, the GitHub ID falls back to the Owner's profile GitHub link (only if the Owner's profile is discoverable). A repository that is private on GitHub is shown by name with *Private on GitHub* and no link for visitors (members still get the link). A disconnected connection shows nothing, and nothing is ever shown as a broken link. `project.github` on `GET /api/public/projects/:id`, `github` on `GET /api/projects/:id`. Rules: `lib/projectGithubIdentity.js` |
-| Auth | Project Queries | A **Queries** tab on the public project page: a logged-in user who is not a member asks the team a question (1–1000 characters). The team answers in the new **Queries** tab of the project workspace (Owner, Admin and Contributor reply; Viewers read). Either side can mark a query *Answered* or reopen it; a follow-up from the asker reopens it. Only the asker and the project's members can see a query, and it is separate from project chat and direct messages. Notifications: *Project query* to members who can answer, *Query answered* to the asker. Spam limits: 5 new queries per person per hour, 3 open queries per person per project, 50 replies per query (**429** / **409**). `GET/POST /api/projects/:id/queries`, `POST /api/projects/:id/queries/:queryId/replies`, `PATCH /api/projects/:id/queries/:queryId`. Rules: `lib/queryRules.js` |
-| Auth | Public project feed | A **Feed** tab on the public project page shows the project's activity newest first, without logging in: project created / completed / reopened, people joining, milestones, tasks added and completed (no task titles), and GitHub commits, issues and pull requests (with titles and links only when the repository is public on GitHub). Messages, comments, decisions, files, task details and member removals are never shown. Private projects answer **404**. `GET /api/public/projects/:id/feed?limit=&before=`. Rules: `lib/publicProjectFeed.js` |
+| M1 | US-64 | Edit and delete your own channel messages and thread replies. An edited message shows *(edited)*, and a deleted one stays as *Message deleted* so its thread still makes sense. Nobody can change someone else's message, the project Owner included. Changes appear live |
+| M2 | US-65, US-66 | Edit and delete your own direct messages (*edited* / *Message deleted*), and each message you send shows **Sent**, then **Seen** once the other person has opened the conversation. Both update live |
+| M3 | US-72, US-73, US-74 | Comments on community posts and replies to comments (one level deep, up to 500 characters). Edit or delete your own, and a deleted comment that has replies stays as *Comment deleted*. The post's author, or the comment's author, gets a **Reply** notification |
+| M4 | US-59, US-60, US-61 | Followers and following lists on every profile, and the projects a person belongs to (Public ones, and Private ones you are a member of too). The Contribution snapshot on My profile now shows real numbers (D6) |
+| M5 | US-75, US-76 | A **Settings** page: change your password (your other devices are signed out), the privacy switches moved here from My profile, and a Dark / Light / System theme. Also fixed the refresh-cookie warning in `auth.js` (O9) |
+| M7 | US-62, US-71 | **Transfer ownership** to another member (the old Owner becomes an Admin). The project Dashboard also shows overdue tasks, and the dashboard's weekly goal shows your real tasks due this week (D7) |
+| M8 | US-69, US-70, US-33, NFR-34 | The **Code & files** panel shows the connected repository's real data: name, default branch, stars, forks, open issues and PRs, the last push and its top-level files, each opening on GitHub; demo projects keep the sample data, marked **SAMPLE** (D3). If Disconnect cannot remove the webhook from GitHub, the GitHub panel says so with a link to the repository's webhook settings (D4). GitHub events that never arrived (for example while the server was asleep) are sent again: 30 s after start and every 15 minutes, or with **Check for missed events**. Rate limits count the client address without its port (D5) |
+| Authentication | — | The public project page and the project header show the project's **GitHub ID** and **repository** links (a private repository shows its name only, with no link for visitors) |
+| Authentication | — | **Queries:** a logged-in non-member asks the team a question from the public project page, and the Owner, Admins and Contributors answer it in the workspace's Queries tab. Only the asker and the members can see a query |
+| Authentication | — | A public **Feed** tab on the public project page shows the project's activity without logging in: milestones, tasks added and completed, people joining, and GitHub events. Messages, comments, decisions, files and task details are never shown. Private projects are not shown |
