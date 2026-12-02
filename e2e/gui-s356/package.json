@@ -1,0 +1,17 @@
+{
+  "name": "devorbit-s356-gui",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Sprint 3/5/6 real GUI cross-browser testing: Playwright + Selenium + Cypress",
+  "scripts": {
+    "gui:all": "node run-all.mjs",
+    "selenium:chrome": "mocha \"selenium/**/*.spec.cjs\" --timeout 120000",
+    "cypress:chrome": "cypress run --browser chrome --config-file cypress.config.cjs",
+    "cypress:electron": "cypress run --browser electron --config-file cypress.config.cjs"
+  },
+  "devDependencies": {
+    "selenium-webdriver": "^4.30.0",
+    "mocha": "^11.0.0",
+    "cypress": "^15.21.2"
+  }
+}

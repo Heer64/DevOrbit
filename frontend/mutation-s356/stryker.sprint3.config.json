@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json.schemastore.org/stryker-mutator.json",
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "vite.config.js",
+    "related": true
+  },
+  "mutate": [
+    "src/components/DecisionsPanel.jsx",
+    "src/components/mentions.js"
+  ],
+  "coverageAnalysis": "perTest",
+  "ignoreStatic": true,
+  "concurrency": 1,
+  "timeoutMS": 10000,
+  "reporters": [
+    "clear-text",
+    "progress",
+    "html",
+    "json"
+  ],
+  "htmlReporter": {
+    "fileName": "mutation-s356/reports/sprint3/mutation.html"
+  },
+  "jsonReporter": {
+    "fileName": "mutation-s356/reports/sprint3/mutation.json"
+  },
+  "ignorePatterns": [
+    "dist",
+    "coverage",
+    "mutation-s356/reports",
+    "playwright-report",
+    "test-results"
+  ],
+  "thresholds": {
+    "high": 80,
+    "low": 60,
+    "break": null
+  }
+}
