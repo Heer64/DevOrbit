@@ -433,3 +433,25 @@ th{font-family:var(--mono);font-size:11px!important;letter-spacing:.1em;text-tra
 :is(.panel,.post-card,.project-card,.stat-card,.kanban-column,.kanban-card,.pd-card,.pd-stat,.discover-card,.person,.note-card,.social-card,.join-card,.glass,.feed-list,.feed-main,.content>*,[data-sr]):has(.modal-back){
   -webkit-backdrop-filter:none!important;backdrop-filter:none!important;filter:none!important;transform:none!important;contain:none!important;will-change:auto!important}
 .post-card>.modal-back{grid-column:auto;grid-row:auto;margin:0!important}
+
+/* ---------- [UI/UX] project workspace layout ---------- */
+/* 1) Heading: the title and the full description use the whole width; members + actions come below them. */
+.project-heading.project-heading-stacked{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:14px}
+.project-heading-stacked .project-title{flex:none}
+.project-heading-stacked .project-title>p{max-width:none}
+.project-heading-stacked .project-actions{justify-content:flex-start;padding-top:14px;border-top:1px solid var(--glass-line)}
+/* 2) Body: tab content full width; the side panels below it in horizontal rows (no long, narrow column). */
+.project-body.project-body-wide{grid-template-columns:minmax(0,1fr)!important}
+.project-side.stack-right{display:grid;gap:16px;min-width:0}
+.project-side .side-row{display:grid;gap:16px;align-items:start;min-width:0}
+.project-side .side-overview{grid-template-columns:minmax(0,1fr)}
+.project-side .side-columns{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.project-side .side-ai{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.project-side .side-col{display:grid;gap:16px;align-content:start;min-width:0}
+.project-side .side-col:empty,.project-side .side-row:empty{display:none}
+@media (max-width:560px){.project-side .side-columns,.project-side .side-ai{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- [UI/UX] login page: 3D logo no longer hidden behind the login card ---------- */
+/* solar-ember.css placed the logo absolutely (right:-120px; top:-70px; z-index:-1). This file made it a normal
+   flex item (position:relative) but the old offsets still applied, pushing it 120px right, under the card. */
+.auth-orbit{inset:auto;z-index:0}
