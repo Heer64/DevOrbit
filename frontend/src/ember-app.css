@@ -455,3 +455,5 @@ th{font-family:var(--mono);font-size:11px!important;letter-spacing:.1em;text-tra
 /* solar-ember.css placed the logo absolutely (right:-120px; top:-70px; z-index:-1). This file made it a normal
    flex item (position:relative) but the old offsets still applied, pushing it 120px right, under the card. */
 .auth-orbit{inset:auto;z-index:0}
+/* [UI/UX fix] A popup (e.g. "Add a task") lives inside its panel; while it is open, lift that panel above the side panels below it. */
+.project-body-wide :is(.work-panel,.project-side .panel):has(.modal-back){position:relative;z-index:45}
