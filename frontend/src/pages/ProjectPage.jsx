@@ -213,7 +213,8 @@ export default function ProjectPage() {
       </div>
       {projectLoadError && <div className="form-error" role="alert" style={{ marginBottom: 14 }}>{projectLoadError}</div>}
 
-      <div className="project-heading">
+      {/* [UI/UX] The title and the full description use the whole width; members and actions sit below them. */}
+      <div className="project-heading project-heading-stacked">
         <div className="project-title">
           <div className="p-title-row">
             <i className={`sq big ${color}`} aria-hidden="true" />
@@ -243,7 +244,8 @@ export default function ProjectPage() {
 
       <ProjectTabs activeTab={activeTab} onSelect={(t) => setActiveTab(t)} />
 
-      <div className="project-body">
+      {/* [UI/UX] The tab content uses the full width; the side panels are laid out in rows below it. */}
+      <div className="project-body project-body-wide">
         <section className="panel work-panel" aria-label={`${activeTab} section`}>
           {/* [Sprint 4 · M7] US-39: project dashboard. Members only; numbers come from the API. */}
           {activeTab === 'Dashboard' && isLive && membershipRole && (
@@ -373,13 +375,17 @@ export default function ProjectPage() {
           )}
         </section>
 
-        <aside className="stack-right">
-          {/* Project progress and north star sit at the top of the side column on every tab. */}
+        {/* [UI/UX] The side panels are laid out horizontally in rows instead of one long, narrow column:
+            progress and north star full width, then people / invitations & join requests / GitHub & code side by side, then Catch me up + Copilot.
+            A column with nothing in it for your role is hidden (:empty), so the others share its space. */}
+        <aside className="stack-right project-side">
+          <div className="side-row side-overview">
+          {/* Project progress and north star sit at the top of the side panels on every tab. */}
           <section className="panel p-progress">
             <div className="panel-head"><div><h2>Project progress</h2><p>{isCompleted && project.completedAt ? `Completed on ${formatCompletedOn(project.completedAt)}.` : 'Keep the work visible and the next step clear.'}</p></div><span className="pill green">{isCompleted ? 'Completed' : project.progress >= 100 ? 'All tasks done' : 'In progress'}</span></div>
             <div className="big-progress">{project.progress}% <small>overall completion</small></div>
             <div className="progress"><i className={color} style={{ width: `${project.progress}%` }} /></div>
-            <div className="stats"><div><small>Members</small><b>{memberCount}</b></div><div><small>Open tasks</small><b>{taskList.filter((t) => t.status !== 'Done').length}</b></div><div><small>Health</small><b style={{ fontSize: 13 }}>{project.health}</b></div></div>
+            <div className="stats"><div><small>Members</small><b>{memberCount}</b></div><div><small>Open tasks</small><b>{taskList.filter((t) => t.status !== 'Done').length}</b></div><div><small>Status</small><b style={{ fontSize: 13 }}>{project.health}</b></div></div>
           </section>
           <section className="panel north-star">
             <div className="panel-head"><div><div className="eyebrow">PROJECT NORTH STAR</div></div></div>
@@ -391,6 +397,9 @@ export default function ProjectPage() {
               <button className="link" onClick={() => navigate('/discover')}>Find people <ArrowUpRight size={13} /></button>
             </div>
           </section>
+          </div>
+          <div className="side-row side-columns">
+          <div className="side-col">
           {/* [Sprint 3 · M2] Visitors of a Public project can ask to join (US-47). */}
           {liveProject && !membershipRole && liveProject.visibility === 'Public' && (
             <JoinRequestCard projectId={id} />
@@ -398,6 +407,8 @@ export default function ProjectPage() {
           {liveProject && membershipRole && (
             <TeamPanel key={teamVersion} projectId={id} projectName={liveProject.name} myRole={membershipRole} currentUserId={user.id} onMembers={setTeam} onLeft={() => navigate('/dashboard')} onRoleChange={setMembershipRole} />
           )}
+          </div>
+          <div className="side-col">
           {/* [Sprint 3 · M1] Owners and Admins invite people and see accepted / declined invitations (US-10, US-11). */}
           {liveProject && canManageMembers(membershipRole) && (
             <InvitationsPanel projectId={id} myRole={membershipRole} />
@@ -406,6 +417,8 @@ export default function ProjectPage() {
           {liveProject && canManageMembers(membershipRole) && (
             <JoinRequestsPanel projectId={id} myRole={membershipRole} onApproved={() => setTeamVersion((n) => n + 1)} />
           )}
+          </div>
+          <div className="side-col">
           {/* [Sprint 4 · M1] US-31: project integration settings. Owner connects GitHub; Admins see the status. */}
           {/* [Sprint 4 · M2] US-32: onChange reloads the project so the header shows the connected repository. */}
           {liveProject && canManageMembers(membershipRole) && (
@@ -431,6 +444,9 @@ export default function ProjectPage() {
             </div>
             <Btn secondary className="repo-link-btn" onClick={() => setNotice('Connect GitHub OAuth and configure a repository to open live code here.')}>Connect / open repository <ExternalLink size={14} /></Btn>
           </section>}
+          </div>
+          </div>
+          <div className="side-row side-ai">
 
           {/* [Sprint 6 · M3] US-41: real projects, members of any role, ask the Copilot. */}
           {/* [Sprint 6 · M5] US-44: members catch up on what happened since their previous login. */}
@@ -456,6 +472,7 @@ export default function ProjectPage() {
             <Btn secondary className="recap-toggle" onClick={() => setShowAllCommits(!showAllCommits)}>{showAllCommits ? 'Show less' : 'View all 18 commits'} <ChevronDown size={14} className={showAllCommits ? 'rotate' : ''} /></Btn>
             <p className="disclaimer">Sample summary for layout preview. Live summaries require GitHub events and a configured AI provider.</p>
           </section>}
+          </div>
         </aside>
       </div>
 
