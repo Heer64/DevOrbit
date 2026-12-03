@@ -289,6 +289,8 @@ export const projectApi = {
   create: (payload) => api('/projects', { method: 'POST', body: JSON.stringify(payload) }),
   get: (id) => api(`/projects/${encodeURIComponent(id)}`),
   update: (id, payload) => api(`/projects/${encodeURIComponent(id)}`, { method: 'PATCH', body: JSON.stringify(payload) }),
+  // [Final fixes] Owner only; confirmName must equal the project name (DELETE /api/projects/:id).
+  remove: (id, confirmName) => api(`/projects/${encodeURIComponent(id)}`, { method: 'DELETE', body: JSON.stringify({ confirmName }) }),
   discover: (q = '') => api(`/projects/discover?q=${encodeURIComponent(q)}`),
   members: (id) => api(`/projects/${encodeURIComponent(id)}/members`),
   addMember: (id, payload) => api(`/projects/${encodeURIComponent(id)}/members`, { method: 'POST', body: JSON.stringify(payload) }),

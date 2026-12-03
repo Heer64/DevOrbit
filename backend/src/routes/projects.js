@@ -9,6 +9,7 @@ import { emitToUser, revokeProjectAccess } from '../lib/realtime.js'; // [Sprint
 import { domainTags, matchStartingMembers, readDomain, readStartingMembers, startingMemberLookup } from '../lib/projectSetup.js'; // [Sprint 1 · gaps] fixed domain list, starting members
 import { checkCompletionChange, completionFields, reopenFields, touchesCompletion, OWNER_ONLY_MESSAGE, ALREADY_COMPLETED_MESSAGE, NOT_COMPLETED_MESSAGE } from '../lib/projectCompletion.js'; // [Sprint 4 · M8] US-15
 import { loadProjectGithubIdentity } from '../lib/projectGithub.js'; // [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link
+import { checkProjectDeletion, deleteProjectData, membersToNotify } from '../lib/projectDeletion.js'; // [Final fixes] delete a project
 
 const router = Router();
 router.use(requireAuth);
@@ -197,6 +198,34 @@ router.patch('/:id', async (req, res, next) => {
       });
     }
     return res.json({ project });
+  } catch (error) {
+    return next(error);
+  }
+});
+
+// ---- [Final fixes] Delete a project -------------------------------------------------------------
+// DELETE /api/projects/:id   body { confirmName }   Owner only; confirmName must equal the project name.
+// 200 { deleted: true, projectId, removed: { tasks, messages, files, ... } }
+// 400 bad id / name not confirmed · 403 not a member or not the Owner · 404 no such project
+// Rules and the list of what is removed: lib/projectDeletion.js
+router.delete('/:id', async (req, res, next) => {
+  try {
+    const loaded = await loadProjectForMember(req, res);
+    if (!loaded) return undefined;
+    const { project, role } = loaded;
+    const allowed = checkProjectDeletion(role, project.name, req.body?.confirmName);
+    if (!allowed.ok) return res.status(allowed.status).json({ message: allowed.message });
+
+    // Delete the project first (one atomic step), so nobody can open it while its data is removed.
+    const deleted = await Project.findOneAndDelete({ _id: project._id });
+    if (!deleted) return res.status(404).json({ message: 'Project not found.' });
+    const { removed } = await deleteProjectData(project._id);
+
+    // Members with the project open are told at once and sent back to their dashboard.
+    for (const userId of membersToNotify(project.members, req.user.id)) {
+      await revokeProjectAccess(project._id, userId, { visibility: project.visibility, reason: 'deleted' });
+    }
+    return res.json({ deleted: true, projectId: String(project._id), removed });
   } catch (error) {
     return next(error);
   }

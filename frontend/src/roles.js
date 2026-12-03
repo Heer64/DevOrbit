@@ -48,6 +48,8 @@ export const canWriteDecisions = (role) => role === 'Owner' || role === 'Admin' 
 // [Sprint 4 · M8] Mirrors canViewProjectHealth / canChangeCompletion in backend/src/lib/permissions.js.
 export const canViewProjectHealth = (role) => role === 'Owner' || role === 'Admin'; // US-40
 export const canChangeCompletion = (role) => role === 'Owner'; // US-15
+// [Final fixes] Mirrors checkProjectDeletion in backend/src/lib/projectDeletion.js: only the Owner deletes a project.
+export const canDeleteProject = (role) => role === 'Owner';
 
 // [Sprint 4 · M5] US-37: mirrors canUploadFiles in backend/src/lib/permissions.js.
 // Every member can list and download files; Viewers cannot upload.

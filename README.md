@@ -317,3 +317,16 @@ DevOrbit was built in seven sprints. Sprint 2 was split into pairs (one backend 
 | Authentication | — | The public project page and the project header show the project's **GitHub ID** and **repository** links (a private repository shows its name only, with no link for visitors) |
 | Authentication | — | **Queries:** a logged-in non-member asks the team a question from the public project page, and the Owner, Admins and Contributors answer it in the workspace's Queries tab. Only the asker and the members can see a query |
 | Authentication | — | A public **Feed** tab on the public project page shows the project's activity without logging in: milestones, tasks added and completed, people joining, and GitHub events. Messages, comments, decisions, files and task details are never shown. Private projects are not shown |
+
+## Final fixes — Project settings, delete a project, Terms and Privacy
+
+**Focus:** buttons in the finished app that still showed a prototype message, plus deleting a project.
+
+| Change | What it does |
+|---|---|
+| **Project settings** (⚙ in the project header) | Owners and Admins edit the project's name, description, domain, Public/Private and tags in a dialog (`PATCH /api/projects/:id`, same limits as before: name 80, description 2,000, the fixed domain list, 20 tags). Other roles do not see the button |
+| **Delete a project** | In the settings dialog's *Danger zone*, only the **Owner** can delete the project, after typing its name (`DELETE /api/projects/:id` with `{ confirmName }`). The project and everything in it (tasks, comments, milestones, chat, decisions, docs, files with their stored bytes, activity, notifications, invitations, join requests, queries, portfolio numbers and the GitHub connection) are removed, and the repository webhook is taken off GitHub when the token still works. Members who have the project open are sent to their dashboard. Rules: `backend/src/lib/projectDeletion.js` |
+| **Prototype bell removed** | The project header's bell only showed "UI prototype"; the top bar's bell already shows the real notifications |
+| **Terms and Privacy Policy** | The links under the log-in and sign-up forms open a short Terms of use / Privacy policy (`frontend/src/components/LegalDialog.jsx`) instead of going nowhere |
+
+Tests: `backend/test/projectDeletion.test.js`, `frontend/src/components/ProjectSettingsDialog.test.jsx`, `frontend/src/components/LegalDialog.test.jsx`.

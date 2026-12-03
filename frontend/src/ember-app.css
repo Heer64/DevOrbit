@@ -457,3 +457,20 @@ th{font-family:var(--mono);font-size:11px!important;letter-spacing:.1em;text-tra
 .auth-orbit{inset:auto;z-index:0}
 /* [UI/UX fix] A popup (e.g. "Add a task") lives inside its panel; while it is open, lift that panel above the side panels below it. */
 .project-body-wide :is(.work-panel,.project-side .panel):has(.modal-back){position:relative;z-index:45}
+
+/* ---------- [Final fixes] Project settings (edit + Danger zone) and the Terms / Privacy dialog ---------- */
+.project-settings .modal-actions{margin-top:4px}
+.project-settings .danger-zone{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.project-settings .danger-zone h3{margin:0 0 10px;font-size:14px;color:var(--danger)}
+.project-settings .danger-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 14px;border:1px solid var(--danger);border-radius:12px;background:var(--danger-bg)}
+.project-settings .danger-row p,.project-settings .danger-confirm>p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
+.project-settings .danger-confirm{display:flex;flex-direction:column;gap:12px;padding:14px;border:1px solid var(--danger);border-radius:12px;background:var(--danger-bg)}
+.project-settings .danger-confirm label b,.project-settings .danger-confirm p b{color:var(--text)}
+@media (max-width:560px){.project-settings .danger-row{flex-direction:column;align-items:stretch}}
+.terms .link-button{border:0;background:none;padding:0;font:inherit;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.legal-dialog{width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto}
+.legal-dialog h2{margin:12px 0 2px}
+.legal-dialog .legal-updated{margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.legal-dialog .legal-body section{padding:10px 0;border-top:1px solid var(--line)}
+.legal-dialog .legal-body h3{margin:0 0 4px;font-size:14px}
+.legal-dialog .legal-body p{margin:0;font-size:13.5px;line-height:1.6;color:var(--muted)}
