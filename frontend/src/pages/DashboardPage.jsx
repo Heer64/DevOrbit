@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { useNavigate, useOutletContext } from 'react-router-dom';
-import { ArrowRight, CheckCircle2, Clock3, Code2, Compass, FolderKanban, GitPullRequest, ListTodo, Plus, Search, Users, Zap } from 'lucide-react';
+import { useLocation, useNavigate, useOutletContext } from 'react-router-dom';
+import { ArrowRight, CheckCircle2, X, Clock3, Code2, Compass, FolderKanban, GitPullRequest, ListTodo, Plus, Search, Users, Zap } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { projectApi, toProjectCard } from '../api';
 import { AVATAR_TONES, Avatar, Btn, tone } from '../components/ui';
@@ -45,6 +45,9 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const { openCreate, openPalette } = useOutletContext() || {};
   const navigate = useNavigate();
+  // [Final fixes] A short message passed by the page we came from, e.g. "Project deleted." after deleting a project.
+  const location = useLocation();
+  const [arrivalNotice, setArrivalNotice] = useState(() => (typeof location.state?.notice === 'string' ? location.state.notice : ''));
   const [view, setView] = useState('all');
   const [projects, setProjects] = useState(() => (user?.isDemo ? baseProjects : []));
   const [projectsLoading, setProjectsLoading] = useState(true);
@@ -92,6 +95,7 @@ export default function DashboardPage() {
 
   return (
     <>
+      {arrivalNotice && <div className="toast" role="status"><CheckCircle2 size={16} />{arrivalNotice}<button className="task-more" onClick={() => setArrivalNotice('')} aria-label="Dismiss"><X size={14} /></button></div>}
       <div className="page-head dash-head">
         <div className="page-title">
           <span className="eyebrow mono">{todayLabel()}</span>

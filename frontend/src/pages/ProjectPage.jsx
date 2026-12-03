@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
-import { Activity, ArrowLeft, CircleHelp, ArrowUpRight, Bell, BookOpen, Globe2, LayoutDashboard, ListTodo, Lock, MessageCircle, Milestone as MilestoneIcon, Paperclip, Scale, Check, CheckCircle2, ChevronDown, Circle, Code2, ExternalLink, File, FileCode2, FileText, Folder, GitBranch, GitCommitHorizontal, GitFork, GitPullRequest, Github, MoreHorizontal, Plus, Settings, Sparkles, Users, X } from 'lucide-react';
+import { Activity, ArrowLeft, CircleHelp, ArrowUpRight, BookOpen, Globe2, LayoutDashboard, ListTodo, Lock, MessageCircle, Milestone as MilestoneIcon, Paperclip, Scale, Check, CheckCircle2, ChevronDown, Circle, Code2, ExternalLink, File, FileCode2, FileText, Folder, GitBranch, GitCommitHorizontal, GitFork, GitPullRequest, Github, MoreHorizontal, Plus, Settings, Sparkles, Users, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { assetUrl, liveApi, milestoneApi, projectApi, taskApi, toWorkspaceProject } from '../api';
 import { AVATAR_TONES, Avatar, Btn, initialsOf, tone } from '../components/ui';
@@ -27,6 +27,7 @@ import CatchMeUpPanel from '../components/CatchMeUpPanel'; // [Sprint 6 · M5] U
 import ProjectCodePanel from '../components/ProjectCodePanel'; // [Sprint 7 · M8] D3 real Code & files
 import ProjectGithubLinks from '../components/ProjectGithubLinks'; // [Sprint 7 · Auth: GitHub ID] GitHub ID + repository link
 import QueriesPanel from '../components/QueriesPanel'; // [Sprint 7 · Auth: Queries] project Queries
+import ProjectSettingsDialog from '../components/ProjectSettingsDialog'; // [Final fixes] edit / delete the project
 
 const projects = {
   'orbit-dashboard': { name: 'Orbit dashboard', description: 'A shared home for project progress and team momentum.', domain: 'Developer tools', repo: 'devorbit/orbit-dashboard', color: 'violet', members: ['AM', 'RK', 'JS', 'NK', '+1'], health: 'On track', goal: 'Make team work feel clear, connected, and calm.', progress: 72 },
@@ -134,17 +135,23 @@ export default function ProjectPage() {
   }, [setSearchParams]);
   const [showAllCommits, setShowAllCommits] = useState(false);
   const [notice, setNotice] = useState('');
+  const [settingsOpen, setSettingsOpen] = useState(false); // [Final fixes] Project settings dialog
 
   // [Sprint 3 · M3] US-13: if an Owner/Admin removes me while this page is open, say so and reload the
   // project at once (a Private project then shows "no access", a Public one the visitor view).
   useEffect(() => {
     if (!isLive || !membershipRole) return undefined;
     return liveApi.onProject(id, 'project:access-removed', (payload) => {
-      setNotice(payload?.reason === 'left' ? 'You left this project.' : 'You were removed from this project.');
       window.dispatchEvent(new Event('devorbit:projects-updated'));
+      // [Final fixes] The Owner deleted the project: nothing is left to show, so go back to the dashboard.
+      if (payload?.reason === 'deleted') {
+        navigate('/dashboard', { replace: true, state: { notice: 'This project was deleted by its Owner.' } });
+        return;
+      }
+      setNotice(payload?.reason === 'left' ? 'You left this project.' : 'You were removed from this project.');
       setAccessVersion((n) => n + 1);
     });
-  }, [id, isLive, membershipRole]);
+  }, [id, isLive, membershipRole, navigate]);
 
   // [Sprint 7 · M7] Ownership was transferred to or from me (possibly from another tab): use my new role
   // at once and reload the team list. The server checks every request with the role it has stored anyway.
@@ -237,8 +244,11 @@ export default function ProjectPage() {
           {isLive && liveProject && (
             <ProjectCompletion projectId={id} status={liveProject.status} myRole={membershipRole} onChanged={onCompletionChanged} onNotice={setNotice} />
           )}
-          <button className="iconbtn" onClick={() => setNotice('Project notification preferences are a UI prototype.')} title="Project notifications" aria-label="Project notifications"><Bell size={16} /></button>
-          <button className="iconbtn" onClick={() => setNotice('Project settings will be connected to the API later.')} title="Project settings" aria-label="Project settings"><Settings size={16} /></button>
+          {/* [Final fixes] The prototype bell was removed (the top bar's bell has the real notifications).
+              Settings: Owners and Admins of a real project edit it (and the Owner can delete it). */}
+          {isLive && liveProject && canManageMembers(membershipRole) && (
+            <button className="iconbtn" onClick={() => setSettingsOpen(true)} title="Project settings" aria-label="Project settings"><Settings size={16} /></button>
+          )}
         </div>
       </div>
 
@@ -476,6 +486,25 @@ export default function ProjectPage() {
         </aside>
       </div>
 
+      {/* [Final fixes] Project settings: edit details (Owner/Admin) and delete the project (Owner). */}
+      {isLive && liveProject && canManageMembers(membershipRole) && (
+        <ProjectSettingsDialog
+          open={settingsOpen}
+          projectId={id}
+          myRole={membershipRole}
+          onClose={() => setSettingsOpen(false)}
+          onSaved={(updated) => {
+            setSettingsOpen(false);
+            if (updated) setLiveProject(toWorkspaceProject(updated, user));
+            setWorkVersion((n) => n + 1);
+            setNotice('Project settings saved.');
+          }}
+          onDeleted={() => {
+            setSettingsOpen(false);
+            navigate('/dashboard', { replace: true, state: { notice: `The project "${project.name}" was deleted.` } });
+          }}
+        />
+      )}
       {notice && <div className="toast" role="status"><CheckCircle2 size={16} />{notice}<button className="task-more" onClick={() => setNotice('')} aria-label="Dismiss"><X size={14} /></button></div>}
 
     </>

@@ -1,9 +1,11 @@
 import { Github, SquareKanban, MessagesSquare, Moon, ShieldCheck, Sparkles, Sun } from 'lucide-react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 import Logo3D from './Logo3D';
 import { Avatar } from './ui';
 import { useTheme } from '../context/ThemeContext';
+import LegalDialog from './LegalDialog'; // [Final fixes] Terms / Privacy text
 
 // Card heading for each auth page. [Sprint 6 · M1] US-04 adds the two password reset pages.
 const HEADINGS = {
@@ -18,6 +20,7 @@ export default function AuthLayout({ mode = 'login', children }) {
   const { dark, toggle } = useTheme();
   const isLogin = mode === 'login';
   const [title, subtitle] = HEADINGS[mode] || HEADINGS.login;
+  const [legalPage, setLegalPage] = useState(null); // [Final fixes] 'terms' | 'privacy' | null
   return (
     <div className="auth">
       <header className="auth-head">
@@ -56,10 +59,11 @@ export default function AuthLayout({ mode = 'login', children }) {
             <button type="button" className={mode === 'signup' ? 'active' : ''} onClick={() => navigate('/signup')}>Sign up</button>
           </div>
           {children}
-          <p className="terms">By continuing, you agree to our <a href="#terms">Terms</a> and <a href="#privacy">Privacy Policy</a>.</p>
+          <p className="terms">By continuing, you agree to our <button type="button" className="link-button" onClick={() => setLegalPage('terms')}>Terms</button> and <button type="button" className="link-button" onClick={() => setLegalPage('privacy')}>Privacy Policy</button>.</p>
           <div className="safe"><ShieldCheck size={15} /> Your projects stay yours. Always.</div>
         </section>
       </div>
+      <LegalDialog page={legalPage} onClose={() => setLegalPage(null)} />
       <footer className="auth-footer"><span>© 2026 DevOrbit</span><span>Build together. Stay in context.</span><span>Made for makers ✦</span></footer>
     </div>
   );
